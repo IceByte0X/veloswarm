@@ -1,0 +1,120 @@
+name: Release VeloSwarm
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify-and-bridge:
+    name: Verify Suite & Package Bridge Archive
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build:all
+      - run: npm run test:all
+      - run: npm run audit:security
+      - name: Package optional Obsidian Bridge & MCP archive
+        run: npm run package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bridge-release-assets
+          path: |
+            manifest.json
+            main.js
+            styles.css
+            synapse-bridge-*.zip
+
+  build-macos-dmg:
+    name: Build macOS VeloSwarm.dmg
+    runs-on: macos-latest
+    needs: verify-and-bridge
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:daemon
+      - run: npm run build:app
+      - name: Package macOS DMG (signed & notarized when Apple secrets are configured)
+        env:
+          APPLE_SIGN_IDENTITY: ${{ secrets.APPLE_SIGN_IDENTITY }}
+          APPLE_NOTARY_PROFILE: ${{ secrets.APPLE_NOTARY_PROFILE }}
+        run: npm run package:mac-dmg -- --skip-build
+      - name: Verify DMG & compute SHA-256 checksums
+        run: |
+          hdiutil verify dist/VeloSwarm-*.dmg
+          shasum -a 256 dist/VeloSwarm-*.dmg > dist/SHA256SUMS.txt
+          cat dist/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-dmg-assets
+          path: |
+            dist/VeloSwarm-*.dmg
+            dist/SHA256SUMS.txt
+
+  build-windows-installer:
+    name: Build Windows Setup EXE & Portable ZIP
+    runs-on: ubuntu-latest
+    needs: verify-and-bridge
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install NSIS (makensis)
+        run: sudo apt-get update && sudo apt-get install -y nsis zip
+      - run: npm ci
+      - run: npm run build:daemon
+      - run: npm run build:app
+      - name: Package Windows x64 Setup EXE & Portable ZIP
+        run: npm run package:win -- --skip-build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-release-assets
+          path: |
+            dist/VeloSwarm-*-Setup-Windows-x64.exe
+            dist/VeloSwarm-*-Windows-x64-Portable.zip
+
+  publish-release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    needs: [verify-and-bridge, build-macos-dmg, build-windows-installer]
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-artifacts
+          merge-multiple: true
+      - name: Compute unified SHA256SUMS.txt
+        run: |
+          cd release-artifacts
+          rm -f SHA256SUMS.txt
+          sha256sum VeloSwarm-*.dmg VeloSwarm-*.exe VeloSwarm-*.zip synapse-bridge-*.zip 2>/dev/null > SHA256SUMS.txt || true
+          cat SHA256SUMS.txt
+      - name: Publish Release Assets
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release-artifacts/VeloSwarm-*.dmg
+            release-artifacts/VeloSwarm-*-Setup-Windows-x64.exe
+            release-artifacts/VeloSwarm-*-Windows-x64-Portable.zip
+            release-artifacts/SHA256SUMS.txt
+            release-artifacts/synapse-bridge-*.zip
+            release-artifacts/manifest.json
+            release-artifacts/main.js
+            release-artifacts/styles.css
