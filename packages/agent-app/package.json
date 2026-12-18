@@ -1,0 +1,20 @@
+{
+  "name": "@synapse/agent-app",
+  "version": "6.0.0",
+  "license": "AGPL-3.0-only",
+  "description": "VeloSwarm standalone Desktop Web Control Console, local app server, and native macOS/Windows launchers",
+  "type": "module",
+  "main": "./dist/server.mjs",
+  "types": "./src/index.ts",
+  "bin": {
+    "synapse-agent-app": "./dist/server.mjs"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "node esbuild.app.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/server.mjs"
+  }
+}

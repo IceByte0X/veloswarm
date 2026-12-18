@@ -1,0 +1,10 @@
+{
+  "name": "synapse-mcp-server",
+  "version": "5.0.0",
+  "license": "MIT",
+  "description": "Zero-dependency local MCP stdio server for VeloSwarm / Synapse Bridge",
+  "type": "module",
+  "bin": {
+    "synapse-mcp": "./dist/synapse-mcp.mjs"
+  }
+}

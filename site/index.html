@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeloSwarm 1.0 — Local Multi-Agent Command Center &amp; Zero-Knowledge Workspace</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='monospace' font-weight='700' font-size='26'%3EVS%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">VS</span>
+        <span>VeloSwarm</span>
+        <span class="ver-pill">v1.0.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#pain" data-zh="解决痛点" data-en="Why VeloSwarm">解决痛点</a>
+        <a href="#features" data-zh="核心能力" data-en="Capabilities">核心能力</a>
+        <a href="#architecture" data-zh="本地与安全" data-en="Security">本地与安全</a>
+        <a href="#pricing" data-zh="开源与企业版" data-en="Open-Core">开源与企业版</a>
+        <a href="#install" data-zh="快速开始" data-en="Quickstart">快速开始</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="langToggle" class="btn" type="button">EN / 中文</button>
+        <button id="themeToggle" class="btn" type="button" data-zh="浅色主题" data-en="Light Mode">浅色主题</button>
+        <a class="btn btn-primary" href="#install" data-zh="3 分钟上手" data-en="Get Started">3 分钟上手</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="eyebrow" data-zh="本地优先多智能体指挥台 · 127.0.0.1 零云端依赖 · Open-Core 开源" data-en="Local-First Multi-Agent Command Center · 127.0.0.1 Loopback · Open-Core">
+          本地优先多智能体指挥台 · 127.0.0.1 零云端依赖 · Open-Core 开源
+        </div>
+        <h1 data-zh="把本机所有 AI CLI 与模型，收拢进一个安全可控的指挥台" data-en="One Local Command Center for Every AI CLI, Model Router, and Credential">
+          把本机所有 AI CLI 与模型，收拢进一个安全可控的指挥台
+        </h1>
+        <p class="hero-lead" data-zh="统一编排 Antigravity、Claude Code、Codex、Ollama 与兼容 API；在隔离 Git Worktree 中多模型并行对比、通过本地协议路由自动绕开 429 限流，并用 VeloVault 零知识盲填守护凭据安全。" data-en="Orchestrate Antigravity, Claude Code, Codex, Ollama, and OpenAI/Anthropic endpoints side-by-side with isolated Git worktree Model Arena, 429-resilient local routing, and zero-knowledge VeloVault autofill.">
+          统一编排 Antigravity、Claude Code、Codex、Ollama 与兼容 API；在隔离 Git Worktree 中多模型并行对比、通过本地协议路由自动绕开 429 限流，并用 VeloVault 零知识盲填守护凭据安全。
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#install" data-zh="下载与构建 VeloSwarm 1.0" data-en="Install VeloSwarm 1.0">下载与构建 VeloSwarm 1.0</a>
+          <a class="btn btn-lg" href="#pricing" data-zh="查看开源社区版与企业路线" data-en="Explore Open-Core Model">查看开源社区版与企业路线</a>
+        </div>
+        <div class="metrics-row">
+          <div class="metric-card">
+            <div class="metric-val">5 Views</div>
+            <div class="metric-lbl" data-zh="克制清晰的 5 大主工作区" data-en="Focused 5-Workspace Layout">克制清晰的 5 大主工作区</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">Worktree</div>
+            <div class="metric-lbl" data-zh="多模型隔离打擂 + 战报导出" data-en="Isolated Model Arena &amp; Reports">多模型隔离打擂 + 战报导出</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">429 Failover</div>
+            <div class="metric-lbl" data-zh="OpenAI / Anthropic 双向路由" data-en="Bidirectional Model Router">OpenAI / Anthropic 双向路由</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">Zero-Leak</div>
+            <div class="metric-lbl" data-zh="AES-256-GCM 守护进程盲填" data-en="Daemon-Side Blind Autofill">AES-256-GCM 守护进程盲填</div>
+          </div>
+        </div>
+        <div class="media-frame">
+          <img src="./assets/banner.png" alt="VeloSwarm 1.0 Hero Banner" />
+        </div>
+      </div>
+    </section>
+
+    <section id="pain" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-zh="为真实多 Agent 工程痛点而生" data-en="Built for Real Multi-Agent Engineering Pain Points">为真实多 Agent 工程痛点而生</h2>
+          <p data-zh="你不需要再换掉手头的 Claude Code 或 Codex。VeloSwarm 站在它们之上，把碎片终端、限流报错和凭据风险收口解决。" data-en="Keep using Claude Code, Codex, Antigravity, or Ollama. VeloSwarm sits above them to eliminate fragmented terminals, 429 stalls, and plaintext credential leaks.">
+            你不需要再换掉手头的 Claude Code 或 Codex。VeloSwarm 站在它们之上，把碎片终端、限流报错和凭据风险收口解决。
+          </p>
+        </div>
+        <div class="pain-grid">
+          <article class="pain-card">
+            <h3 data-zh="1. 多模型并行写代码，窗口散落且极易改串" data-en="1. Parallel Models Collide in Fragmented Terminals">1. 多模型并行写代码，窗口散落且极易改串</h3>
+            <div class="pain-before" data-zh="过去：同时开三四个终端跑不同模型，看不到实时进度，代码改动互相覆盖，事后很难横向对比。" data-en="Before: Juggling multiple terminals with conflicting edits and no clean way to compare candidate patches.">
+              过去：同时开三四个终端跑不同模型，看不到实时进度，代码改动互相覆盖，事后很难横向对比。
+            </div>
+            <div class="pain-after" data-zh="现在：Swarm 画布 + Model Arena 自动分配独立 Git Worktree，逐文件 Diff 审阅、行内修订、一键导出战报并带时光机快照合并。" data-en="After: Swarm canvas + Model Arena isolates every candidate in its own Git worktree with file-level diffs, line-anchored revisions, shareable reports, and Time Machine snapshots.">
+              现在：Swarm 画布 + Model Arena 自动分配独立 Git Worktree，逐文件 Diff 审阅、行内修订、一键导出战报并带时光机快照合并。
+            </div>
+          </article>
+          <article class="pain-card">
+            <h3 data-zh="2. API 频繁 429 限流，切 CLI 配置靠手改" data-en="2. Constant 429 Rate Limits &amp; Manual CLI Config Edits">2. API 频繁 429 限流，切 CLI 配置靠手改</h3>
+            <div class="pain-before" data-zh="过去：上游通道一限流任务直接中断，不同 CLI 协议不互通，改坏 JSON/TOML 还得手动找备份。" data-en="Before: Upstream rate limits kill long tasks and switching endpoints requires risky manual edits to CLI config files.">
+              过去：上游通道一限流任务直接中断，不同 CLI 协议不互通，改坏 JSON/TOML 还得手动找备份。
+            </div>
+            <div class="pain-after" data-zh="现在：本地模型路由实时完成 OpenAI / Anthropic 双向协议转换与 429/503 自动切换，Claude Code / Codex 配置支持 Diff 预览、一键接入与无损还原。" data-en="After: Local Model Router translates OpenAI and Anthropic protocols with automatic 429/503 failover and visual diff-previewed one-click CLI sync and restore.">
+              现在：本地模型路由实时完成 OpenAI / Anthropic 双向协议转换与 429/503 自动切换，Claude Code / Codex 配置支持 Diff 预览、一键接入与无损还原。
+            </div>
+          </article>
+          <article class="pain-card">
+            <h3 data-zh="3. 浏览器自动化要登录，明文密码不敢喂给 AI" data-en="3. Browser Automation Needs Logins Without Leaking Secrets">3. 浏览器自动化要登录，明文密码不敢喂给 AI</h3>
+            <div class="pain-before" data-zh="过去：把测试账号或后台密码直接写进 Prompt 或环境变量，存在泄露进大模型上下文与日志的风险。" data-en="Before: Pasting credentials into prompts or env files exposes plaintext secrets to model providers and logs.">
+              过去：把测试账号或后台密码直接写进 Prompt 或环境变量，存在泄露进大模型上下文与日志的风险。
+            </div>
+            <div class="pain-after" data-zh="现在：VeloVault 本地加密存储凭据，Agent 仅见脱敏元数据，守护进程在严格校验 eTLD+1 域名匹配后直接盲填页面，高风险站点触发人工确认。" data-en="After: VeloVault encrypts secrets locally with AES-256-GCM + scrypt; agents see metadata only while the daemon injects credentials directly after strict domain verification.">
+              现在：VeloVault 本地加密存储凭据，Agent 仅见脱敏元数据，守护进程在严格校验 eTLD+1 域名匹配后直接盲填页面，高风险站点触发人工确认。
+            </div>
+          </article>
+          <article class="pain-card">
+            <h3 data-zh="4. 跨工具会话断档，离开工位无法盯进度" data-en="4. Siloed Agent Histories &amp; Desk-Bound Monitoring">4. 跨工具会话断档，离开工位无法盯进度</h3>
+            <div class="pain-before" data-zh="过去：Claude Code、Codex 与 Antigravity 的历史各存各的，切工具就得从头讲需求；跑长任务必须守在电脑前。" data-en="Before: Switching CLIs loses session context, and long runs force you to sit at your desk waiting for approval prompts.">
+              过去：Claude Code、Codex 与 Antigravity 的历史各存各的，切工具就得从头讲需求；跑长任务必须守在电脑前。
+            </div>
+            <div class="pain-after" data-zh="现在：会话历史统一扫描并一键续跑；按需开启局域网手机遥控 PWA（扫码 + 6 位 PIN），随时查看进度并一键审批。" data-en="After: Unified cross-agent history scans and resumes sessions across tools, while an opt-in LAN Mobile Remote PWA lets you monitor runs and approve gates from your phone.">
+              现在：会话历史统一扫描并一键续跑；按需开启局域网手机遥控 PWA（扫码 + 6 位 PIN），随时查看进度并一键审批。
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-zh="四大核心能力支柱" data-en="Four Core Product Pillars">四大核心能力支柱</h2>
+          <p data-zh="点击下方标签切换查看 VeloSwarm 1.0 的核心工作流与界面能力。" data-en="Switch tabs below to inspect VeloSwarm 1.0 core workflows and capabilities.">
+            点击下方标签切换查看 VeloSwarm 1.0 的核心工作流与界面能力。
+          </p>
+        </div>
+
+        <div class="pillar-tabs" role="tablist">
+          <button class="pillar-tab is-active" type="button" data-pillar="0" data-zh="任务画布与 Model Arena" data-en="Swarm &amp; Model Arena">任务画布与 Model Arena</button>
+          <button class="pillar-tab" type="button" data-pillar="1" data-zh="双向模型路由与 CLI 同步" data-en="Model Router &amp; CLI Sync">双向模型路由与 CLI 同步</button>
+          <button class="pillar-tab" type="button" data-pillar="2" data-zh="VeloVault 零知识保险箱" data-en="VeloVault Zero-Knowledge">VeloVault 零知识保险箱</button>
+          <button class="pillar-tab" type="button" data-pillar="3" data-zh="会话接管、手机遥控与扩展" data-en="History, Remote &amp; Extensions">会话接管、手机遥控与扩展</button>
+        </div>
+
+        <div class="pillar-stage">
+          <div class="pillar-copy">
+            <h3 id="pillarTitle">异构多 Agent 任务画布 + 隔离 Worktree Model Arena</h3>
+            <p id="pillarDesc">在自由画布、分屏与看板视图中实时协同多个模型，遇到人工节点随时接管，并通过隔离 Git Worktree 客观对比多个候选方案。</p>
+            <ul id="pillarBullets" class="pillar-list">
+              <li>每个候选模型独立 Git Worktree，互不污染主工作区</li>
+              <li>确定性交付物质量门禁，拒绝口头宣称完成</li>
+              <li>一键导出 PNG / Markdown Arena 对比战报与时光机回滚合并</li>
+            </ul>
+          </div>
+          <div class="pillar-preview">
+            <img id="pillarImg" src="./assets/preview-diff-review.png" alt="VeloSwarm Feature Preview" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-zh="127.0.0.1 本地优先的安全底座" data-en="Local-First, Loopback-Secured Architecture">127.0.0.1 本地优先的安全底座</h2>
+          <p data-zh="核心守护进程与控制台严格绑定 127.0.0.1，自带 API Key 与本机 CLI 运行，所有凭据与快照均留在你的设备上。" data-en="Core daemon and console bind strictly to 127.0.0.1 with BYOK and local CLI execution. Credentials, snapshots, and indexes stay on your machine.">
+            核心守护进程与控制台严格绑定 127.0.0.1，自带 API Key 与本机 CLI 运行，所有凭据与快照均留在你的设备上。
+          </p>
+        </div>
+        <div class="media-frame">
+          <img src="./assets/architecture.png" alt="VeloSwarm System Architecture" />
+        </div>
+        <div class="arch-grid">
+          <div class="arch-step">
+            <strong data-zh="1. Loopback + Bearer Auth" data-en="1. Loopback + Bearer Auth">1. Loopback + Bearer Auth</strong>
+            <span data-zh="纯回环监听、Origin 白名单防火墙与 256-bit 会话令牌" data-en="127.0.0.1 binding, strict Origin firewall, and 256-bit Bearer tokens">纯回环监听、Origin 白名单防火墙与 256-bit 会话令牌</span>
+          </div>
+          <div class="arch-step">
+            <strong data-zh="2. VeloVault Blind Fill" data-en="2. VeloVault Blind Fill">2. VeloVault Blind Fill</strong>
+            <span data-zh="scrypt + AES-256-GCM 加密，eTLD+1 域名校验防钓鱼注入" data-en="scrypt + AES-256-GCM encryption with strict eTLD+1 anti-phishing fill">scrypt + AES-256-GCM 加密，eTLD+1 域名校验防钓鱼注入</span>
+          </div>
+          <div class="arch-step">
+            <strong data-zh="3. Privacy Firewall" data-en="3. Privacy Firewall">3. Privacy Firewall</strong>
+            <span data-zh=".synapseignore 强拦截 + 常见密钥正则脱敏 + 脱敏诊断包" data-en=".synapseignore exclusions, outbound secret redaction, and safe diagnostics">支持 .synapseignore 拦截、密钥脱敏与一键脱敏诊断导出</span>
+          </div>
+          <div class="arch-step">
+            <strong data-zh="4. Time Machine Safety" data-en="4. Time Machine Safety">4. Time Machine Safety</strong>
+            <span data-zh="每次 Diff 合并或 Arena 采纳前自动快照，随时一键无损回滚" data-en="Automatic pre-merge snapshots before every Diff apply or Arena adoption">每次 Diff 合并或 Arena 采纳前自动快照，随时一键无损回滚</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-zh="Open-Core：个人单机永久开源免费，企业按需治理" data-en="Open-Core: Free Local Community Edition, Built to Scale for Teams">Open-Core：个人单机永久开源免费，企业按需治理</h2>
+          <p data-zh="个人单机全部核心能力完整开放、无需激活码（BYOK）；协议与桥接包采用 MIT，核心桌面端与守护进程采用 AGPL-3.0。" data-en="Every local single-user capability ships unlocked in VeloSwarm Community with no license key required. Ecosystem packages use MIT; core daemon and app use AGPL-3.0.">
+            个人单机全部核心能力完整开放、无需激活码（BYOK）；协议与桥接包采用 MIT，核心桌面端与守护进程采用 AGPL-3.0。
+          </p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card is-featured">
+            <div class="price-tier" data-zh="Community 开源社区版" data-en="Community Edition (Open Source)">Community 开源社区版</div>
+            <div class="price-amount">$0</div>
+            <ul class="price-features">
+              <li data-zh="Swarm 多 Agent 画布、角色协作与确定性质量门禁" data-en="Swarm Canvas, Role Squads &amp; Deterministic Quality Gate">Swarm 多 Agent 画布、角色协作与确定性质量门禁</li>
+              <li data-zh="隔离 Git Worktree Model Arena + PNG/MD 战报导出" data-en="Isolated Git Worktree Model Arena &amp; Shareable Reports">隔离 Git Worktree Model Arena + PNG/MD 战报导出</li>
+              <li data-zh="本地双向模型路由、429/503 故障转移与 CLI 一键同步" data-en="Bidirectional Model Router, 429/503 Failover &amp; CLI Sync">本地双向模型路由、429/503 故障转移与 CLI 一键同步</li>
+              <li data-zh="VeloVault 零知识凭据库、Bitwarden 导入与盲填注入" data-en="VeloVault Zero-Knowledge Autofill &amp; Bitwarden Import">VeloVault 零知识凭据库、Bitwarden 导入与盲填注入</li>
+              <li data-zh="跨 Agent 会话历史接管、可选手机遥控与扩展中心" data-en="Cross-Agent History Takeover, Opt-In Remote &amp; Extensions">跨 Agent 会话历史接管、可选手机遥控与扩展中心</li>
+            </ul>
+            <a class="btn btn-primary" href="#install" data-zh="免费构建与安装" data-en="Install Free Community">免费构建与安装</a>
+          </article>
+
+          <article class="price-card">
+            <div class="price-tier" data-zh="Team &amp; Cloud（规划中）" data-en="Team &amp; Cloud (Roadmap)">Team &amp; Cloud（规划中）</div>
+            <div class="price-amount" data-zh="按席位" data-en="Per Seat">按席位</div>
+            <ul class="price-features">
+              <li data-zh="团队统一模型网关与项目级 Token 预算控制" data-en="Pooled Team Model Router &amp; Per-Project Budgets">团队统一模型网关与项目级 Token 预算控制</li>
+              <li data-zh="团队共享零知识凭据池（离职一键回收权限）" data-en="Shared Zero-Knowledge Team Vault with Instant Revocation">团队共享零知识凭据池（离职一键回收权限）</li>
+              <li data-zh="多端端到端加密同步与云端长时挂机沙箱" data-en="End-to-End Encrypted Multi-Device Sync &amp; Cloud Sandboxes">多端端到端加密同步与云端长时挂机沙箱</li>
+              <li data-zh="团队共享 Role Squad 模板与私有 Skills Hub" data-en="Shared Role Squad Templates &amp; Private Skills Hub">团队共享 Role Squad 模板与私有 Skills Hub</li>
+            </ul>
+            <a class="btn" href="#faq" data-zh="了解 Open-Core 边界" data-en="Read Open-Core Policy">了解 Open-Core 边界</a>
+          </article>
+
+          <article class="price-card">
+            <div class="price-tier" data-zh="Enterprise 私有化与商业授权" data-en="Enterprise &amp; Commercial License">Enterprise 私有化与商业授权</div>
+            <div class="price-amount" data-zh="定制" data-en="Custom">定制</div>
+            <ul class="price-features">
+              <li data-zh="纯内网离线私有化部署与自有模型集群对接" data-en="Air-Gapped On-Prem Deployment &amp; Private Model Clusters">纯内网离线私有化部署与自有模型集群对接</li>
+              <li data-zh="SSO / OIDC / SAML 身份认证与不可篡改安全审计日志" data-en="SSO / OIDC / SAML Identity &amp; Tamper-Evident Audit Logs">SSO / OIDC / SAML 身份认证与不可篡改安全审计日志</li>
+              <li data-zh="AGPL 商业双授权、白标去标与专属工程支持" data-en="Commercial Dual-Licensing, White-Label &amp; SLA Support">AGPL 商业双授权、白标去标与专属工程支持</li>
+            </ul>
+            <a class="btn" href="#faq" data-zh="查看授权说明" data-en="Licensing Details">查看授权说明</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-zh="3 分钟本地构建与启动" data-en="Build and Launch Locally in 3 Minutes">3 分钟本地构建与启动</h2>
+          <p data-zh="需要 Node.js 20+ 与 Git 2.30+。首次打开自带 3 步引导与内置 ~/VeloSwarm-Demo 示例仓库。" data-en="Requires Node.js 20+ and Git 2.30+. First launch includes a 3-step setup wizard and a safe built-in ~/VeloSwarm-Demo repository.">
+            需要 Node.js 20+ 与 Git 2.30+。首次打开自带 3 步引导与内置 ~/VeloSwarm-Demo 示例仓库。
+          </p>
+        </div>
+        <div class="install-grid">
+          <div class="code-card">
+            <div class="code-head">
+              <strong data-zh="macOS 原生桌面端与 DMG 打包" data-en="macOS Native App &amp; DMG Build">macOS 原生桌面端与 DMG 打包</strong>
+              <button class="btn copy-btn" type="button" data-copy-target="installCmd" data-zh="复制命令" data-en="Copy">复制命令</button>
+            </div>
+            <pre id="installCmd" class="code-block">npm install
+npm run build:all
+npm run install:mac-app
+# Optional: create distributable DMG
+npm run package:mac-dmg</pre>
+          </div>
+          <div class="code-card">
+            <div class="code-head">
+              <strong data-zh="Linux / Windows 本地 Web 控制台与校验" data-en="Linux / Windows Web Console &amp; Verification">Linux / Windows 本地 Web 控制台与校验</strong>
+              <button class="btn copy-btn" type="button" data-copy-target="mcpJson" data-zh="复制命令" data-en="Copy">复制命令</button>
+            </div>
+            <pre id="mcpJson" class="code-block">npm install
+npm run build:all
+npm run start:app-web
+# Verify types, tests &amp; security audit
+npm run typecheck &amp;&amp; npm run test:all &amp;&amp; npm run audit:security</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-zh="常见问题与安全说明" data-en="Frequently Asked Questions">常见问题与安全说明</h2>
+        </div>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h4 data-zh="开源版需要激活码或登录云端账号吗？" data-en="Does the open-source edition require a license key or cloud login?">开源版需要激活码或登录云端账号吗？</h4>
+            <p data-zh="不需要。VeloSwarm Community 单机全部核心功能完全开放，无需注册账号，在 127.0.0.1 本机使用你自己的 API Key 或已安装 CLI 即可直接运行。" data-en="No. Every single-user capability in VeloSwarm Community runs unlocked on 127.0.0.1 with your own API keys or local CLIs, with no account required.">
+              不需要。VeloSwarm Community 单机全部核心功能完全开放，无需注册账号，在 127.0.0.1 本机使用你自己的 API Key 或已安装 CLI 即可直接运行。
+            </p>
+          </div>
+          <div class="faq-item">
+            <h4 data-zh="为什么采用 MIT + AGPL-3.0 分包协议？" data-en="Why does VeloSwarm use split MIT + AGPL-3.0 licensing?">为什么采用 MIT + AGPL-3.0 分包协议？</h4>
+            <p data-zh="shared-protocol、agent-core、bridge-obsidian 与 mcp-server 使用 MIT，方便社区构建生态插件与客户端；agent-daemon 与 agent-app 使用 AGPL-3.0，保障开源协作的同时防止闭源白标转售。" data-en="Protocol, core, Obsidian bridge, and MCP packages use MIT for frictionless ecosystem adoption, while agent-daemon and agent-app use AGPL-3.0 to keep derivatives open or commercially licensed.">
+              shared-protocol、agent-core、bridge-obsidian 与 mcp-server 使用 MIT，方便社区构建生态插件与客户端；agent-daemon 与 agent-app 使用 AGPL-3.0，保障开源协作的同时防止闭源白标转售。
+            </p>
+          </div>
+          <div class="faq-item">
+            <h4 data-zh="VeloVault 盲填如何保证大模型看不到密码？" data-en="How does VeloVault prevent LLMs from seeing plaintext passwords?">VeloVault 盲填如何保证大模型看不到密码？</h4>
+            <p data-zh="模型调用 vault_lookup 时仅拿到条目 ID、标题和绑定域名；实际填表由本地守护进程校验当前浏览器标签页域名匹配后直接注入页面输入框，明文永不进入提示词或对话记录。" data-en="Agents calling vault_lookup receive metadata only (ID, title, domains). The local daemon verifies the active tab domain and injects credentials directly into the browser page so plaintext never touches model prompts.">
+              模型调用 vault_lookup 时仅拿到条目 ID、标题和绑定域名；实际填表由本地守护进程校验当前浏览器标签页域名匹配后直接注入页面输入框，明文永不进入提示词或对话记录。
+            </p>
+          </div>
+          <div class="faq-item">
+            <h4 data-zh="以前的 Obsidian 知识库、IM 机器人和工作流还在吗？" data-en="Are Obsidian Bridge, IM Bots, and Scheduled Workflows still supported?">以前的 Obsidian 知识库、IM 机器人和工作流还在吗？</h4>
+            <p data-zh="全部完整保留。为了首屏克制简洁，这些能力收纳在设置页的「扩展中心（Extensions &amp; Labs）」中，老用户随时一键开启，数据与配置完全兼容。" data-en="Yes. To keep the primary workspace clean, they live under Settings -&gt; Extensions &amp; Labs and can be toggled on anytime with full backward compatibility.">
+              全部完整保留。为了首屏克制简洁，这些能力收纳在设置页的「扩展中心（Extensions &amp; Labs）」中，老用户随时一键开启，数据与配置完全兼容。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" data-zh="VeloSwarm v1.0.0 · Open-Core (MIT / AGPL-3.0) · 本地优先多智能体指挥台与零知识安全工作台" data-en="VeloSwarm v1.0.0 · Open-Core (MIT / AGPL-3.0) · Local-First Multi-Agent Command Center &amp; Zero-Knowledge Workspace">
+      VeloSwarm v1.0.0 · Open-Core (MIT / AGPL-3.0) · 本地优先多智能体指挥台与零知识安全工作台
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

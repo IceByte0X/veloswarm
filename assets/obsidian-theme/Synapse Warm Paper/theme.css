@@ -1,0 +1,444 @@
+/* ==========================================================================
+   Synapse Warm Paper — Obsidian Vault Theme (Cream Parchment Editorial Light + Roasted Espresso Dark)
+   Tailored to harmonize seamlessly with Synapse Bridge v5 UI
+   ========================================================================== */
+
+body {
+  --font-interface-theme: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif;
+  --font-text-theme: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --font-monospace-theme: "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+
+  --accent-h: 21;
+  --accent-s: 88%;
+  --accent-l: 40%;
+
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 16px;
+  --radius-xl: 20px;
+
+  --input-radius: 10px;
+  --button-radius: 999px;
+  --tab-radius: 10px;
+  --tab-radius-active: 10px;
+  --pill-radius: 999px;
+
+  --h1-size: 1.62em;
+  --h2-size: 1.32em;
+  --h3-size: 1.14em;
+  --h1-weight: 700;
+  --h2-weight: 650;
+  --h3-weight: 600;
+  --line-height-normal: 1.68;
+
+  --tab-outline-width: 1px;
+  --divider-width: 1px;
+  --border-width: 1px;
+}
+
+.theme-light {
+  --background-primary: #fcf8f2;
+  --background-primary-alt: #f5ede1;
+  --background-secondary: #f3eadc;
+  --background-secondary-alt: #ebe0ce;
+
+  --background-modifier-hover: rgba(194, 65, 12, 0.08);
+  --background-modifier-active-hover: rgba(194, 65, 12, 0.14);
+  --background-modifier-border: rgba(36, 28, 21, 0.09);
+  --background-modifier-border-hover: rgba(194, 65, 12, 0.32);
+  --background-modifier-border-focus: #c2410c;
+  --background-modifier-form-field: rgba(255, 255, 255, 0.86);
+  --background-modifier-cover: rgba(235, 224, 206, 0.58);
+
+  --text-normal: #241c15;
+  --text-muted: #625244;
+  --text-faint: #8a7866;
+  --text-on-accent: #ffffff;
+  --text-accent: #9a3412;
+  --text-accent-hover: #7c2d12;
+
+  --interactive-normal: rgba(255, 255, 255, 0.88);
+  --interactive-hover: rgba(255, 255, 255, 0.98);
+  --interactive-accent: #c2410c;
+  --interactive-accent-hover: #9a3412;
+
+  --h1-color: #241c15;
+  --h2-color: #241c15;
+  --h3-color: #7c2d12;
+  --link-color: #9a3412;
+  --link-color-hover: #7c2d12;
+  --link-external-color: #0369a1;
+  --list-marker-color: #c2410c;
+
+  --code-background: rgba(241, 232, 218, 0.92);
+  --code-normal: #2d2219;
+  --blockquote-background-color: rgba(194, 65, 12, 0.055);
+  --blockquote-border-color: #c2410c;
+
+  --tag-background: rgba(194, 65, 12, 0.09);
+  --tag-background-hover: rgba(194, 65, 12, 0.17);
+  --tag-color: #7c2d12;
+  --tag-border-color: rgba(194, 65, 12, 0.22);
+  --tag-border-width: 1px;
+
+  --titlebar-background: #eee4d4;
+  --titlebar-background-focused: #f5ece0;
+  --ribbon-background: #eee4d4;
+  --ribbon-background-collapsed: #eee4d4;
+  --tab-container-background: #f3eadc;
+  --tab-background-active: rgba(255, 255, 255, 0.94);
+  --divider-color: rgba(194, 65, 12, 0.12);
+  --divider-color-hover: rgba(194, 65, 12, 0.45);
+
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(194, 65, 12, 0.18);
+  --scrollbar-active-thumb-bg: rgba(194, 65, 12, 0.34);
+
+  --synapse-surface-glass: rgba(255, 255, 255, 0.78);
+  --synapse-surface-glass-strong: rgba(255, 255, 255, 0.92);
+  --synapse-surface-border: rgba(255, 255, 255, 0.96);
+  --synapse-outline-subtle: rgba(36, 28, 21, 0.08);
+  --synapse-specular:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 1px 0 0 rgba(255, 255, 255, 0.82),
+    0 8px 24px rgba(36, 28, 21, 0.055);
+  --synapse-ambient: radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.09) 0%, transparent 42%), radial-gradient(circle at 86% 20%, rgba(234, 88, 12, 0.07) 0%, transparent 40%), radial-gradient(circle at 80% 88%, rgba(217, 119, 6, 0.07) 0%, transparent 44%);
+  --synapse-sidebar-bg: linear-gradient(168deg, #f1e8da 0%, #f9f2e7 55%, #ece0cf 100%);
+  --synapse-nav-active-bg: rgba(255, 255, 255, 0.90);
+  --synapse-nav-active-border: rgba(194, 65, 12, 0.24);
+  --synapse-nav-active-color: #7c2d12;
+  --synapse-table-head-bg: rgba(194, 65, 12, 0.075);
+  --synapse-table-row-hover: rgba(194, 65, 12, 0.035);
+
+  --synapse-panel-bg: linear-gradient(155deg, #efe1cd 0%, #f8f0e4 50%, #ecd9c0 100%);
+  --synapse-panel-ambient: radial-gradient(circle at 18% 14%, rgba(245, 158, 11, 0.28) 0%, rgba(217, 119, 6, 0.09) 26%, transparent 50%), radial-gradient(circle at 86% 24%, rgba(234, 88, 12, 0.22) 0%, transparent 48%), radial-gradient(circle at 82% 84%, rgba(251, 191, 36, 0.26) 0%, transparent 52%);
+  --synapse-panel-accent: #c2410c;
+  --synapse-panel-accent-2: #d97706;
+  --synapse-panel-text-accent: #9a3412;
+  --synapse-panel-text: #241c15;
+  --synapse-panel-muted: #625244;
+  --synapse-panel-faint: #8a7866;
+  --synapse-panel-primary: rgba(255, 252, 247, 0.82);
+  --synapse-panel-secondary: rgba(250, 243, 232, 0.76);
+  --synapse-panel-inset: rgba(246, 237, 223, 0.65);
+  --synapse-panel-user-bg: rgba(194, 65, 12, 0.12);
+  --synapse-panel-sheen: linear-gradient(144deg, rgba(255, 253, 249, 0.88) 0%, rgba(255, 250, 240, 0.38) 48%, rgba(250, 236, 214, 0.56) 100%);
+}
+
+.theme-dark {
+  --background-primary: #130f0c;
+  --background-primary-alt: #1c1612;
+  --background-secondary: #0f0b09;
+  --background-secondary-alt: #19130f;
+
+  --background-modifier-hover: rgba(217, 119, 6, 0.14);
+  --background-modifier-active-hover: rgba(217, 119, 6, 0.22);
+  --background-modifier-border: rgba(148, 163, 184, 0.16);
+  --background-modifier-border-hover: rgba(251, 191, 36, 0.34);
+  --background-modifier-border-focus: #d97706;
+  --background-modifier-form-field: rgba(25, 19, 15, 0.78);
+  --background-modifier-cover: rgba(15, 11, 9, 0.72);
+
+  --text-normal: #f6ede4;
+  --text-muted: #bda896;
+  --text-faint: #7f6c5c;
+  --text-on-accent: #ffffff;
+  --text-accent: #fbbf24;
+  --text-accent-hover: #fde68a;
+
+  --interactive-normal: rgba(28, 22, 18, 0.8);
+  --interactive-hover: rgba(25, 19, 15, 0.92);
+  --interactive-accent: #d97706;
+  --interactive-accent-hover: #f59e0b;
+
+  --h1-color: #f6ede4;
+  --h2-color: #fef3c7;
+  --h3-color: #fde68a;
+  --link-color: #fcd34d;
+  --link-color-hover: #fef08a;
+  --link-external-color: #38bdf8;
+  --list-marker-color: #f59e0b;
+
+  --code-background: rgba(28, 21, 16, 0.90);
+  --code-normal: #f5ebe0;
+  --blockquote-background-color: rgba(217, 119, 6, 0.08);
+  --blockquote-border-color: #d97706;
+
+  --tag-background: rgba(217, 119, 6, 0.16);
+  --tag-background-hover: rgba(217, 119, 6, 0.26);
+  --tag-color: #fde68a;
+  --tag-border-color: rgba(251, 191, 36, 0.28);
+  --tag-border-width: 1px;
+
+  --titlebar-background: #0c0907;
+  --titlebar-background-focused: #100c09;
+  --ribbon-background: #0c0907;
+  --ribbon-background-collapsed: #0c0907;
+  --tab-container-background: #0f0b09;
+  --tab-background-active: rgba(28, 22, 18, 0.78);
+  --divider-color: rgba(148, 163, 184, 0.16);
+  --divider-color-hover: rgba(245, 158, 11, 0.56);
+
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(251, 191, 36, 0.2);
+  --scrollbar-active-thumb-bg: rgba(251, 191, 36, 0.36);
+
+  --synapse-surface-glass: rgba(28, 22, 18, 0.68);
+  --synapse-surface-glass-strong: rgba(28, 22, 18, 0.88);
+  --synapse-surface-border: rgba(255, 255, 255, 0.14);
+  --synapse-outline-subtle: rgba(255, 255, 255, 0.14);
+  --synapse-specular: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 28px rgba(0, 0, 0, 0.28);
+  --synapse-ambient: radial-gradient(circle at 12% 10%, rgba(217, 119, 6, 0.13) 0%, transparent 44%), radial-gradient(circle at 86% 85%, rgba(234, 88, 12, 0.09) 0%, transparent 46%);
+  --synapse-sidebar-bg: linear-gradient(168deg, #0f0b09 0%, #16110e 60%, #0b0807 100%);
+  --synapse-nav-active-bg: color-mix(in srgb, var(--interactive-accent) 22%, transparent);
+  --synapse-nav-active-border: rgba(251, 191, 36, 0.26);
+  --synapse-nav-active-color: #f6ede4;
+  --synapse-table-head-bg: rgba(217, 119, 6, 0.14);
+  --synapse-table-row-hover: rgba(217, 119, 6, 0.08);
+
+  --synapse-panel-bg: linear-gradient(158deg, #110d0a 0%, #1c1510 52%, #0d0a08 100%);
+  --synapse-panel-ambient: radial-gradient(circle at 18% 14%, rgba(217, 119, 6, 0.28) 0%, transparent 50%), radial-gradient(circle at 86% 26%, rgba(234, 88, 12, 0.22) 0%, transparent 48%), radial-gradient(circle at 80% 82%, rgba(245, 158, 11, 0.20) 0%, transparent 54%);
+  --synapse-panel-accent: #d97706;
+  --synapse-panel-accent-2: #ea580c;
+  --synapse-panel-text-accent: #fbbf24;
+  --synapse-panel-text: #f6ede4;
+  --synapse-panel-muted: #bda896;
+  --synapse-panel-faint: #7f6c5c;
+  --synapse-panel-primary: rgba(28, 21, 16, 0.76);
+  --synapse-panel-secondary: rgba(34, 26, 20, 0.66);
+  --synapse-panel-inset: rgba(16, 12, 9, 0.52);
+  --synapse-panel-user-bg: rgba(217, 119, 6, 0.22);
+  --synapse-panel-sheen: linear-gradient(144deg, rgba(255, 248, 235, 0.14) 0%, rgba(255, 248, 235, 0.03) 42%, rgba(251, 191, 36, 0.08) 100%);
+  --synapse-panel-user-author: #fffbeb;
+}
+
+/* ---------- Workspace Canvas & Translucent Chrome ---------- */
+.workspace-split.mod-root .view-content {
+  background-color: var(--background-primary);
+  background-image: var(--synapse-ambient);
+}
+
+.workspace-split.mod-left-split,
+.workspace-split.mod-left-split .workspace-leaf-content {
+  background: var(--synapse-sidebar-bg);
+}
+
+.workspace-ribbon.mod-left {
+  border-right: 1px solid var(--divider-color);
+}
+
+.workspace-tab-header.is-active {
+  background: var(--tab-background-active);
+  border: 1px solid var(--synapse-outline-subtle);
+  box-shadow: var(--synapse-specular);
+  border-radius: 10px 10px 0 0;
+}
+
+.workspace-tab-header-inner-icon {
+  color: var(--text-accent);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb-bg);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-active-thumb-bg);
+}
+
+.nav-file-title,
+.nav-folder-title {
+  border-radius: 9px;
+  margin: 1px 4px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.nav-file-title.is-active {
+  background: var(--synapse-nav-active-bg);
+  color: var(--synapse-nav-active-color);
+  font-weight: 560;
+  border: 1px solid var(--synapse-nav-active-border);
+  box-shadow: inset 2.5px 0 0 var(--interactive-accent), 0 2px 8px color-mix(in srgb, var(--interactive-accent) 12%, transparent);
+}
+
+/* ---------- Floating Glass Status Bar ---------- */
+.status-bar {
+  background: var(--synapse-surface-glass);
+  border-top: 1px solid var(--synapse-surface-border);
+  border-left: 1px solid var(--synapse-surface-border);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  -webkit-backdrop-filter: blur(18px) saturate(190%);
+  backdrop-filter: blur(18px) saturate(190%);
+  box-shadow: var(--synapse-specular);
+  border-top-left-radius: 12px;
+  padding: 1px 10px;
+}
+
+/* ---------- Frosted Modals, Menus & Popovers ---------- */
+.menu,
+.suggestion-container,
+.popover {
+  background: var(--synapse-surface-glass-strong);
+  border: 1px solid var(--synapse-outline-subtle);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  backdrop-filter: blur(22px) saturate(190%);
+  box-shadow: var(--synapse-specular);
+  border-radius: 14px;
+}
+
+.modal {
+  background: var(--synapse-surface-glass-strong);
+  border: 1px solid var(--synapse-outline-subtle);
+  box-shadow: var(--synapse-specular);
+  border-radius: 18px;
+}
+
+.vertical-tab-nav-item {
+  border-radius: 8px;
+}
+
+.vertical-tab-nav-item.is-active {
+  background: color-mix(in srgb, var(--interactive-accent) 12%, transparent);
+  color: var(--text-accent);
+  font-weight: 560;
+}
+
+/* ---------- Markdown Page & Editor Polish ---------- */
+.markdown-source-view.mod-cm6 .cm-scroller,
+.markdown-preview-view {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.metadata-container {
+  background: var(--synapse-surface-glass);
+  border: 1px solid var(--synapse-outline-subtle);
+  -webkit-backdrop-filter: blur(16px) saturate(175%);
+  backdrop-filter: blur(16px) saturate(175%);
+  box-shadow: var(--synapse-specular);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.multi-select-pill {
+  background: var(--tag-background);
+  color: var(--tag-color);
+  border: 1px solid var(--tag-border-color);
+  border-radius: 999px;
+}
+
+.HyperMD-header-1,
+.markdown-rendered h1 {
+  padding-bottom: 0.28em;
+  border-bottom: 1px solid var(--background-modifier-border);
+  letter-spacing: -0.015em;
+}
+
+.HyperMD-header-2,
+.markdown-rendered h2 {
+  padding-left: 10px;
+  border-left: 3px solid var(--interactive-accent);
+}
+
+a.internal-link,
+.cm-hmd-internal-link {
+  text-decoration: none;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--interactive-accent) 10%, transparent);
+  transition: background-color 0.14s ease;
+}
+
+a.internal-link:hover,
+.cm-hmd-internal-link:hover {
+  background: color-mix(in srgb, var(--interactive-accent) 20%, transparent);
+  text-decoration: none;
+}
+
+.markdown-rendered blockquote,
+.HyperMD-quote {
+  border-left: 3px solid var(--interactive-accent);
+  background: var(--blockquote-background-color);
+  border-radius: 0 10px 10px 0;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.callout {
+  border-radius: 14px;
+  border: 1px solid var(--synapse-outline-subtle);
+  background: var(--synapse-surface-glass);
+  box-shadow: var(--synapse-specular);
+}
+
+.markdown-rendered pre,
+.HyperMD-codeblock {
+  border-radius: 12px;
+  border: 1px solid var(--synapse-outline-subtle);
+}
+
+.markdown-rendered table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  border: 1px solid var(--synapse-outline-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--synapse-surface-glass);
+}
+
+.markdown-rendered th {
+  background: var(--synapse-table-head-bg);
+  color: var(--text-normal);
+  font-weight: 600;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.markdown-rendered tr:hover td {
+  background: var(--synapse-table-row-hover);
+}
+
+.markdown-rendered th,
+.markdown-rendered td {
+  border-color: var(--background-modifier-border);
+  padding: 7px 11px;
+}
+
+/* ---------- Inline Synapse Task Cards ---------- */
+.ag-task-card {
+  border-radius: 16px;
+  border: 1px solid var(--synapse-outline-subtle);
+  background: var(--synapse-surface-glass);
+  -webkit-backdrop-filter: blur(18px) saturate(190%);
+  backdrop-filter: blur(18px) saturate(190%);
+  box-shadow: var(--synapse-specular);
+  padding: 14px 16px;
+}
+
+.ag-task-prompt {
+  border-radius: 10px;
+  background: var(--background-modifier-form-field);
+  border: 1px solid var(--background-modifier-border);
+}
+
+body button.ag-task-run-btn,
+.ag-task-run-btn {
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--interactive-accent), color-mix(in srgb, var(--interactive-accent) 78%, var(--synapse-panel-accent-2, #8b5cf6)));
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent, #ffffff);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 14px color-mix(in srgb, var(--interactive-accent) 28%, transparent);
+}

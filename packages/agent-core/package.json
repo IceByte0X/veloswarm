@@ -1,0 +1,13 @@
+{
+  "name": "@synapse/agent-core",
+  "version": "6.0.0",
+  "license": "MIT",
+  "description": "Host-agnostic VeloSwarm / Synapse Agent core, adapters, engines, ModelGateway, VeloVault, bots, RAG index, connectors, workflows, and orchestrators",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  }
+}

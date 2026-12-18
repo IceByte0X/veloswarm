@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.zip
+.DS_Store
+__pycache__/
+*.pyc
+_synapse_bridge/
+_antigravity_bridge/
+data.json
+仓库测试/
+reports/
+*_草案.md
+*.dmg
+*.exe
+.cache/

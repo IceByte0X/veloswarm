@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "types": ["node"],
+    "strict": false,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "importHelpers": false,
+    "inlineSourceMap": true,
+    "inlineSources": true,
+    "baseUrl": ".",
+    "paths": {
+      "@synapse/shared-protocol": ["packages/shared-protocol/src/index.ts"],
+      "@synapse/shared-protocol/*": ["packages/shared-protocol/src/*"],
+      "@synapse/agent-core": ["packages/agent-core/src/index.ts"],
+      "@synapse/agent-core/*": ["packages/agent-core/src/*"],
+      "@synapse/agent-daemon": ["packages/agent-daemon/src/index.ts"],
+      "@synapse/agent-daemon/*": ["packages/agent-daemon/src/*"],
+      "@synapse/agent-app": ["packages/agent-app/src/index.ts"],
+      "@synapse/agent-app/*": ["packages/agent-app/src/*"],
+      "@synapse/bridge-obsidian": ["packages/bridge-obsidian/src/main.ts"],
+      "@synapse/bridge-obsidian/*": ["packages/bridge-obsidian/src/*"]
+    }
+  }
+}

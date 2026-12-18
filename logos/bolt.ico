@@ -1,0 +1,1424 @@
+<!DOCTYPE html><html lang="en" data-theme="dark" data-theme-option="dark" data-app-shell="locked"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#111114"/><meta name="mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-title" content="Bolt"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><title>Favicon.Ico (duplicated) - Bolt.new</title><meta name="description" content="Prompt, run, edit &amp; publish apps"/><meta property="og:type" content="object"/><meta property="og:site_name" content="bolt.new"/><meta property="og:title" content="Favicon.Ico (duplicated) - Bolt.new"/><meta property="og:description" content="Prompt, run, edit &amp; publish apps"/><meta property="og:image" content="https://social-img.staticblitz.com/bolt-projects/favicon.ico"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Favicon.Ico (duplicated) - Bolt.new"/><meta name="twitter:description" content="Prompt, run, edit &amp; publish apps"/><meta name="twitter:image" content="https://social-img.staticblitz.com/bolt-projects/favicon.ico"/><meta name="twitter:site" content="@StackBlitz"/><meta name="robots" content="noindex, nofollow"/><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"/><link rel="icon" href="/static/favicon-48x48.png" type="image/png" sizes="48x48"/><link rel="icon" href="/static/favicon-96x96.png" type="image/png" sizes="96x96"/><link rel="icon" href="/static/favicon-192x192.png" type="image/png" sizes="192x192"/><link rel="apple-touch-icon" href="/static/apple-touch-icon.png" sizes="180x180"/><link rel="manifest" href="/static/manifest.webmanifest"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="preload" href="/static/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin="anonymous"/><link rel="modulepreload" href="/assets/entry.client-CPvm-vB-.js"/><link rel="modulepreload" href="/assets/rolldown-runtime-BglTNQHK.js"/><link rel="modulepreload" href="/assets/pwa-install-capture-D1c5oFOH.js"/><link rel="modulepreload" href="/assets/client-oFFrw12Z.js"/><link rel="modulepreload" href="/assets/isBrowser-B9pfas_Q.js"/><link rel="modulepreload" href="/assets/sentry-Cup3AZgS.js"/><link rel="modulepreload" href="/assets/app-version-Cke8jgBX.js"/><link rel="modulepreload" href="/assets/breadcrumbs-BIjduB0D.js"/><link rel="modulepreload" href="/assets/react-vendor-C6D5kxKx.js"/><link rel="modulepreload" href="/assets/src-KVgqshw1.js"/><link rel="modulepreload" href="/assets/constants-DOdSDiHC.js"/><link rel="modulepreload" href="/assets/sentry.client-D4XieetK.js"/><link rel="modulepreload" href="/assets/isMobileDevice-BC6Lofqc.js"/><link rel="modulepreload" href="/assets/serialize-error-BYIQYSEg.js"/><link rel="modulepreload" href="/assets/logger-DEKLJWb-.js"/><link rel="modulepreload" href="/assets/bundle-mjs-D8b284Le.js"/><link rel="modulepreload" href="/assets/tslib.es6-C4hoxpJD.js"/><link rel="modulepreload" href="/assets/root-C_Kf2Tbp.js"/><link rel="modulepreload" href="/assets/react-B83mA-f8.js"/><link rel="modulepreload" href="/assets/es-BPsFUaBw.js"/><link rel="modulepreload" href="/assets/compare-IkewsJlg-BASDlGhi.js"/><link rel="modulepreload" href="/assets/client-only-kFD6LM_O.js"/><link rel="modulepreload" href="/assets/use-hydrated-BF5mjEYb.js"/><link rel="modulepreload" href="/assets/analytics-BRPh0-4C.js"/><link rel="modulepreload" href="/assets/registration-thMbEZM8.js"/><link rel="modulepreload" href="/assets/ErrorBoundary-CovD8QTd.js"/><link rel="modulepreload" href="/assets/growthbook-DZuaIU4e.js"/><link rel="modulepreload" href="/assets/theme-CpyWdWbL.js"/><link rel="modulepreload" href="/assets/constants-CBxv4IKJ.js"/><link rel="modulepreload" href="/assets/fetch-S9PnFAoe.js"/><link rel="modulepreload" href="/assets/api-client-BlWBqypi.js"/><link rel="modulepreload" href="/assets/login-BqohE2UA.js"/><link rel="modulepreload" href="/assets/settings-nEZscqt8.js"/><link rel="modulepreload" href="/assets/cello-attribution-B9A3IgRR.js"/><link rel="modulepreload" href="/assets/LoginDialog.client-Cvdaegaz.js"/><link rel="modulepreload" href="/assets/useDebuggerEnabled-BxetrhiW.js"/><link rel="modulepreload" href="/assets/preload-helper-DmtoHkWD.js"/><link rel="modulepreload" href="/assets/useMobileProjectMenuDeepLink-CaSk5qmy.js"/><link rel="modulepreload" href="/assets/publish-link-CdHfAf-O.js"/><link rel="modulepreload" href="/assets/constants-B0-wBgHR.js"/><link rel="modulepreload" href="/assets/classNames-BrjbMS3s.js"/><link rel="modulepreload" href="/assets/stores-D2KKLWr2.js"/><link rel="modulepreload" href="/assets/useAppShellLocked-BIWAEoJ_.js"/><link rel="modulepreload" href="/assets/cello-config-5Skc42L1.js"/><link rel="modulepreload" href="/assets/chat-started-CeWxx6Om.js"/><link rel="modulepreload" href="/assets/queryClient-QXEpAP8I.js"/><link rel="modulepreload" href="/assets/QueryClientProvider-BkbhZ8bt.js"/><link rel="modulepreload" href="/assets/search-only-navigation-BsVMk05u.js"/><link rel="modulepreload" href="/assets/urls-D6MqoJEe.js"/><link rel="modulepreload" href="/assets/database-tabs-CvIArRPL.js"/><link rel="modulepreload" href="/assets/effectiveTier-Nyy8lboH.js"/><link rel="modulepreload" href="/assets/retry-Czcm_IrI.js"/><link rel="modulepreload" href="/assets/tslib.es6-9P17Lodo.js"/><link rel="modulepreload" href="/assets/load-script-CMVhRNua.js"/><link rel="modulepreload" href="/assets/helpers-sUuVrrZu.js"/><link rel="modulepreload" href="/assets/metric-helpers-DfinH8Lg.js"/><link rel="modulepreload" href="/assets/callback-BEIzpEGB.js"/><link rel="modulepreload" href="/assets/middleware-DH4jIGvL.js"/><link rel="modulepreload" href="/assets/gracefulDecodeURIComponent-DsDajNSx.js"/><link rel="modulepreload" href="/assets/cello-team-join-Dk1Znsqk.js"/><link rel="modulepreload" href="/assets/atom-Dp1A_hTl.js"/><link rel="modulepreload" href="/assets/computed-BDhcsVrD.js"/><link rel="modulepreload" href="/assets/dist-DtGrci_Y.js"/><link rel="modulepreload" href="/assets/noops-BQx8tX6V.js"/><link rel="modulepreload" href="/assets/promises-hoKX-NCG.js"/><link rel="modulepreload" href="/assets/agents-n8WC5azz.js"/><link rel="modulepreload" href="/assets/page-visibility-DrAIoaDK.js"/><link rel="modulepreload" href="/assets/LazyLoadWrapper-Dj0t5c3k.js"/><link rel="modulepreload" href="/assets/url-Dwf7xPA-.js"/><link rel="modulepreload" href="/assets/BoltLogoSimple-BKYgHaNc.js"/><link rel="modulepreload" href="/assets/LoginButton-Dhiv-0RP.js"/><link rel="modulepreload" href="/assets/useRestoreNewSignUpPrompt-B8GpXulr.js"/><link rel="modulepreload" href="/assets/LoadingDots-ByWP3Iq7.js"/><link rel="modulepreload" href="/assets/query-Cn2_78b1.js"/><link rel="modulepreload" href="/assets/mutation-B6wO6Yau.js"/><link rel="modulepreload" href="/assets/infiniteQueryBehavior-5xPX-Ty0.js"/><link rel="modulepreload" href="/assets/_chat-CxWtVPpl.js"/><link rel="modulepreload" href="/assets/AgentSwitchDialog-DpWg1OSa.js"/><link rel="modulepreload" href="/assets/useQuery-DYJYPBmm.js"/><link rel="modulepreload" href="/assets/TeamCreationDialogs.client-CfkhURtO.js"/><link rel="modulepreload" href="/assets/lifecycle-teams-B26z1ELX.js"/><link rel="modulepreload" href="/assets/organizations-BblKNm9w.js"/><link rel="modulepreload" href="/assets/useChatAgent-BGjXye-W.js"/><link rel="modulepreload" href="/assets/membershipApi-DWDiXcze.js"/><link rel="modulepreload" href="/assets/formatBillingCalendarDate-DWFapAa0.js"/><link rel="modulepreload" href="/assets/useTeamInvites-CaNxLkhL.js"/><link rel="modulepreload" href="/assets/useV1AgentRetired-DWqIKvjq.js"/><link rel="modulepreload" href="/assets/organization-members-DK3pYgtt.js"/><link rel="modulepreload" href="/assets/designSystemStepper-CKRyKjZD.js"/><link rel="modulepreload" href="/assets/helpers-CeD0-0_o.js"/><link rel="modulepreload" href="/assets/pricing-7-YcuMrW.js"/><link rel="modulepreload" href="/assets/teamPlans-zoLtbSQ_.js"/><link rel="modulepreload" href="/assets/withSpinner-DUdjY6iY.js"/><link rel="modulepreload" href="/assets/project-open-BE4WkanB.js"/><link rel="modulepreload" href="/assets/describe-pending-transfer-BnWimi_k.js"/><link rel="modulepreload" href="/assets/useDesignSystemMutationHelpers-Dtf2dn9O.js"/><link rel="modulepreload" href="/assets/useDesignSystemDraft-D3RuLUJC.js"/><link rel="modulepreload" href="/assets/useDesignSystems-OFVXQonw.js"/><link rel="modulepreload" href="/assets/sign-out-B1NO_-Vk.js"/><link rel="modulepreload" href="/assets/config-reprLX9F.js"/><link rel="modulepreload" href="/assets/usePublishRequestReview-D1lQVzvy.js"/><link rel="modulepreload" href="/assets/resume-netlify-publish-CIv8BISi.js"/><link rel="modulepreload" href="/assets/menu-D-sOpG-C.js"/><link rel="modulepreload" href="/assets/Header-CvHsOLCP.js"/><link rel="modulepreload" href="/assets/handler-CW077lZu.js"/><link rel="modulepreload" href="/assets/UpgradePlanDialogs-B2rDoJCs.js"/><link rel="modulepreload" href="/assets/useFreeTrialOffer-BScMqeRZ.js"/><link rel="modulepreload" href="/assets/PricingLoginDialog-Bbf4z7Q9.js"/><link rel="modulepreload" href="/assets/common-B73ZKEXK.js"/><link rel="modulepreload" href="/assets/useForgePlanCheckout-Dim6-DfD.js"/><link rel="modulepreload" href="/assets/subscriptionApi-C1qGNsYf.js"/><link rel="modulepreload" href="/assets/StripeCheckoutFrame-C8yEp_Cs.js"/><link rel="modulepreload" href="/assets/Link-C50SFnhK.js"/><link rel="modulepreload" href="/assets/queryOptions-BdDfITZx.js"/><link rel="modulepreload" href="/assets/constants-CycF1SlB.js"/><link rel="modulepreload" href="/assets/user-data-rights-BVRz4d67.js"/><link rel="modulepreload" href="/assets/IndexLayout-DVcd5yEd.js"/><link rel="modulepreload" href="/assets/meta-DJLsSrou.js"/><link rel="modulepreload" href="/assets/useMutation-DaUz6Hs8.js"/><link rel="modulepreload" href="/assets/observe-root-theme-Bj4UBq4G.js"/><link rel="modulepreload" href="/assets/dist-Chk8ZrMw.js"/><link rel="modulepreload" href="/assets/easings-B37tiVbz.js"/><link rel="modulepreload" href="/assets/request-with-auth-CH1C6LiL.js"/><link rel="modulepreload" href="/assets/plural-BzVSWRtJ.js"/><link rel="modulepreload" href="/assets/projects-Cx3h6gnr.js"/><link rel="modulepreload" href="/assets/format-CIPjITYF.js"/><link rel="modulepreload" href="/assets/format-Dgvu6cME.js"/><link rel="modulepreload" href="/assets/animationVariants-BD9ovh6c.js"/><link rel="modulepreload" href="/assets/ClippedTextTooltip-DvM4AEZN.js"/><link rel="modulepreload" href="/assets/AccountDisplay-DAps3Vw5.js"/><link rel="modulepreload" href="/assets/PricingCardBase-DbmYAfIv.js"/><link rel="modulepreload" href="/assets/free-team-inference-Du_bjcA7.js"/><link rel="modulepreload" href="/assets/scroll-BH6gtWXu.js"/><link rel="modulepreload" href="/assets/Accordion-DPhRSpTq.js"/><link rel="modulepreload" href="/assets/confetti-CRhFv8t0.js"/><link rel="modulepreload" href="/assets/dist-BrTP2Rob.js"/><link rel="modulepreload" href="/assets/MemberDescription-B5Qm-Koz.js"/><link rel="modulepreload" href="/assets/PaymentRenewalBanner-B38e69X8.js"/><link rel="modulepreload" href="/assets/CancellationFlow.client-CShfavhr.js"/><link rel="modulepreload" href="/assets/AccountSelectMenu-CwjxAjy0.js"/><link rel="modulepreload" href="/assets/InactiveSubscriptionBanner-2MWdh9av.js"/><link rel="modulepreload" href="/assets/organizations-CvErCMwr.js"/><link rel="modulepreload" href="/assets/constants-DeMnapG5.js"/><link rel="modulepreload" href="/assets/shim-C4MDhjJE.js"/><link rel="modulepreload" href="/assets/lifecycle-checkout-Da2C-LFL.js"/><link rel="modulepreload" href="/assets/util-qU6_okXD.js"/><link rel="modulepreload" href="/assets/pagination-DAsth4U2.js"/><link rel="modulepreload" href="/assets/src-CsNNI4vN.js"/><link rel="modulepreload" href="/assets/streams-R4BndQ51.js"/><link rel="modulepreload" href="/assets/network-diagnostics-D7gM6tM8.js"/><link rel="modulepreload" href="/assets/file-limits-BAq-HnzM.js"/><link rel="modulepreload" href="/assets/path-BAlJdj-3.js"/><link rel="modulepreload" href="/assets/workDir-tbmKBC5w.js"/><link rel="modulepreload" href="/assets/text_line_stream-CohwJt0m.js"/><link rel="modulepreload" href="/assets/types-Ci-3eD91.js"/><link rel="modulepreload" href="/assets/subscription-BlGbq57O.js"/><link rel="modulepreload" href="/assets/billing-portal-1-gGX-qk.js"/><link rel="modulepreload" href="/assets/sdk.gen-DGWSsa9l.js"/><link rel="modulepreload" href="/assets/with-deadline-CFgbcogP.js"/><link rel="modulepreload" href="/assets/MarketingNav-eKnT0guh.js"/><link rel="modulepreload" href="/assets/use-reduced-motion-COaWE1xn.js"/><link rel="modulepreload" href="/assets/UpgradeButton-h8hjN8HN.js"/><link rel="modulepreload" href="/assets/useMobilePreviewIsDisabled-DfogLeYB.js"/><link rel="modulepreload" href="/assets/mobile-preview-overlay-DCvF7fZO.js"/><link rel="modulepreload" href="/assets/useCanPublishProject-Cptw7d-N.js"/><link rel="modulepreload" href="/assets/useHostingEnabled-DkswAvX2.js"/><link rel="modulepreload" href="/assets/analytics-DxIfoPxY.js"/><link rel="modulepreload" href="/assets/stripe-BNJALBVA.js"/><link rel="modulepreload" href="/assets/integration-settings-JvYw-smQ.js"/><link rel="modulepreload" href="/assets/database-navigation-DBn1_Jb5.js"/><link rel="modulepreload" href="/assets/useProjectsOwnerContext-D2zz7fYD.js"/><link rel="modulepreload" href="/assets/projects-DB2ipw3f.js"/><link rel="modulepreload" href="/assets/useProjectRename-B3hYsZBo.js"/><link rel="modulepreload" href="/assets/webcontainer-CRFQV1R1.js"/><link rel="modulepreload" href="/assets/errors-BneVfDI4.js"/><link rel="modulepreload" href="/assets/flags-CWxuxQrT.js"/><link rel="modulepreload" href="/assets/publish-request-BdGpvRTH.js"/><link rel="modulepreload" href="/assets/store-LKfLbk38.js"/><link rel="modulepreload" href="/assets/useSearchedSnapshots-BU9FxJgo.js"/><link rel="modulepreload" href="/assets/utils-BkHMbVT_.js"/><link rel="modulepreload" href="/assets/version-history-gDBSgoyP.js"/><link rel="modulepreload" href="/assets/teamTemplates-DOvi1utX.js"/><link rel="modulepreload" href="/assets/open-account-projects-9mPDnJQC.js"/><link rel="modulepreload" href="/assets/dashboard-nav-items-A_i_IEOd.js"/><link rel="modulepreload" href="/assets/useProjectCollaborationV2-BG-9T_aX.js"/><link rel="modulepreload" href="/assets/formatDistance-Do6OqTbl.js"/><link rel="modulepreload" href="/assets/email-DftlBBUO.js"/><link rel="modulepreload" href="/assets/domains-DCpqNmYI.js"/><link rel="modulepreload" href="/assets/unpublish-project-CPMb77vj.js"/><link rel="modulepreload" href="/assets/useUpgradeCards-BOt55kYp.js"/><link rel="modulepreload" href="/assets/usePublishProject-C8CLxNnZ.js"/><link rel="modulepreload" href="/assets/dom-snapshot-storage-LlsSboBd.js"/><link rel="modulepreload" href="/assets/artifacts-EvvC6OBH.js"/><link rel="modulepreload" href="/assets/__vite-browser-external-D6_iZtg0.js"/><link rel="modulepreload" href="/assets/path-browserify-Dv94LL06.js"/><link rel="modulepreload" href="/assets/is-binary-file-BquXBdPq.js"/><link rel="modulepreload" href="/assets/chat-hooks-B1PEt7Wk.js"/><link rel="modulepreload" href="/assets/snapshot-transport-52H8Zwuz.js"/><link rel="modulepreload" href="/assets/detectBrowser-crPu5trS.js"/><link rel="modulepreload" href="/assets/download-huUVgDj1.js"/><link rel="modulepreload" href="/assets/codestorage-BROQY2CT.js"/><link rel="modulepreload" href="/assets/survey-w20PXRM1.js"/><link rel="modulepreload" href="/assets/memory-R1TOEn_c.js"/><link rel="modulepreload" href="/assets/debounce-Ccx49p44.js"/><link rel="modulepreload" href="/assets/analytics-DRj3_5mW.js"/><link rel="modulepreload" href="/assets/jszip.min-DTPTvXA8.js"/><link rel="modulepreload" href="/assets/oauth-same-tab-BWrQGjoZ.js"/><link rel="modulepreload" href="/assets/ai-BkPEE7xx.js"/><link rel="modulepreload" href="/assets/unreachable-DjAiKmQU.js"/><link rel="modulepreload" href="/assets/supabase-IMngkvxM.js"/><link rel="modulepreload" href="/assets/markers-bTopDNgM.js"/><link rel="modulepreload" href="/assets/src-ZPldWpNb.js"/><link rel="modulepreload" href="/assets/lifecycle-distribution-BC0JYAMt.js"/><link rel="modulepreload" href="/assets/differenceInMilliseconds-BlkhT9OX.js"/><link rel="modulepreload" href="/assets/proctor-CtXuddHA.js"/><link rel="modulepreload" href="/assets/user-sT9coq0m.js"/><link rel="modulepreload" href="/assets/DisabledTooltip-2Wp8_o61.js"/><link rel="modulepreload" href="/assets/lifecycle-github-connect-BCUNDT1O.js"/><link rel="modulepreload" href="/assets/init-ref-DRUb-Csl.js"/><link rel="modulepreload" href="/assets/site-protection-CjSTwIeZ.js"/><link rel="modulepreload" href="/assets/published-site-visibility-CCrPyfac.js"/><link rel="modulepreload" href="/assets/TextShimmer-CNail8Ni.js"/><link rel="modulepreload" href="/assets/ConfirmationDialog.client-B597Ow3n.js"/><link rel="modulepreload" href="/assets/useReturnFocusOnClose-NF8eOUwK.js"/><link rel="modulepreload" href="/assets/flags-DTzHvaHL.js"/><link rel="modulepreload" href="/assets/prettyEncodeComponent-D9zw-HD2.js"/><link rel="modulepreload" href="/assets/useInfiniteQuery-Dzwp__I5.js"/><link rel="modulepreload" href="/assets/infiniteQueryOptions-Zg6BuBo7.js"/><link rel="modulepreload" href="/assets/useApplications-5Yd6qaMA.js"/><link rel="modulepreload" href="/assets/domains-iiREvG3x.js"/><link rel="modulepreload" href="/assets/local-storage-C_jMHRgw.js"/><link rel="modulepreload" href="/assets/useProjectConnections-C4SkpetJ.js"/><link rel="modulepreload" href="/assets/project-connections-BG9uNSBn.js"/><link rel="modulepreload" href="/assets/deploy.client-6Dif_LdW.js"/><link rel="modulepreload" href="/assets/flags-C3Vyv9oC.js"/><link rel="modulepreload" href="/assets/scroll-overflow-mask-DTCeCPv3.js"/><link rel="modulepreload" href="/assets/useMutationState-CDXgxkKv.js"/><link rel="modulepreload" href="/assets/theme-xcluehFv.js"/><link rel="modulepreload" href="/assets/useTrackOnMount-bfZNLL4J.js"/><link rel="modulepreload" href="/assets/client-error-sz6VIueq.js"/><link rel="modulepreload" href="/assets/useGithubReconnectionNotice-sgm3fx-4.js"/><link rel="modulepreload" href="/assets/lifecycle-plan-gates-le89dtGd.js"/><link rel="modulepreload" href="/assets/EditBoltSubdomainDialog-O56ueaZq.js"/><link rel="modulepreload" href="/assets/UnpublishProjectConfirmationDialog-BZRUNvWk.js"/><link rel="modulepreload" href="/assets/useLiteExitOffer-lhEa0suE.js"/><link rel="modulepreload" href="/assets/use-motion-value-DnEsRcjb.js"/><link rel="modulepreload" href="/assets/mutationOptions-CZT0Ct-s.js"/><link rel="modulepreload" href="/assets/availableDomains-BcDfP7y2.js"/><link rel="modulepreload" href="/assets/useDashboardPageViewed-BHrbd5GN.js"/><link rel="modulepreload" href="/assets/dashboard-events-A8EXNj7L.js"/><link rel="modulepreload" href="/assets/dist-3UeVN0PO.js"/><link rel="modulepreload" href="/assets/domainPurchases-DvzoDLmn.js"/><link rel="modulepreload" href="/assets/plan-tier-DXmjR5wk.js"/><link rel="modulepreload" href="/assets/formatInTimeZone-BqTLYDw1.js"/><link rel="modulepreload" href="/assets/getDefaultOptions-DrnRvyex.js"/><link rel="modulepreload" href="/assets/SearchInput-CoDi-yDv.js"/><link rel="modulepreload" href="/assets/ActionMenu-BrN6Wh1o.js"/><link rel="modulepreload" href="/assets/Pagination-Css7R5sb.js"/><link rel="modulepreload" href="/assets/usePaginatedData-BK4Jw1hw.js"/><link rel="modulepreload" href="/assets/designSystems-BIayI2z7.js"/><link rel="modulepreload" href="/assets/dist-DDbBH9pq.js"/><link rel="modulepreload" href="/assets/promo-models-BS_sW7js.js"/><link rel="modulepreload" href="/assets/formatDistanceToNow-rpyNHAgv.js"/><link rel="modulepreload" href="/assets/command-C_0kZj2B.js"/><link rel="modulepreload" href="/assets/useAccountDeletedToast-DMragV7r.js"/><link rel="modulepreload" href="/assets/useInitializeUserStore-B8C-fSrA.js"/><link rel="modulepreload" href="/assets/useApplicationOAuthError-oAymzvu8.js"/><link rel="modulepreload" href="/assets/Logo-BcDsr77d.js"/><link rel="modulepreload" href="/assets/dist-Ct2HimMn.js"/><link rel="modulepreload" href="/assets/useCelloRewardLabel-BUnk2834.js"/><link rel="modulepreload" href="/assets/flags-JKNXnIee.js"/><link rel="modulepreload" href="/assets/time-D51Oi3nG.js"/><link rel="modulepreload" href="/assets/Sheet-czH6c8Kn.js"/><link rel="modulepreload" href="/assets/analytics-DXr3Y2hr.js"/><link rel="modulepreload" href="/assets/differenceInDays-6xiM-EYp.js"/><link rel="modulepreload" href="/assets/isYesterday-D_kyCc5j.js"/><link rel="modulepreload" href="/assets/addDays-BofJr9fa.js"/><link rel="modulepreload" href="/assets/constructNow-BzBMW4wS.js"/><link rel="modulepreload" href="/assets/isSameDay-BRz6lXke.js"/><link rel="modulepreload" href="/assets/react-BPkL1MvT.js"/><link rel="modulepreload" href="/assets/_chat.~._slug-DU6hDPeT.js"/><link rel="modulepreload" href="/assets/Chat.client-CO7q3WLn.js"/><link rel="modulepreload" href="/assets/use-transform-FuGBBIVc.js"/><link rel="modulepreload" href="/assets/useMessageQueueEnabled-yjw-q5Vb.js"/><link rel="modulepreload" href="/assets/useOnScreen-uU8KKQTZ.js"/><link rel="modulepreload" href="/assets/HomepageBackground-9sf8xVce.js"/><link rel="modulepreload" href="/assets/Prompt-DqQu__1s.js"/><link rel="modulepreload" href="/assets/parseISO-BziXiPWD.js"/><link rel="modulepreload" href="/assets/github-branch-switch-CbtdqmUx.js"/><link rel="modulepreload" href="/assets/ProgressBar-kFbePJXj.js"/><link rel="modulepreload" href="/assets/UserMessage-CSdYAtbk.js"/><link rel="modulepreload" href="/assets/figma-Cu5OEYfb.js"/><link rel="modulepreload" href="/assets/SiteFooter-BKKdXv63.js"/><link rel="modulepreload" href="/assets/signup-CXOa3Nbh.js"/><link rel="modulepreload" href="/assets/parse-prefill-BJ04-gzz.js"/><link rel="modulepreload" href="/assets/import-figma-CgJzPxB5.js"/><link rel="modulepreload" href="/assets/lib-BBv2YSlV.js"/><link rel="modulepreload" href="/assets/Markdown-CdKESKBu.js"/><link rel="modulepreload" href="/assets/error-copy-CtlEtABD.js"/><link rel="modulepreload" href="/assets/MobileCommentThread-C72lNBx7.js"/><link rel="modulepreload" href="/assets/usePreviewTunneling-TGJWSZdT.js"/><link rel="modulepreload" href="/assets/use-visual-edits-enabled-B-gKt8E9.js"/><link rel="modulepreload" href="/assets/use-bolt-forge-tier-CoDoyuZj.js"/><link rel="modulepreload" href="/assets/use-default-forge-model-Cqtkzc9E.js"/><link rel="modulepreload" href="/assets/freeTokenRefill-DXXj3cKJ.js"/><link rel="modulepreload" href="/assets/index.esm-C6s9uFeH.js"/><link rel="modulepreload" href="/assets/zod-J1jfaAp0.js"/><link rel="modulepreload" href="/assets/DesignSources-D8cNQ5hv.js"/><link rel="modulepreload" href="/assets/TextArea-DzGVQcvH.js"/><link rel="modulepreload" href="/assets/TeamPlanRequiredDialog-Bz3BHBk5.js"/><link rel="modulepreload" href="/assets/file-size-DiV-v8-u.js"/><link rel="modulepreload" href="/assets/ChatLoginDialogContext-C3AUSL4j.js"/><link rel="modulepreload" href="/assets/agent-status-DX0P5OeK.js"/><link rel="modulepreload" href="/assets/mcp-Dwm64LU0.js"/><link rel="modulepreload" href="/assets/store-BhmqCdW8.js"/><link rel="modulepreload" href="/assets/useSelectedDesignSystem-C6n-ZWQi.js"/><link rel="modulepreload" href="/assets/useMcpServers-CTOeSdwz.js"/><link rel="modulepreload" href="/assets/sso-B4uha-P3.js"/><link rel="modulepreload" href="/assets/AllProjects-KEvUKYCG.js"/><link rel="modulepreload" href="/assets/RecentProjects-CQpDPVsU.js"/><link rel="modulepreload" href="/assets/project-chat-prompt-DNGfH2u1.js"/><link rel="modulepreload" href="/assets/PlanBadge-DSl2Rp9m.js"/><link rel="modulepreload" href="/assets/prefill-handoff-C1GsoUkB.js"/><link rel="modulepreload" href="/assets/continue-incomplete-C4Ly8I3-.js"/><link rel="modulepreload" href="/assets/lib-BI4JmFvl.js"/><link rel="modulepreload" href="/assets/prepare-body-DQ6EGS-p.js"/><link rel="modulepreload" href="/assets/lib-BSCknEm5.js"/><link rel="modulepreload" href="/assets/design-system-jH8JUZia.js"/><link rel="modulepreload" href="/assets/MonthlyAiSpendLimitDialog-DvNoYO7A.js"/><link rel="modulepreload" href="/assets/useConnectorCatalog-gUrsVLkC.js"/><link rel="modulepreload" href="/assets/useForgeResetLabel-Zi11qeZ7.js"/><link rel="modulepreload" href="/assets/dist-BK4-Ebb1.js"/><link rel="modulepreload" href="/assets/PromptAgentSelectContainer-DXoIQ51s.js"/><link rel="modulepreload" href="/assets/forge-percent-used-D0UlYi-z.js"/><link rel="modulepreload" href="/assets/attachments.client-CEzU5Cm6.js"/><link rel="modulepreload" href="/assets/selectors-CTAFr2g7.js"/><link rel="modulepreload" href="/assets/index.browser-DB5Xbtkk.js"/><link rel="modulepreload" href="/assets/dist-Bi6gVI_m.js"/><link rel="modulepreload" href="/assets/design-system-thumbnails-C4vmvXUu.js"/><link rel="modulepreload" href="/assets/useEnsureSkillsLoaded-rbXuLTKK.js"/><link rel="modulepreload" href="/assets/format-CzyAl8ei.js"/><link rel="modulepreload" href="/assets/w3c-keyname-BFGko_Fn.js"/><link rel="modulepreload" href="/assets/projects-views-DdUy-q6B.js"/><link rel="modulepreload" href="/assets/FiltersBar-BFKvJBhi.js"/><link rel="modulepreload" href="/assets/ProjectGridSkeleton-DoV8PRk1.js"/><link rel="modulepreload" href="/assets/useTeamPublishStatusEnabled-jIAN9fhK.js"/><link rel="modulepreload" href="/assets/DashboardPageLayout-DZKKxv47.js"/><link rel="modulepreload" href="/assets/useProjectLayout-D8XT0ZFX.js"/><link rel="modulepreload" href="/assets/SharedSitesTabContent-BvfzV9vU.js"/><link rel="modulepreload" href="/assets/ProjectSearchInput-Cujf2Vz9.js"/><link rel="modulepreload" href="/assets/ProjectFilterMenu-BhTgNKct.js"/><link rel="modulepreload" href="/assets/CardPreviewImage-X2cYpt7e.js"/><link rel="modulepreload" href="/assets/serialize-messages-BUyjS1AW.js"/><link rel="modulepreload" href="/assets/_chat.~._slug._index-DmvZOFHQ.js"/><script type="application/json" id="bolt-build-info">{"revision":"57f66b9","release":"57f66b96a6b2eee86e780351b637d199f5967801"}</script><script>(function setMinViewport() {
+  const MIN_WIDTH = 360;
+
+  function update() {
+    /**
+     * Never let the layout drop below the min width: on narrower screens the
+     * browser scales the page down to fit instead of reflowing or scrolling.
+     */
+    const content = 'width=' + Math.max(window.screen.width, MIN_WIDTH);
+
+    // react owns the node after hydration and may replace it, so look it up on every update
+    document.querySelectorAll('meta[name="viewport"]').forEach((meta) => {
+      if (meta.getAttribute('content') !== content) {
+        meta.setAttribute('content', content);
+      }
+    });
+  }
+
+  update();
+  window.__syncMinViewport = update;
+  window.addEventListener('resize', update);
+  window.addEventListener('orientationchange', update);
+})();
+</script><script>(function detectTheme() {
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  globalThis.prefersDark = prefersDark;
+
+  const themeOption = document.documentElement.getAttribute('data-theme-option');
+
+  if (themeOption === 'system') {
+    document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+  }
+})();
+</script><link rel="stylesheet" href="/assets/src-DCRnbyxm.css#"/><link rel="stylesheet" href="/assets/root-BRbj_nFW.css"/><link rel="stylesheet" href="/static/fonts/fonts-v2.css"/><link rel="stylesheet" href="/assets/_chat-DUdDDZNY.css"/><link rel="stylesheet" href="/assets/PricingLoginDialog-DTqGmnT2.css"/><link rel="stylesheet" href="/assets/Chat-kgrEd8la.css"/><link rel="stylesheet" href="/assets/HomepageBackground-D4Cm3EpT.css#"/><link rel="stylesheet" href="/assets/Prompt-MLeHQsqI.css"/><link rel="stylesheet" href="/assets/Markdown-OAbQrtJ9.css#"/><script>(function createWorkaroundGlobal() {
+  /**
+   * A bug in wrangler injects a __name call in these script tags.
+   *
+   * @see https://github.com/cloudflare/workers-sdk/issues/7107#issuecomment-2454829854
+   */
+  window['__' + 'name'] = () => {
+    // noop
+  };
+})();
+</script><script>(function loadInterFallback() {
+  var linkId = "inter-fallback-stylesheet";
+
+  if (document.getElementById(linkId)) {
+    return;
+  }
+
+  var link = document.createElement('link');
+  link.id = linkId;
+  link.rel = 'stylesheet';
+  link.href = "https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap";
+  link.media = 'print';
+  link.onload = function () {
+    link.media = 'all';
+  };
+  document.head.appendChild(link);
+})();
+</script><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" /></noscript><script>/**
+ * Chrome Translate (and some extensions) swap React-owned text nodes for their own `<font>` wrappers. React keeps
+ * references to the original nodes, so its later `removeChild` / `insertBefore` calls target nodes that are no longer
+ * children of the parent, throw NotFoundError, and take the page down through the app error boundary.
+ *
+ * Only calls that would otherwise throw are intercepted: the stray node is removed from wherever it now lives, and an
+ * insertion against a stray reference node appends instead. The first recovery per method is logged per page load.
+ *
+ * @see https://github.com/facebook/react/issues/11538
+ */
+(function guardDOMMutations() {
+  const { removeChild, insertBefore } = Node.prototype;
+  const reported = new Set();
+
+  function report(method, parent, node) {
+    if (reported.has(method)) {
+      return;
+    }
+
+    reported.add(method);
+
+    const { classList, lang } = document.documentElement;
+
+    console.warn(`[dom-mutation-guard] recovered ${method} on a node that is not a child of its parent`, {
+      method,
+      parent: parent.nodeName,
+      child: node.nodeName,
+      childDetached: node.parentNode === null,
+      translated: classList.contains('translated-ltr') || classList.contains('translated-rtl'),
+      lang,
+    });
+  }
+
+  Node.prototype.removeChild = function guardedRemoveChild(child) {
+    if (child instanceof Node && child.parentNode !== this) {
+      report('removeChild', this, child);
+
+      if (child.parentNode) {
+        removeChild.call(child.parentNode, child);
+      }
+
+      return child;
+    }
+
+    return removeChild.call(this, child);
+  };
+
+  Node.prototype.insertBefore = function guardedInsertBefore(node, referenceNode) {
+    if (referenceNode instanceof Node && referenceNode.parentNode !== this) {
+      report('insertBefore', this, referenceNode);
+
+      return insertBefore.call(this, node, null);
+    }
+
+    return insertBefore.call(this, node, referenceNode);
+  };
+})();
+
+// prevent modifications to the DOM until hydration is finished
+(function blockDOMMutations() {
+  let allowed = false;
+
+  const observer = new MutationObserver((mutations) => {
+    observer.disconnect();
+
+    // we iterate backwards so that the oldValue is always correct by the end, in the case of simultaneous changes
+    mutations.reverse().forEach((mutation) => {
+      if (mutation.type === 'childList') {
+        mutation.addedNodes.forEach((node) => {
+          /**
+           * Modifications to the head do not affect hydration (vite uses this for HMR styles).
+           *
+           * Nodes added as children of the body do not affect hydration (WebContainer uses this for the iframe).
+           */
+          if ([document.head, document.body, document.documentElement].includes(node.parentNode)) {
+            return;
+          }
+
+          if (node.parentNode) {
+            node.parentNode.removeChild(node);
+          }
+        });
+
+        mutation.removedNodes.forEach((node) => {
+          if (mutation.previousSibling) {
+            mutation.target.insertBefore(node, mutation.previousSibling.nextSibling);
+          } else if (mutation.target) {
+            mutation.target.appendChild(node);
+          }
+        });
+      }
+
+      if (mutation.type === 'attributes') {
+        const { target, attributeName, oldValue } = mutation;
+
+        /**
+         * Pages that never hydrate leave this observer on. The Inter fallback link flips `media`
+         * from print to all when its stylesheet arrives, and that change has to stick.
+         */
+        if (attributeName === 'media' && target instanceof Element && target.id === 'inter-fallback-stylesheet') {
+          return;
+        }
+
+        if (attributeName) {
+          if (oldValue === null) {
+            target.removeAttribute(attributeName);
+          } else {
+            target.setAttribute(attributeName, oldValue);
+          }
+        }
+      }
+
+      if (mutation.type === 'characterData') {
+        mutation.target.data = mutation.oldValue ?? '';
+      }
+    });
+
+    observe();
+  });
+
+  function observe() {
+    /**
+     * Deferred module scripts (the client entry that calls __allowDOMMutations and
+     * starts hydration) run BEFORE DOMContentLoaded. Without this guard the observer
+     * would re-arm here after hydration has already begun and revert React's own DOM
+     * writes, breaking hydration ("Root did not complete").
+     */
+    if (allowed) {
+      return;
+    }
+
+    observer.observe(document, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeOldValue: true,
+      characterData: true,
+      characterDataOldValue: true,
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', observe);
+
+  window.__allowDOMMutations = () => {
+    allowed = true;
+    window.removeEventListener('DOMContentLoaded', observe);
+    observer.disconnect();
+    window.__loadingPrompt = document.querySelector('textarea')?.value;
+  };
+})();
+</script><script data-dsn="https://63c9c85c78964d27b2264b54d8439bd3@o4509445939331072.ingest.us.sentry.io/4509866599710721" data-release="57f66b96a6b2eee86e780351b637d199f5967801" data-environment="production" data-route="routes/_chat.~.$slug._index">/**
+ * Reports page loads that never hydrate. React Router's bootstrap script only imports the client
+ * entry after every route module has loaded, so a stalled chunk also stops the Sentry SDK from
+ * starting. This runs inline ahead of the module graph and reports straight to Sentry instead.
+ */
+(function hydrationWatchdog() {
+  const TIMEOUT_MS = 15_000;
+  const config = document.currentScript?.dataset;
+  const dsn = config?.dsn ? new URL(config.dsn) : undefined;
+
+  if (!dsn || navigator.webdriver) {
+    return;
+  }
+
+  /**
+   * The default buffer stops recording at 250 entries, fewer than the chat routes preload, so
+   * modules that finish after it fills would look like they never loaded.
+   */
+  performance.setResourceTimingBufferSize(1_000);
+
+  function report() {
+    if (document.documentElement.dataset.hydrated === 'true') {
+      return;
+    }
+
+    const finished = new Set(performance.getEntriesByType('resource').map((entry) => entry.name));
+
+    // resource timing entries only exist once a request finishes
+    const pendingUrls = Array.from(document.querySelectorAll('link[rel="modulepreload"]'), (link) => link.href).filter(
+      (url) => !finished.has(url),
+    );
+
+    const stage = pendingUrls.length > 0 ? 'loading_modules' : 'hydrating';
+    const eventId = crypto.randomUUID().replaceAll('-', '');
+    const projectId = dsn.pathname.slice(1);
+
+    const event = {
+      event_id: eventId,
+      timestamp: Date.now() / 1000,
+      platform: 'javascript',
+      level: 'error',
+      release: config.release,
+      environment: config.environment,
+      message: `Page did not hydrate within ${TIMEOUT_MS / 1000}s (${stage})`,
+      fingerprint: ['hydration-watchdog', stage],
+
+      // the route id instead of the page URL, which can carry invite tokens and OAuth codes
+      transaction: config.route,
+      tags: { source: 'hydration-watchdog', stage, route: config.route },
+      extra: { pendingUrls, pendingCount: pendingUrls.length, msSinceNavigation: Math.round(performance.now()) },
+      request: { headers: { 'User-Agent': navigator.userAgent } },
+    };
+
+    const envelope = [
+      JSON.stringify({ event_id: eventId, sent_at: new Date().toISOString() }),
+      JSON.stringify({ type: 'event' }),
+      JSON.stringify(event),
+    ].join('\n');
+
+    navigator.sendBeacon(
+      `${dsn.origin}/api/${projectId}/envelope/?sentry_key=${dsn.username}&sentry_version=7`,
+      envelope,
+    );
+  }
+
+  let timer;
+  let visibleSince;
+  let visibleTimeLeft = TIMEOUT_MS;
+
+  // nobody waits on a background tab, so only count time while the page is visible
+  function countVisibleTime() {
+    const visible = document.visibilityState === 'visible';
+
+    if (visible && visibleSince === undefined) {
+      visibleSince = performance.now();
+      timer = setTimeout(() => {
+        document.removeEventListener('visibilitychange', countVisibleTime);
+        report();
+      }, visibleTimeLeft);
+    } else if (!visible && visibleSince !== undefined) {
+      clearTimeout(timer);
+      visibleTimeLeft -= performance.now() - visibleSince;
+      visibleSince = undefined;
+    }
+  }
+
+  document.addEventListener('visibilitychange', countVisibleTime);
+  countVisibleTime();
+})();
+</script><meta name="sentry-trace" content="1a3ad21243954bb1b00e8e858c6664f4-9cb5bd78d9c4ec8e-1"/><meta name="baggage" content="sentry-environment=production,sentry-release=57f66b96a6b2eee86e780351b637d199f5967801,sentry-public_key=a2f02ffb9d5f16260f262b40e72c0efe,sentry-trace_id=1a3ad21243954bb1b00e8e858c6664f4,sentry-org_id=4509445939331072,sentry-transaction=GET%20%2F~%2F%3Aslug,sentry-sampled=true,sentry-sample_rand=0.1701897388474659,sentry-sample_rate=0.5"/></head><body class="bg-bolt-ds-bgSecondary"><div id="root" class="w-full"><div class="flex w-full h-full min-h-0 overflow-hidden"><div class="flex min-w-0 flex-1 flex-col min-h-0 overflow-hidden"><div class="flex min-w-0 flex-1 flex-col border-bolt-ds-borderPrimary bg-bolt-ds-bgSecondary min-h-0 overflow-hidden"><div class="mkt-nav-sentinel" aria-hidden="true"></div><header class="mkt-nav-shell"><div><nav aria-label="Primary" data-orientation="horizontal" dir="ltr" class="mkt-nav mkt-nav--solid"><div class="mkt-nav-inner"><button class="mkt-nav-back" data-mobile-back="true" aria-label="Back to main menu" inert=""><span class="i-heroicons:chevron-left mkt-nav-back-icon" aria-hidden="true"></span>Back</button><a href="/" class="mkt-nav-logo" aria-label="bolt.new home"><svg viewBox="0 0 85 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M26.1121 20.9491C21.0582 20.9491 18.4869 17.9995 18.4869 14.3126C18.4869 9.9472 21.9744 5.99476 27.0283 5.99476C32.0822 5.99476 34.6535 8.94434 34.6535 12.6313C34.6535 16.9967 31.166 20.9491 26.1121 20.9491ZM26.319 16.2593C28.0923 16.2593 29.2154 14.6665 29.2154 12.8968C29.2154 11.481 28.2992 10.6846 26.8214 10.6846C25.0481 10.6846 23.925 12.2774 23.925 14.0471C23.925 15.4629 24.8412 16.2593 26.319 16.2593Z" fill="#fff"></path><path d="M40.0368 20.5952H34.717L39.0615 0.921487H44.3814L40.0368 20.5952Z" fill="#fff"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M10.4272 20.9491C8.80168 20.9491 7.20572 20.3592 6.28951 19.0909L5.96635 20.5867L0 23.75L0.644095 20.5867L4.9891 0.921487H10.309L8.77213 7.853C10.0134 6.49619 11.1661 5.99476 12.6438 5.99476C15.8358 5.99476 17.9637 8.08896 17.9637 11.9234C17.9637 15.8758 15.5107 20.9491 10.4272 20.9491ZM12.4665 13.0443C12.4665 14.873 11.1661 16.2593 9.48145 16.2593C8.53569 16.2593 7.6786 15.9053 7.11705 15.2859L7.94459 11.658C8.56524 11.0385 9.27456 10.6846 10.1021 10.6846C11.373 10.6846 12.4665 11.6285 12.4665 13.0443Z" fill="#fff"></path><path d="M49.9163 20.9491C46.8426 20.9491 44.6555 19.8283 44.6555 17.3506C44.6555 17.1442 44.6851 16.6427 44.7737 16.2298L45.9264 10.9501H43.562L44.5964 6.34871H46.9608L47.8179 2.45527L53.7735 0L53.1378 2.46127L52.2807 6.34871H55.1771L54.1426 10.9501H51.2462L50.4778 14.4306C50.4187 14.696 50.3892 14.991 50.3892 15.109C50.3892 15.7874 50.8029 16.2593 51.7191 16.2593C51.9851 16.2593 52.3693 16.1708 52.458 16.1118V20.3592C51.8965 20.7427 50.8916 20.9491 49.9163 20.9491Z" fill="#fff"></path><path d="M56.461 21.0087C55.7527 21.0087 55.1886 20.4196 55.1886 19.7127C55.1886 18.8879 55.897 18.1941 56.7234 18.1941C57.4317 18.1941 57.9958 18.7832 57.9958 19.4901C57.9958 20.3149 57.2875 21.0087 56.461 21.0087Z" fill="#fff"></path><path d="M65.3576 20.8386H62.9964L63.7309 17.5133C63.7572 17.3955 63.8097 17.186 63.8097 17.0289C63.8097 16.5969 63.4292 16.4398 63.0488 16.4398C62.5372 16.4398 62.183 16.7016 61.9338 16.9242L61.068 20.8386H58.7068L60.1104 14.5153H62.4716L62.3011 15.2354C62.7602 14.8164 63.3374 14.3582 64.295 14.3582C65.6199 14.3582 66.3807 15.0783 66.3807 16.0209C66.3807 16.1256 66.3414 16.4136 66.3151 16.5314L65.3576 20.8386Z" fill="#fff"></path><path d="M70.256 20.9956C68.2096 20.9956 66.7929 19.9745 66.7929 18.1155C66.7929 16.0994 68.3408 14.3582 70.5577 14.3582C72.1319 14.3582 73.5223 15.3139 73.5223 17.2384C73.5223 17.6704 73.4436 18.1679 73.3781 18.4035H69.1279V18.4166C69.1279 18.5083 69.5083 19.2021 70.4265 19.2021C70.925 19.2021 71.5153 19.0843 71.8039 18.8879L72.5254 20.4196C71.8826 20.8255 71.0169 20.9956 70.256 20.9956ZM69.3509 16.9111H71.4366V16.8718C71.4366 16.6885 71.2136 16.1518 70.4659 16.1518C69.8363 16.1518 69.4296 16.6362 69.3509 16.9111Z" fill="#fff"></path><path d="M81.7599 20.8386H79.1888L78.9265 17.3038L77.1293 20.8386H74.5582L74.1254 14.5153H76.4866L76.5521 17.9977L78.4411 14.5153H80.5531L80.881 17.9977L82.4945 14.5153H85L81.7599 20.8386Z" fill="#fff"></path></svg></a><div class="mkt-nav-list"><div style="position:relative"><ul data-orientation="horizontal" class="mkt-nav-items" dir="ltr"><li><button id="radix-_R_1iqalcj5_-trigger-solutions" data-state="closed" aria-expanded="false" aria-controls="radix-_R_1iqalcj5_-content-solutions" class="mkt-nav-link" data-radix-collection-item="">Solutions<span class="i-heroicons:chevron-down mkt-nav-chev" aria-hidden="true"></span></button></li><li><button id="radix-_R_1iqalcj5_-trigger-resources" data-state="closed" aria-expanded="false" aria-controls="radix-_R_1iqalcj5_-content-resources" class="mkt-nav-link" data-radix-collection-item="">Resources<span class="i-heroicons:chevron-down mkt-nav-chev" aria-hidden="true"></span></button></li><li><a href="/careers" class="mkt-nav-link" data-radix-collection-item="">Careers</a></li><li><a href="/pricing" class="mkt-nav-link" data-radix-collection-item="">Pricing</a></li></ul></div></div><div class="mkt-nav-right"><div class="mkt-nav-actions"><button type="button" class="mkt-nav-signin">Sign in</button><button class="flex items-center justify-center font-medium shrink-0 min-w-0 max-w-full rounded-md focus-visible:outline-2 disabled:op-50 relative disabled:cursor-not-allowed transition-colors bg-bolt-ds-brand [&amp;:hover:where(:not(:disabled))]:bg-bolt-ds-brandHover text-bolt-ds-onNeutral focus-visible:outline-bolt-ds-brandHover gap-1 text-sm px-3 h-9 isolate overflow-hidden max-sm:h-11" type="button"><span class="truncate">Get Started</span></button></div><button class="mkt-nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mkt-nav-mobile"><span></span><span></span><span></span></button></div></div><div class="mkt-nav-viewport-wrap" inert=""></div></nav><div class="mkt-nav-scrim" aria-hidden="true"></div><div class="mkt-nav-mobile" id="mkt-nav-mobile" aria-hidden="true" inert=""><div class="mkt-nav-mobile-body"><div class="mkt-nav-mobile-view is-active" data-view="home"><button class="mkt-nav-mobile-item" data-drill="solutions">Solutions<span class="i-heroicons:chevron-right mkt-nav-mobile-chev" aria-hidden="true"></span></button><button class="mkt-nav-mobile-item" data-drill="resources">Resources<span class="i-heroicons:chevron-right mkt-nav-mobile-chev" aria-hidden="true"></span></button><a class="mkt-nav-mobile-item" href="/careers">Careers</a><a class="mkt-nav-mobile-item" href="/pricing">Pricing</a></div><div class="mkt-nav-mobile-view" data-view="solutions" inert=""><a href="/solutions/ai-for-small-business" class="mkt-nav-mobile-feature"><p class="mkt-nav-mobile-feature-title">AI for Small Business<!-- --> →</p><p class="mkt-nav-mobile-feature-desc">Custom apps for your business, built in an afternoon — no code, no developer, no $100K project.</p></a><div class="contents"><p class="mkt-nav-mobile-heading">Top Use Cases</p><div class="mkt-nav-mobile-links"><a href="/use-cases/ai-app-builder">AI App Builder</a><a href="/use-cases/ai-website-builder">AI Website Builder</a><a href="/use-cases/custom-crm-software">SaaS Dev</a><a href="/use-cases/ai-prototyping-tools">Prototyping</a><a href="/use-cases">All Use Cases</a></div></div><div class="contents"><p class="mkt-nav-mobile-heading">Business Type</p><div class="mkt-nav-mobile-links"><a href="/solutions/ai-for-entrepreneurs">Entrepreneurs</a><a href="/solutions/ai-for-small-business">Small Business</a><a href="/solutions/ai-for-agencies">Agencies</a><a href="/enterprise">Enterprise</a><a href="/solutions">All Solutions</a></div></div></div><div class="mkt-nav-mobile-view" data-view="resources" inert=""><a href="/resources/templates" class="mkt-nav-mobile-feature"><p class="mkt-nav-mobile-feature-title">Bolt Templates<!-- --> →</p><p class="mkt-nav-mobile-feature-desc">Production-ready starting points — dashboards, storefronts, portfolios, and more. Fork one and make it yours.</p></a><div class="contents"><p class="mkt-nav-mobile-heading">Support</p><div class="mkt-nav-mobile-links"><a href="https://discord.com/invite/stackblitz" target="_blank" rel="noopener">Community</a><a href="https://support.bolt.new" target="_blank" rel="noopener">Help Center</a><a href="/platform/security">Security &amp; Trust</a></div></div><div class="contents"><p class="mkt-nav-mobile-heading">Build and Learn</p><div class="mkt-nav-mobile-links"><a href="/blog">Blog</a><a href="/resources/templates">Templates</a></div></div></div></div><div class="mkt-nav-mobile-footer"><button class="flex items-center justify-center font-medium shrink-0 min-w-0 max-w-full rounded-md focus-visible:outline-2 disabled:op-50 relative disabled:cursor-not-allowed transition-colors bg-bolt-ds-brand [&amp;:hover:where(:not(:disabled))]:bg-bolt-ds-brandHover text-bolt-ds-onNeutral focus-visible:outline-bolt-ds-brandHover gap-2 text-sm px-4 isolate overflow-hidden max-sm:h-11 h-11" type="button"><span class="truncate">Get Started</span></button><button type="button" class="mkt-nav-mobile-signin">Sign in</button></div></div></div></header><div role="status" aria-label="Loading" class="fixed inset-0 flex items-center justify-center bg-bolt-ds-bgSecondary"><div class="i-bolt:logos-bolt-b size-16 text-bolt-ds-textTertiary opacity-50 animate-pulse" aria-hidden="true"></div></div></div></div></div><section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false"></section></div><script>((u,d)=>{if(!window.history.state||!window.history.state.key){let p=Math.random().toString(32).slice(2);window.history.replaceState({key:p},"")}try{let p=JSON.parse(sessionStorage.getItem(u)||"{}")[d||window.history.state.key];typeof p=="number"&&window.scrollTo(0,p)}catch(p){console.error(p),sessionStorage.removeItem(u)}})("react-router-scroll-positions", null)</script><script>window.__reactRouterContext = {"basename":"/","future":{"unstable_optimizeDeps":false,"v8_passThroughRequests":false,"v8_trailingSlashAwareDataRequests":false,"unstable_previewServerPrerendering":false,"v8_middleware":true,"v8_splitRouteModules":false,"v8_viteEnvironmentApi":false},"routeDiscovery":{"mode":"lazy","manifestPath":"/__manifest"},"ssr":true,"isSpaMode":false};window.__reactRouterContext.stream = new ReadableStream({start(controller){window.__reactRouterContext.streamController = controller;}}).pipeThrough(new TextEncoderStream());</script><script type="module" async="">;
+import * as route0 from "/assets/root-C_Kf2Tbp.js";
+import * as route1 from "/assets/_chat-CxWtVPpl.js";
+import * as route2 from "/assets/_chat.~._slug-DU6hDPeT.js";
+import * as route3 from "/assets/_chat.~._slug._index-DmvZOFHQ.js";
+  window.__reactRouterManifest = {
+  "entry": {
+    "module": "/assets/entry.client-CPvm-vB-.js",
+    "imports": [
+      "/assets/rolldown-runtime-BglTNQHK.js",
+      "/assets/pwa-install-capture-D1c5oFOH.js",
+      "/assets/client-oFFrw12Z.js",
+      "/assets/isBrowser-B9pfas_Q.js",
+      "/assets/sentry-Cup3AZgS.js",
+      "/assets/app-version-Cke8jgBX.js",
+      "/assets/breadcrumbs-BIjduB0D.js",
+      "/assets/react-vendor-C6D5kxKx.js",
+      "/assets/src-KVgqshw1.js",
+      "/assets/constants-DOdSDiHC.js",
+      "/assets/sentry.client-D4XieetK.js",
+      "/assets/isMobileDevice-BC6Lofqc.js",
+      "/assets/serialize-error-BYIQYSEg.js",
+      "/assets/logger-DEKLJWb-.js",
+      "/assets/bundle-mjs-D8b284Le.js",
+      "/assets/tslib.es6-C4hoxpJD.js"
+    ],
+    "css": [
+      "/assets/src-DCRnbyxm.css#"
+    ]
+  },
+  "routes": {
+    "root": {
+      "id": "root",
+      "path": "",
+      "hasAction": false,
+      "hasLoader": true,
+      "hasClientAction": false,
+      "hasClientLoader": false,
+      "hasClientMiddleware": false,
+      "hasDefaultExport": true,
+      "hasErrorBoundary": true,
+      "module": "/assets/root-C_Kf2Tbp.js",
+      "imports": [
+        "/assets/rolldown-runtime-BglTNQHK.js",
+        "/assets/pwa-install-capture-D1c5oFOH.js",
+        "/assets/client-oFFrw12Z.js",
+        "/assets/isBrowser-B9pfas_Q.js",
+        "/assets/sentry-Cup3AZgS.js",
+        "/assets/app-version-Cke8jgBX.js",
+        "/assets/breadcrumbs-BIjduB0D.js",
+        "/assets/react-vendor-C6D5kxKx.js",
+        "/assets/src-KVgqshw1.js",
+        "/assets/constants-DOdSDiHC.js",
+        "/assets/sentry.client-D4XieetK.js",
+        "/assets/isMobileDevice-BC6Lofqc.js",
+        "/assets/serialize-error-BYIQYSEg.js",
+        "/assets/logger-DEKLJWb-.js",
+        "/assets/bundle-mjs-D8b284Le.js",
+        "/assets/tslib.es6-C4hoxpJD.js",
+        "/assets/react-B83mA-f8.js",
+        "/assets/es-BPsFUaBw.js",
+        "/assets/compare-IkewsJlg-BASDlGhi.js",
+        "/assets/client-only-kFD6LM_O.js",
+        "/assets/use-hydrated-BF5mjEYb.js",
+        "/assets/analytics-BRPh0-4C.js",
+        "/assets/registration-thMbEZM8.js",
+        "/assets/ErrorBoundary-CovD8QTd.js",
+        "/assets/growthbook-DZuaIU4e.js",
+        "/assets/theme-CpyWdWbL.js",
+        "/assets/constants-CBxv4IKJ.js",
+        "/assets/fetch-S9PnFAoe.js",
+        "/assets/api-client-BlWBqypi.js",
+        "/assets/login-BqohE2UA.js",
+        "/assets/settings-nEZscqt8.js",
+        "/assets/cello-attribution-B9A3IgRR.js",
+        "/assets/LoginDialog.client-Cvdaegaz.js",
+        "/assets/useDebuggerEnabled-BxetrhiW.js",
+        "/assets/preload-helper-DmtoHkWD.js",
+        "/assets/useMobileProjectMenuDeepLink-CaSk5qmy.js",
+        "/assets/publish-link-CdHfAf-O.js",
+        "/assets/constants-B0-wBgHR.js",
+        "/assets/classNames-BrjbMS3s.js",
+        "/assets/stores-D2KKLWr2.js",
+        "/assets/useAppShellLocked-BIWAEoJ_.js",
+        "/assets/cello-config-5Skc42L1.js",
+        "/assets/chat-started-CeWxx6Om.js",
+        "/assets/queryClient-QXEpAP8I.js",
+        "/assets/QueryClientProvider-BkbhZ8bt.js",
+        "/assets/search-only-navigation-BsVMk05u.js",
+        "/assets/urls-D6MqoJEe.js",
+        "/assets/database-tabs-CvIArRPL.js",
+        "/assets/effectiveTier-Nyy8lboH.js",
+        "/assets/retry-Czcm_IrI.js",
+        "/assets/tslib.es6-9P17Lodo.js",
+        "/assets/load-script-CMVhRNua.js",
+        "/assets/helpers-sUuVrrZu.js",
+        "/assets/metric-helpers-DfinH8Lg.js",
+        "/assets/callback-BEIzpEGB.js",
+        "/assets/middleware-DH4jIGvL.js",
+        "/assets/gracefulDecodeURIComponent-DsDajNSx.js",
+        "/assets/cello-team-join-Dk1Znsqk.js",
+        "/assets/atom-Dp1A_hTl.js",
+        "/assets/computed-BDhcsVrD.js",
+        "/assets/dist-DtGrci_Y.js",
+        "/assets/noops-BQx8tX6V.js",
+        "/assets/promises-hoKX-NCG.js",
+        "/assets/agents-n8WC5azz.js",
+        "/assets/page-visibility-DrAIoaDK.js",
+        "/assets/LazyLoadWrapper-Dj0t5c3k.js",
+        "/assets/url-Dwf7xPA-.js",
+        "/assets/BoltLogoSimple-BKYgHaNc.js",
+        "/assets/LoginButton-Dhiv-0RP.js",
+        "/assets/useRestoreNewSignUpPrompt-B8GpXulr.js",
+        "/assets/LoadingDots-ByWP3Iq7.js",
+        "/assets/query-Cn2_78b1.js",
+        "/assets/mutation-B6wO6Yau.js",
+        "/assets/infiniteQueryBehavior-5xPX-Ty0.js"
+      ],
+      "css": [
+        "/assets/src-DCRnbyxm.css#",
+        "/assets/root-BRbj_nFW.css"
+      ]
+    },
+    "routes/_chat": {
+      "id": "routes/_chat",
+      "parentId": "root",
+      "hasAction": false,
+      "hasLoader": true,
+      "hasClientAction": false,
+      "hasClientLoader": false,
+      "hasClientMiddleware": false,
+      "hasDefaultExport": true,
+      "hasErrorBoundary": false,
+      "module": "/assets/_chat-CxWtVPpl.js",
+      "imports": [
+        "/assets/rolldown-runtime-BglTNQHK.js",
+        "/assets/react-vendor-C6D5kxKx.js",
+        "/assets/react-B83mA-f8.js",
+        "/assets/client-only-kFD6LM_O.js",
+        "/assets/src-KVgqshw1.js",
+        "/assets/AgentSwitchDialog-DpWg1OSa.js",
+        "/assets/agents-n8WC5azz.js",
+        "/assets/useQuery-DYJYPBmm.js",
+        "/assets/TeamCreationDialogs.client-CfkhURtO.js",
+        "/assets/classNames-BrjbMS3s.js",
+        "/assets/fetch-S9PnFAoe.js",
+        "/assets/lifecycle-teams-B26z1ELX.js",
+        "/assets/organizations-BblKNm9w.js",
+        "/assets/constants-DOdSDiHC.js",
+        "/assets/useChatAgent-BGjXye-W.js",
+        "/assets/membershipApi-DWDiXcze.js",
+        "/assets/formatBillingCalendarDate-DWFapAa0.js",
+        "/assets/useTeamInvites-CaNxLkhL.js",
+        "/assets/useV1AgentRetired-DWqIKvjq.js",
+        "/assets/organization-members-DK3pYgtt.js",
+        "/assets/designSystemStepper-CKRyKjZD.js",
+        "/assets/atom-Dp1A_hTl.js",
+        "/assets/computed-BDhcsVrD.js",
+        "/assets/helpers-CeD0-0_o.js",
+        "/assets/pricing-7-YcuMrW.js",
+        "/assets/settings-nEZscqt8.js",
+        "/assets/teamPlans-zoLtbSQ_.js",
+        "/assets/analytics-BRPh0-4C.js",
+        "/assets/withSpinner-DUdjY6iY.js",
+        "/assets/project-open-BE4WkanB.js",
+        "/assets/describe-pending-transfer-BnWimi_k.js",
+        "/assets/useDesignSystemMutationHelpers-Dtf2dn9O.js",
+        "/assets/useDesignSystemDraft-D3RuLUJC.js",
+        "/assets/useDesignSystems-OFVXQonw.js",
+        "/assets/sign-out-B1NO_-Vk.js",
+        "/assets/config-reprLX9F.js",
+        "/assets/urls-D6MqoJEe.js",
+        "/assets/retry-Czcm_IrI.js",
+        "/assets/usePublishRequestReview-D1lQVzvy.js",
+        "/assets/resume-netlify-publish-CIv8BISi.js",
+        "/assets/menu-D-sOpG-C.js",
+        "/assets/Header-CvHsOLCP.js",
+        "/assets/handler-CW077lZu.js",
+        "/assets/LazyLoadWrapper-Dj0t5c3k.js",
+        "/assets/UpgradePlanDialogs-B2rDoJCs.js",
+        "/assets/useFreeTrialOffer-BScMqeRZ.js",
+        "/assets/PricingLoginDialog-Bbf4z7Q9.js",
+        "/assets/common-B73ZKEXK.js",
+        "/assets/useForgePlanCheckout-Dim6-DfD.js",
+        "/assets/QueryClientProvider-BkbhZ8bt.js",
+        "/assets/subscriptionApi-C1qGNsYf.js",
+        "/assets/logger-DEKLJWb-.js",
+        "/assets/StripeCheckoutFrame-C8yEp_Cs.js",
+        "/assets/Link-C50SFnhK.js",
+        "/assets/app-version-Cke8jgBX.js",
+        "/assets/serialize-error-BYIQYSEg.js",
+        "/assets/queryOptions-BdDfITZx.js",
+        "/assets/client-oFFrw12Z.js",
+        "/assets/constants-CycF1SlB.js",
+        "/assets/user-data-rights-BVRz4d67.js",
+        "/assets/IndexLayout-DVcd5yEd.js",
+        "/assets/meta-DJLsSrou.js",
+        "/assets/noops-BQx8tX6V.js",
+        "/assets/preload-helper-DmtoHkWD.js",
+        "/assets/use-hydrated-BF5mjEYb.js",
+        "/assets/bundle-mjs-D8b284Le.js",
+        "/assets/tslib.es6-C4hoxpJD.js",
+        "/assets/constants-CBxv4IKJ.js",
+        "/assets/query-Cn2_78b1.js",
+        "/assets/sentry-Cup3AZgS.js",
+        "/assets/effectiveTier-Nyy8lboH.js",
+        "/assets/promises-hoKX-NCG.js",
+        "/assets/useMutation-DaUz6Hs8.js",
+        "/assets/observe-root-theme-Bj4UBq4G.js",
+        "/assets/dist-Chk8ZrMw.js",
+        "/assets/easings-B37tiVbz.js",
+        "/assets/request-with-auth-CH1C6LiL.js",
+        "/assets/plural-BzVSWRtJ.js",
+        "/assets/projects-Cx3h6gnr.js",
+        "/assets/format-CIPjITYF.js",
+        "/assets/format-Dgvu6cME.js",
+        "/assets/animationVariants-BD9ovh6c.js",
+        "/assets/ClippedTextTooltip-DvM4AEZN.js",
+        "/assets/AccountDisplay-DAps3Vw5.js",
+        "/assets/PricingCardBase-DbmYAfIv.js",
+        "/assets/free-team-inference-Du_bjcA7.js",
+        "/assets/scroll-BH6gtWXu.js",
+        "/assets/Accordion-DPhRSpTq.js",
+        "/assets/confetti-CRhFv8t0.js",
+        "/assets/dist-BrTP2Rob.js",
+        "/assets/MemberDescription-B5Qm-Koz.js",
+        "/assets/PaymentRenewalBanner-B38e69X8.js",
+        "/assets/CancellationFlow.client-CShfavhr.js",
+        "/assets/AccountSelectMenu-CwjxAjy0.js",
+        "/assets/InactiveSubscriptionBanner-2MWdh9av.js",
+        "/assets/organizations-CvErCMwr.js",
+        "/assets/isBrowser-B9pfas_Q.js",
+        "/assets/tslib.es6-9P17Lodo.js",
+        "/assets/load-script-CMVhRNua.js",
+        "/assets/helpers-sUuVrrZu.js",
+        "/assets/metric-helpers-DfinH8Lg.js",
+        "/assets/callback-BEIzpEGB.js",
+        "/assets/middleware-DH4jIGvL.js",
+        "/assets/gracefulDecodeURIComponent-DsDajNSx.js",
+        "/assets/isMobileDevice-BC6Lofqc.js",
+        "/assets/sentry.client-D4XieetK.js",
+        "/assets/dist-DtGrci_Y.js",
+        "/assets/page-visibility-DrAIoaDK.js",
+        "/assets/chat-started-CeWxx6Om.js",
+        "/assets/constants-DeMnapG5.js",
+        "/assets/mutation-B6wO6Yau.js",
+        "/assets/shim-C4MDhjJE.js",
+        "/assets/lifecycle-checkout-Da2C-LFL.js",
+        "/assets/cello-attribution-B9A3IgRR.js",
+        "/assets/cello-team-join-Dk1Znsqk.js",
+        "/assets/util-qU6_okXD.js",
+        "/assets/pagination-DAsth4U2.js",
+        "/assets/url-Dwf7xPA-.js",
+        "/assets/src-CsNNI4vN.js",
+        "/assets/streams-R4BndQ51.js",
+        "/assets/api-client-BlWBqypi.js",
+        "/assets/network-diagnostics-D7gM6tM8.js",
+        "/assets/file-limits-BAq-HnzM.js",
+        "/assets/path-BAlJdj-3.js",
+        "/assets/workDir-tbmKBC5w.js",
+        "/assets/text_line_stream-CohwJt0m.js",
+        "/assets/types-Ci-3eD91.js",
+        "/assets/subscription-BlGbq57O.js",
+        "/assets/billing-portal-1-gGX-qk.js",
+        "/assets/sdk.gen-DGWSsa9l.js",
+        "/assets/with-deadline-CFgbcogP.js",
+        "/assets/theme-CpyWdWbL.js",
+        "/assets/growthbook-DZuaIU4e.js",
+        "/assets/MarketingNav-eKnT0guh.js",
+        "/assets/use-reduced-motion-COaWE1xn.js",
+        "/assets/UpgradeButton-h8hjN8HN.js",
+        "/assets/useMobilePreviewIsDisabled-DfogLeYB.js",
+        "/assets/mobile-preview-overlay-DCvF7fZO.js",
+        "/assets/useCanPublishProject-Cptw7d-N.js",
+        "/assets/useHostingEnabled-DkswAvX2.js",
+        "/assets/analytics-DxIfoPxY.js",
+        "/assets/stripe-BNJALBVA.js",
+        "/assets/integration-settings-JvYw-smQ.js",
+        "/assets/database-navigation-DBn1_Jb5.js",
+        "/assets/useProjectsOwnerContext-D2zz7fYD.js",
+        "/assets/projects-DB2ipw3f.js",
+        "/assets/useProjectRename-B3hYsZBo.js",
+        "/assets/webcontainer-CRFQV1R1.js",
+        "/assets/errors-BneVfDI4.js",
+        "/assets/useMobileProjectMenuDeepLink-CaSk5qmy.js",
+        "/assets/flags-CWxuxQrT.js",
+        "/assets/publish-request-BdGpvRTH.js",
+        "/assets/store-LKfLbk38.js",
+        "/assets/useSearchedSnapshots-BU9FxJgo.js",
+        "/assets/utils-BkHMbVT_.js",
+        "/assets/version-history-gDBSgoyP.js",
+        "/assets/teamTemplates-DOvi1utX.js",
+        "/assets/open-account-projects-9mPDnJQC.js",
+        "/assets/registration-thMbEZM8.js",
+        "/assets/dashboard-nav-items-A_i_IEOd.js",
+        "/assets/constants-B0-wBgHR.js",
+        "/assets/stores-D2KKLWr2.js",
+        "/assets/LoginDialog.client-Cvdaegaz.js",
+        "/assets/useProjectCollaborationV2-BG-9T_aX.js",
+        "/assets/formatDistance-Do6OqTbl.js",
+        "/assets/email-DftlBBUO.js",
+        "/assets/domains-DCpqNmYI.js",
+        "/assets/unpublish-project-CPMb77vj.js",
+        "/assets/useUpgradeCards-BOt55kYp.js",
+        "/assets/usePublishProject-C8CLxNnZ.js",
+        "/assets/BoltLogoSimple-BKYgHaNc.js",
+        "/assets/LoginButton-Dhiv-0RP.js",
+        "/assets/login-BqohE2UA.js",
+        "/assets/useRestoreNewSignUpPrompt-B8GpXulr.js",
+        "/assets/LoadingDots-ByWP3Iq7.js",
+        "/assets/dom-snapshot-storage-LlsSboBd.js",
+        "/assets/artifacts-EvvC6OBH.js",
+        "/assets/__vite-browser-external-D6_iZtg0.js",
+        "/assets/path-browserify-Dv94LL06.js",
+        "/assets/is-binary-file-BquXBdPq.js",
+        "/assets/chat-hooks-B1PEt7Wk.js",
+        "/assets/snapshot-transport-52H8Zwuz.js",
+        "/assets/detectBrowser-crPu5trS.js",
+        "/assets/download-huUVgDj1.js",
+        "/assets/codestorage-BROQY2CT.js",
+        "/assets/survey-w20PXRM1.js",
+        "/assets/memory-R1TOEn_c.js",
+        "/assets/debounce-Ccx49p44.js",
+        "/assets/analytics-DRj3_5mW.js",
+        "/assets/jszip.min-DTPTvXA8.js",
+        "/assets/oauth-same-tab-BWrQGjoZ.js",
+        "/assets/ai-BkPEE7xx.js",
+        "/assets/unreachable-DjAiKmQU.js",
+        "/assets/supabase-IMngkvxM.js",
+        "/assets/markers-bTopDNgM.js",
+        "/assets/src-ZPldWpNb.js",
+        "/assets/lifecycle-distribution-BC0JYAMt.js",
+        "/assets/differenceInMilliseconds-BlkhT9OX.js",
+        "/assets/proctor-CtXuddHA.js",
+        "/assets/user-sT9coq0m.js",
+        "/assets/DisabledTooltip-2Wp8_o61.js",
+        "/assets/lifecycle-github-connect-BCUNDT1O.js",
+        "/assets/init-ref-DRUb-Csl.js",
+        "/assets/site-protection-CjSTwIeZ.js",
+        "/assets/published-site-visibility-CCrPyfac.js",
+        "/assets/TextShimmer-CNail8Ni.js",
+        "/assets/ConfirmationDialog.client-B597Ow3n.js",
+        "/assets/useReturnFocusOnClose-NF8eOUwK.js",
+        "/assets/flags-DTzHvaHL.js",
+        "/assets/prettyEncodeComponent-D9zw-HD2.js",
+        "/assets/useInfiniteQuery-Dzwp__I5.js",
+        "/assets/infiniteQueryOptions-Zg6BuBo7.js",
+        "/assets/infiniteQueryBehavior-5xPX-Ty0.js",
+        "/assets/useApplications-5Yd6qaMA.js",
+        "/assets/domains-iiREvG3x.js",
+        "/assets/local-storage-C_jMHRgw.js",
+        "/assets/useProjectConnections-C4SkpetJ.js",
+        "/assets/project-connections-BG9uNSBn.js",
+        "/assets/deploy.client-6Dif_LdW.js",
+        "/assets/flags-C3Vyv9oC.js",
+        "/assets/scroll-overflow-mask-DTCeCPv3.js",
+        "/assets/publish-link-CdHfAf-O.js",
+        "/assets/useMutationState-CDXgxkKv.js",
+        "/assets/theme-xcluehFv.js",
+        "/assets/useTrackOnMount-bfZNLL4J.js",
+        "/assets/client-error-sz6VIueq.js",
+        "/assets/useGithubReconnectionNotice-sgm3fx-4.js",
+        "/assets/lifecycle-plan-gates-le89dtGd.js",
+        "/assets/EditBoltSubdomainDialog-O56ueaZq.js",
+        "/assets/UnpublishProjectConfirmationDialog-BZRUNvWk.js",
+        "/assets/useLiteExitOffer-lhEa0suE.js",
+        "/assets/use-motion-value-DnEsRcjb.js",
+        "/assets/mutationOptions-CZT0Ct-s.js",
+        "/assets/availableDomains-BcDfP7y2.js",
+        "/assets/useDashboardPageViewed-BHrbd5GN.js",
+        "/assets/dashboard-events-A8EXNj7L.js",
+        "/assets/dist-3UeVN0PO.js",
+        "/assets/domainPurchases-DvzoDLmn.js",
+        "/assets/plan-tier-DXmjR5wk.js",
+        "/assets/formatInTimeZone-BqTLYDw1.js",
+        "/assets/getDefaultOptions-DrnRvyex.js",
+        "/assets/SearchInput-CoDi-yDv.js",
+        "/assets/ActionMenu-BrN6Wh1o.js",
+        "/assets/Pagination-Css7R5sb.js",
+        "/assets/usePaginatedData-BK4Jw1hw.js",
+        "/assets/designSystems-BIayI2z7.js",
+        "/assets/dist-DDbBH9pq.js",
+        "/assets/promo-models-BS_sW7js.js",
+        "/assets/formatDistanceToNow-rpyNHAgv.js",
+        "/assets/command-C_0kZj2B.js",
+        "/assets/useAppShellLocked-BIWAEoJ_.js",
+        "/assets/useAccountDeletedToast-DMragV7r.js",
+        "/assets/cello-config-5Skc42L1.js",
+        "/assets/useInitializeUserStore-B8C-fSrA.js",
+        "/assets/useApplicationOAuthError-oAymzvu8.js",
+        "/assets/Logo-BcDsr77d.js",
+        "/assets/dist-Ct2HimMn.js",
+        "/assets/useCelloRewardLabel-BUnk2834.js",
+        "/assets/flags-JKNXnIee.js",
+        "/assets/time-D51Oi3nG.js",
+        "/assets/Sheet-czH6c8Kn.js",
+        "/assets/analytics-DXr3Y2hr.js",
+        "/assets/differenceInDays-6xiM-EYp.js",
+        "/assets/isYesterday-D_kyCc5j.js",
+        "/assets/addDays-BofJr9fa.js",
+        "/assets/constructNow-BzBMW4wS.js",
+        "/assets/isSameDay-BRz6lXke.js",
+        "/assets/react-BPkL1MvT.js"
+      ],
+      "css": [
+        "/assets/_chat-DUdDDZNY.css",
+        "/assets/src-DCRnbyxm.css#",
+        "/assets/PricingLoginDialog-DTqGmnT2.css"
+      ]
+    },
+    "routes/_chat.~.$slug": {
+      "id": "routes/_chat.~.$slug",
+      "parentId": "routes/_chat",
+      "path": "~/:slug",
+      "hasAction": false,
+      "hasLoader": true,
+      "hasClientAction": false,
+      "hasClientLoader": false,
+      "hasClientMiddleware": false,
+      "hasDefaultExport": true,
+      "hasErrorBoundary": false,
+      "module": "/assets/_chat.~._slug-DU6hDPeT.js",
+      "imports": [
+        "/assets/rolldown-runtime-BglTNQHK.js",
+        "/assets/react-vendor-C6D5kxKx.js",
+        "/assets/src-KVgqshw1.js",
+        "/assets/client-only-kFD6LM_O.js",
+        "/assets/app-version-Cke8jgBX.js",
+        "/assets/usePublishRequestReview-D1lQVzvy.js",
+        "/assets/logger-DEKLJWb-.js",
+        "/assets/useMutation-DaUz6Hs8.js",
+        "/assets/api-client-BlWBqypi.js",
+        "/assets/constants-DOdSDiHC.js",
+        "/assets/promises-hoKX-NCG.js",
+        "/assets/Chat.client-CO7q3WLn.js",
+        "/assets/client-oFFrw12Z.js",
+        "/assets/react-B83mA-f8.js",
+        "/assets/handler-CW077lZu.js",
+        "/assets/dom-snapshot-storage-LlsSboBd.js",
+        "/assets/fetch-S9PnFAoe.js",
+        "/assets/webcontainer-CRFQV1R1.js",
+        "/assets/useGithubReconnectionNotice-sgm3fx-4.js",
+        "/assets/describe-pending-transfer-BnWimi_k.js",
+        "/assets/QueryClientProvider-BkbhZ8bt.js",
+        "/assets/projects-DB2ipw3f.js",
+        "/assets/store-LKfLbk38.js",
+        "/assets/analytics-BRPh0-4C.js",
+        "/assets/lifecycle-distribution-BC0JYAMt.js",
+        "/assets/settings-nEZscqt8.js",
+        "/assets/resume-netlify-publish-CIv8BISi.js",
+        "/assets/useProjectCollaborationV2-BG-9T_aX.js",
+        "/assets/chat-started-CeWxx6Om.js",
+        "/assets/survey-w20PXRM1.js",
+        "/assets/database-tabs-CvIArRPL.js",
+        "/assets/projects-Cx3h6gnr.js",
+        "/assets/chat-hooks-B1PEt7Wk.js",
+        "/assets/publish-request-BdGpvRTH.js",
+        "/assets/sentry.client-D4XieetK.js",
+        "/assets/effectiveTier-Nyy8lboH.js",
+        "/assets/noops-BQx8tX6V.js",
+        "/assets/prettyEncodeComponent-D9zw-HD2.js",
+        "/assets/meta-DJLsSrou.js",
+        "/assets/bundle-mjs-D8b284Le.js",
+        "/assets/tslib.es6-C4hoxpJD.js",
+        "/assets/use-hydrated-BF5mjEYb.js",
+        "/assets/isBrowser-B9pfas_Q.js",
+        "/assets/serialize-error-BYIQYSEg.js",
+        "/assets/classNames-BrjbMS3s.js",
+        "/assets/queryOptions-BdDfITZx.js",
+        "/assets/errors-BneVfDI4.js",
+        "/assets/membershipApi-DWDiXcze.js",
+        "/assets/formatDistance-Do6OqTbl.js",
+        "/assets/UpgradePlanDialogs-B2rDoJCs.js",
+        "/assets/ConfirmationDialog.client-B597Ow3n.js",
+        "/assets/useReturnFocusOnClose-NF8eOUwK.js",
+        "/assets/tslib.es6-9P17Lodo.js",
+        "/assets/load-script-CMVhRNua.js",
+        "/assets/helpers-sUuVrrZu.js",
+        "/assets/metric-helpers-DfinH8Lg.js",
+        "/assets/callback-BEIzpEGB.js",
+        "/assets/middleware-DH4jIGvL.js",
+        "/assets/preload-helper-DmtoHkWD.js",
+        "/assets/gracefulDecodeURIComponent-DsDajNSx.js",
+        "/assets/constants-CBxv4IKJ.js",
+        "/assets/isMobileDevice-BC6Lofqc.js",
+        "/assets/atom-Dp1A_hTl.js",
+        "/assets/dist-DtGrci_Y.js",
+        "/assets/computed-BDhcsVrD.js",
+        "/assets/agents-n8WC5azz.js",
+        "/assets/page-visibility-DrAIoaDK.js",
+        "/assets/sentry-Cup3AZgS.js",
+        "/assets/retry-Czcm_IrI.js",
+        "/assets/urls-D6MqoJEe.js",
+        "/assets/useQuery-DYJYPBmm.js",
+        "/assets/flags-DTzHvaHL.js",
+        "/assets/network-diagnostics-D7gM6tM8.js",
+        "/assets/user-sT9coq0m.js",
+        "/assets/markers-bTopDNgM.js",
+        "/assets/mutation-B6wO6Yau.js",
+        "/assets/query-Cn2_78b1.js",
+        "/assets/streams-R4BndQ51.js",
+        "/assets/request-with-auth-CH1C6LiL.js",
+        "/assets/file-limits-BAq-HnzM.js",
+        "/assets/path-BAlJdj-3.js",
+        "/assets/workDir-tbmKBC5w.js",
+        "/assets/text_line_stream-CohwJt0m.js",
+        "/assets/constants-DeMnapG5.js",
+        "/assets/url-Dwf7xPA-.js",
+        "/assets/cello-attribution-B9A3IgRR.js",
+        "/assets/sdk.gen-DGWSsa9l.js",
+        "/assets/organization-members-DK3pYgtt.js",
+        "/assets/pagination-DAsth4U2.js",
+        "/assets/format-Dgvu6cME.js",
+        "/assets/differenceInMilliseconds-BlkhT9OX.js",
+        "/assets/useForgePlanCheckout-Dim6-DfD.js",
+        "/assets/PricingCardBase-DbmYAfIv.js",
+        "/assets/useFreeTrialOffer-BScMqeRZ.js",
+        "/assets/common-B73ZKEXK.js",
+        "/assets/pricing-7-YcuMrW.js",
+        "/assets/helpers-CeD0-0_o.js",
+        "/assets/config-reprLX9F.js",
+        "/assets/teamPlans-zoLtbSQ_.js",
+        "/assets/free-team-inference-Du_bjcA7.js",
+        "/assets/subscription-BlGbq57O.js",
+        "/assets/withSpinner-DUdjY6iY.js",
+        "/assets/with-deadline-CFgbcogP.js",
+        "/assets/subscriptionApi-C1qGNsYf.js",
+        "/assets/format-CIPjITYF.js",
+        "/assets/lifecycle-checkout-Da2C-LFL.js",
+        "/assets/types-Ci-3eD91.js",
+        "/assets/observe-root-theme-Bj4UBq4G.js",
+        "/assets/theme-CpyWdWbL.js",
+        "/assets/growthbook-DZuaIU4e.js",
+        "/assets/organizations-BblKNm9w.js",
+        "/assets/cello-team-join-Dk1Znsqk.js",
+        "/assets/util-qU6_okXD.js",
+        "/assets/src-CsNNI4vN.js",
+        "/assets/plural-BzVSWRtJ.js",
+        "/assets/billing-portal-1-gGX-qk.js",
+        "/assets/breadcrumbs-BIjduB0D.js",
+        "/assets/ErrorBoundary-CovD8QTd.js",
+        "/assets/scroll-overflow-mask-DTCeCPv3.js",
+        "/assets/use-transform-FuGBBIVc.js",
+        "/assets/useMessageQueueEnabled-yjw-q5Vb.js",
+        "/assets/use-motion-value-DnEsRcjb.js",
+        "/assets/use-reduced-motion-COaWE1xn.js",
+        "/assets/es-BPsFUaBw.js",
+        "/assets/useOnScreen-uU8KKQTZ.js",
+        "/assets/dist-DDbBH9pq.js",
+        "/assets/constants-B0-wBgHR.js",
+        "/assets/LazyLoadWrapper-Dj0t5c3k.js",
+        "/assets/LoginDialog.client-Cvdaegaz.js",
+        "/assets/useRestoreNewSignUpPrompt-B8GpXulr.js",
+        "/assets/LoadingDots-ByWP3Iq7.js",
+        "/assets/stores-D2KKLWr2.js",
+        "/assets/useInfiniteQuery-Dzwp__I5.js",
+        "/assets/HomepageBackground-9sf8xVce.js",
+        "/assets/MarketingNav-eKnT0guh.js",
+        "/assets/promo-models-BS_sW7js.js",
+        "/assets/dist-Chk8ZrMw.js",
+        "/assets/easings-B37tiVbz.js",
+        "/assets/path-browserify-Dv94LL06.js",
+        "/assets/is-binary-file-BquXBdPq.js",
+        "/assets/src-ZPldWpNb.js",
+        "/assets/Prompt-DqQu__1s.js",
+        "/assets/memory-R1TOEn_c.js",
+        "/assets/debounce-Ccx49p44.js",
+        "/assets/analytics-DRj3_5mW.js",
+        "/assets/oauth-same-tab-BWrQGjoZ.js",
+        "/assets/ai-BkPEE7xx.js",
+        "/assets/unreachable-DjAiKmQU.js",
+        "/assets/formatDistanceToNow-rpyNHAgv.js",
+        "/assets/parseISO-BziXiPWD.js",
+        "/assets/menu-D-sOpG-C.js",
+        "/assets/animationVariants-BD9ovh6c.js",
+        "/assets/Link-C50SFnhK.js",
+        "/assets/AccountDisplay-DAps3Vw5.js",
+        "/assets/flags-CWxuxQrT.js",
+        "/assets/github-branch-switch-CbtdqmUx.js",
+        "/assets/useHostingEnabled-DkswAvX2.js",
+        "/assets/init-ref-DRUb-Csl.js",
+        "/assets/client-error-sz6VIueq.js",
+        "/assets/integration-settings-JvYw-smQ.js",
+        "/assets/mobile-preview-overlay-DCvF7fZO.js",
+        "/assets/version-history-gDBSgoyP.js",
+        "/assets/useCanPublishProject-Cptw7d-N.js",
+        "/assets/stripe-BNJALBVA.js",
+        "/assets/useChatAgent-BGjXye-W.js",
+        "/assets/database-navigation-DBn1_Jb5.js",
+        "/assets/site-protection-CjSTwIeZ.js",
+        "/assets/useUpgradeCards-BOt55kYp.js",
+        "/assets/TextShimmer-CNail8Ni.js",
+        "/assets/deploy.client-6Dif_LdW.js",
+        "/assets/ProgressBar-kFbePJXj.js",
+        "/assets/UserMessage-CSdYAtbk.js",
+        "/assets/teamTemplates-DOvi1utX.js",
+        "/assets/lifecycle-teams-B26z1ELX.js",
+        "/assets/lifecycle-plan-gates-le89dtGd.js",
+        "/assets/useLiteExitOffer-lhEa0suE.js",
+        "/assets/command-C_0kZj2B.js",
+        "/assets/useDesignSystemDraft-D3RuLUJC.js",
+        "/assets/designSystemStepper-CKRyKjZD.js",
+        "/assets/analytics-DXr3Y2hr.js",
+        "/assets/figma-Cu5OEYfb.js",
+        "/assets/SiteFooter-BKKdXv63.js",
+        "/assets/signup-CXOa3Nbh.js",
+        "/assets/parse-prefill-BJ04-gzz.js",
+        "/assets/MemberDescription-B5Qm-Koz.js",
+        "/assets/AccountSelectMenu-CwjxAjy0.js",
+        "/assets/PricingLoginDialog-Bbf4z7Q9.js",
+        "/assets/formatBillingCalendarDate-DWFapAa0.js",
+        "/assets/ActionMenu-BrN6Wh1o.js",
+        "/assets/useV1AgentRetired-DWqIKvjq.js",
+        "/assets/project-open-BE4WkanB.js",
+        "/assets/useDesignSystems-OFVXQonw.js",
+        "/assets/constants-CycF1SlB.js",
+        "/assets/user-data-rights-BVRz4d67.js",
+        "/assets/import-figma-CgJzPxB5.js",
+        "/assets/lib-BBv2YSlV.js",
+        "/assets/Markdown-CdKESKBu.js",
+        "/assets/error-copy-CtlEtABD.js",
+        "/assets/MobileCommentThread-C72lNBx7.js",
+        "/assets/usePreviewTunneling-TGJWSZdT.js",
+        "/assets/use-visual-edits-enabled-B-gKt8E9.js",
+        "/assets/use-bolt-forge-tier-CoDoyuZj.js",
+        "/assets/use-default-forge-model-Cqtkzc9E.js",
+        "/assets/freeTokenRefill-DXXj3cKJ.js",
+        "/assets/index.esm-C6s9uFeH.js",
+        "/assets/zod-J1jfaAp0.js",
+        "/assets/DesignSources-D8cNQ5hv.js",
+        "/assets/TextArea-DzGVQcvH.js",
+        "/assets/TeamPlanRequiredDialog-Bz3BHBk5.js",
+        "/assets/file-size-DiV-v8-u.js",
+        "/assets/ChatLoginDialogContext-C3AUSL4j.js",
+        "/assets/agent-status-DX0P5OeK.js",
+        "/assets/mcp-Dwm64LU0.js",
+        "/assets/store-BhmqCdW8.js",
+        "/assets/useSelectedDesignSystem-C6n-ZWQi.js",
+        "/assets/useMcpServers-CTOeSdwz.js",
+        "/assets/sso-B4uha-P3.js",
+        "/assets/AllProjects-KEvUKYCG.js",
+        "/assets/RecentProjects-CQpDPVsU.js",
+        "/assets/project-chat-prompt-DNGfH2u1.js",
+        "/assets/PlanBadge-DSl2Rp9m.js",
+        "/assets/prefill-handoff-C1GsoUkB.js",
+        "/assets/continue-incomplete-C4Ly8I3-.js",
+        "/assets/lib-BI4JmFvl.js",
+        "/assets/prepare-body-DQ6EGS-p.js",
+        "/assets/useProjectConnections-C4SkpetJ.js",
+        "/assets/usePublishProject-C8CLxNnZ.js",
+        "/assets/lib-BSCknEm5.js",
+        "/assets/design-system-jH8JUZia.js",
+        "/assets/MonthlyAiSpendLimitDialog-DvNoYO7A.js",
+        "/assets/useConnectorCatalog-gUrsVLkC.js",
+        "/assets/shim-C4MDhjJE.js",
+        "/assets/project-connections-BG9uNSBn.js",
+        "/assets/published-site-visibility-CCrPyfac.js",
+        "/assets/artifacts-EvvC6OBH.js",
+        "/assets/__vite-browser-external-D6_iZtg0.js",
+        "/assets/snapshot-transport-52H8Zwuz.js",
+        "/assets/detectBrowser-crPu5trS.js",
+        "/assets/download-huUVgDj1.js",
+        "/assets/codestorage-BROQY2CT.js",
+        "/assets/jszip.min-DTPTvXA8.js",
+        "/assets/supabase-IMngkvxM.js",
+        "/assets/BoltLogoSimple-BKYgHaNc.js",
+        "/assets/LoginButton-Dhiv-0RP.js",
+        "/assets/login-BqohE2UA.js",
+        "/assets/registration-thMbEZM8.js",
+        "/assets/infiniteQueryBehavior-5xPX-Ty0.js",
+        "/assets/analytics-DxIfoPxY.js",
+        "/assets/email-DftlBBUO.js",
+        "/assets/scroll-BH6gtWXu.js",
+        "/assets/domains-DCpqNmYI.js",
+        "/assets/unpublish-project-CPMb77vj.js",
+        "/assets/proctor-CtXuddHA.js",
+        "/assets/DisabledTooltip-2Wp8_o61.js",
+        "/assets/lifecycle-github-connect-BCUNDT1O.js",
+        "/assets/infiniteQueryOptions-Zg6BuBo7.js",
+        "/assets/useApplications-5Yd6qaMA.js",
+        "/assets/domains-iiREvG3x.js",
+        "/assets/local-storage-C_jMHRgw.js",
+        "/assets/flags-C3Vyv9oC.js",
+        "/assets/useAppShellLocked-BIWAEoJ_.js",
+        "/assets/cello-config-5Skc42L1.js",
+        "/assets/Logo-BcDsr77d.js",
+        "/assets/dist-Ct2HimMn.js",
+        "/assets/useCelloRewardLabel-BUnk2834.js",
+        "/assets/dashboard-nav-items-A_i_IEOd.js",
+        "/assets/flags-JKNXnIee.js",
+        "/assets/time-D51Oi3nG.js",
+        "/assets/Sheet-czH6c8Kn.js",
+        "/assets/useDashboardPageViewed-BHrbd5GN.js",
+        "/assets/dashboard-events-A8EXNj7L.js",
+        "/assets/useMutationState-CDXgxkKv.js",
+        "/assets/differenceInDays-6xiM-EYp.js",
+        "/assets/isYesterday-D_kyCc5j.js",
+        "/assets/addDays-BofJr9fa.js",
+        "/assets/constructNow-BzBMW4wS.js",
+        "/assets/isSameDay-BRz6lXke.js",
+        "/assets/useForgeResetLabel-Zi11qeZ7.js",
+        "/assets/ClippedTextTooltip-DvM4AEZN.js",
+        "/assets/dist-BK4-Ebb1.js",
+        "/assets/designSystems-BIayI2z7.js",
+        "/assets/PromptAgentSelectContainer-DXoIQ51s.js",
+        "/assets/forge-percent-used-D0UlYi-z.js",
+        "/assets/attachments.client-CEzU5Cm6.js",
+        "/assets/selectors-CTAFr2g7.js",
+        "/assets/index.browser-DB5Xbtkk.js",
+        "/assets/dist-Bi6gVI_m.js",
+        "/assets/design-system-thumbnails-C4vmvXUu.js",
+        "/assets/useEnsureSkillsLoaded-rbXuLTKK.js",
+        "/assets/react-BPkL1MvT.js",
+        "/assets/mutationOptions-CZT0Ct-s.js",
+        "/assets/format-CzyAl8ei.js",
+        "/assets/w3c-keyname-BFGko_Fn.js",
+        "/assets/availableDomains-BcDfP7y2.js",
+        "/assets/formatInTimeZone-BqTLYDw1.js",
+        "/assets/getDefaultOptions-DrnRvyex.js",
+        "/assets/projects-views-DdUy-q6B.js",
+        "/assets/FiltersBar-BFKvJBhi.js",
+        "/assets/ProjectGridSkeleton-DoV8PRk1.js",
+        "/assets/useProjectsOwnerContext-D2zz7fYD.js",
+        "/assets/useTeamPublishStatusEnabled-jIAN9fhK.js",
+        "/assets/DashboardPageLayout-DZKKxv47.js",
+        "/assets/useProjectLayout-D8XT0ZFX.js",
+        "/assets/SharedSitesTabContent-BvfzV9vU.js",
+        "/assets/Pagination-Css7R5sb.js",
+        "/assets/compare-IkewsJlg-BASDlGhi.js",
+        "/assets/SearchInput-CoDi-yDv.js",
+        "/assets/ProjectSearchInput-Cujf2Vz9.js",
+        "/assets/ProjectFilterMenu-BhTgNKct.js",
+        "/assets/UnpublishProjectConfirmationDialog-BZRUNvWk.js",
+        "/assets/CardPreviewImage-X2cYpt7e.js",
+        "/assets/useTrackOnMount-bfZNLL4J.js",
+        "/assets/serialize-messages-BUyjS1AW.js"
+      ],
+      "css": [
+        "/assets/src-DCRnbyxm.css#",
+        "/assets/Chat-kgrEd8la.css",
+        "/assets/HomepageBackground-D4Cm3EpT.css#",
+        "/assets/Prompt-MLeHQsqI.css",
+        "/assets/Markdown-OAbQrtJ9.css#",
+        "/assets/PricingLoginDialog-DTqGmnT2.css"
+      ]
+    },
+    "routes/_chat.~.$slug._index": {
+      "id": "routes/_chat.~.$slug._index",
+      "parentId": "routes/_chat.~.$slug",
+      "index": true,
+      "hasAction": false,
+      "hasLoader": false,
+      "hasClientAction": false,
+      "hasClientLoader": false,
+      "hasClientMiddleware": false,
+      "hasDefaultExport": true,
+      "hasErrorBoundary": false,
+      "module": "/assets/_chat.~._slug._index-DmvZOFHQ.js",
+      "imports": [
+        "/assets/rolldown-runtime-BglTNQHK.js",
+        "/assets/react-vendor-C6D5kxKx.js"
+      ],
+      "css": []
+    },
+    "routes/_chat._index": {
+      "id": "routes/_chat._index",
+      "parentId": "routes/_chat",
+      "index": true,
+      "hasAction": false,
+      "hasLoader": false,
+      "hasClientAction": false,
+      "hasClientLoader": false,
+      "hasClientMiddleware": false,
+      "hasDefaultExport": true,
+      "hasErrorBoundary": false,
+      "module": "/assets/_chat._index-CVzYYBqR.js",
+      "imports": [
+        "/assets/rolldown-runtime-BglTNQHK.js",
+        "/assets/react-vendor-C6D5kxKx.js",
+        "/assets/client-only-kFD6LM_O.js",
+        "/assets/Chat.client-CO7q3WLn.js",
+        "/assets/useDashboardPageViewed-BHrbd5GN.js",
+        "/assets/constants-DOdSDiHC.js",
+        "/assets/useLandingViewedEvent-uusTWjTr.js",
+        "/assets/marketing-font-links-Bnt-8Fel.js",
+        "/assets/use-hydrated-BF5mjEYb.js",
+        "/assets/isMobileDevice-BC6Lofqc.js",
+        "/assets/isBrowser-B9pfas_Q.js",
+        "/assets/client-oFFrw12Z.js",
+        "/assets/sentry-Cup3AZgS.js",
+        "/assets/app-version-Cke8jgBX.js",
+        "/assets/breadcrumbs-BIjduB0D.js",
+        "/assets/serialize-error-BYIQYSEg.js",
+        "/assets/logger-DEKLJWb-.js",
+        "/assets/ErrorBoundary-CovD8QTd.js",
+        "/assets/src-KVgqshw1.js",
+        "/assets/scroll-overflow-mask-DTCeCPv3.js",
+        "/assets/use-transform-FuGBBIVc.js",
+        "/assets/useMessageQueueEnabled-yjw-q5Vb.js",
+        "/assets/use-motion-value-DnEsRcjb.js",
+        "/assets/use-reduced-motion-COaWE1xn.js",
+        "/assets/sentry.client-D4XieetK.js",
+        "/assets/atom-Dp1A_hTl.js",
+        "/assets/computed-BDhcsVrD.js",
+        "/assets/react-B83mA-f8.js",
+        "/assets/settings-nEZscqt8.js",
+        "/assets/es-BPsFUaBw.js",
+        "/assets/analytics-BRPh0-4C.js",
+        "/assets/preload-helper-DmtoHkWD.js",
+        "/assets/fetch-S9PnFAoe.js",
+        "/assets/streams-R4BndQ51.js",
+        "/assets/constants-CBxv4IKJ.js",
+        "/assets/useOnScreen-uU8KKQTZ.js",
+        "/assets/api-client-BlWBqypi.js",
+        "/assets/types-Ci-3eD91.js",
+        "/assets/dist-DDbBH9pq.js",
+        "/assets/effectiveTier-Nyy8lboH.js",
+        "/assets/noops-BQx8tX6V.js",
+        "/assets/config-reprLX9F.js",
+        "/assets/promises-hoKX-NCG.js",
+        "/assets/agents-n8WC5azz.js",
+        "/assets/page-visibility-DrAIoaDK.js",
+        "/assets/chat-started-CeWxx6Om.js",
+        "/assets/theme-CpyWdWbL.js",
+        "/assets/constants-B0-wBgHR.js",
+        "/assets/LazyLoadWrapper-Dj0t5c3k.js",
+        "/assets/classNames-BrjbMS3s.js",
+        "/assets/growthbook-DZuaIU4e.js",
+        "/assets/urls-D6MqoJEe.js",
+        "/assets/retry-Czcm_IrI.js",
+        "/assets/LoginDialog.client-Cvdaegaz.js",
+        "/assets/useRestoreNewSignUpPrompt-B8GpXulr.js",
+        "/assets/LoadingDots-ByWP3Iq7.js",
+        "/assets/stores-D2KKLWr2.js",
+        "/assets/QueryClientProvider-BkbhZ8bt.js",
+        "/assets/useQuery-DYJYPBmm.js",
+        "/assets/useInfiniteQuery-Dzwp__I5.js",
+        "/assets/HomepageBackground-9sf8xVce.js",
+        "/assets/dom-snapshot-storage-LlsSboBd.js",
+        "/assets/network-diagnostics-D7gM6tM8.js",
+        "/assets/prettyEncodeComponent-D9zw-HD2.js",
+        "/assets/MarketingNav-eKnT0guh.js",
+        "/assets/promo-models-BS_sW7js.js",
+        "/assets/dist-Chk8ZrMw.js",
+        "/assets/easings-B37tiVbz.js",
+        "/assets/projects-DB2ipw3f.js",
+        "/assets/organizations-BblKNm9w.js",
+        "/assets/request-with-auth-CH1C6LiL.js",
+        "/assets/src-CsNNI4vN.js",
+        "/assets/util-qU6_okXD.js",
+        "/assets/handler-CW077lZu.js",
+        "/assets/plural-BzVSWRtJ.js",
+        "/assets/path-browserify-Dv94LL06.js",
+        "/assets/projects-Cx3h6gnr.js",
+        "/assets/workDir-tbmKBC5w.js",
+        "/assets/is-binary-file-BquXBdPq.js",
+        "/assets/markers-bTopDNgM.js",
+        "/assets/chat-hooks-B1PEt7Wk.js",
+        "/assets/src-ZPldWpNb.js",
+        "/assets/Prompt-DqQu__1s.js",
+        "/assets/store-LKfLbk38.js",
+        "/assets/webcontainer-CRFQV1R1.js",
+        "/assets/text_line_stream-CohwJt0m.js",
+        "/assets/file-limits-BAq-HnzM.js",
+        "/assets/survey-w20PXRM1.js",
+        "/assets/useProjectCollaborationV2-BG-9T_aX.js",
+        "/assets/memory-R1TOEn_c.js",
+        "/assets/debounce-Ccx49p44.js",
+        "/assets/analytics-DRj3_5mW.js",
+        "/assets/oauth-same-tab-BWrQGjoZ.js",
+        "/assets/ai-BkPEE7xx.js",
+        "/assets/pricing-7-YcuMrW.js",
+        "/assets/unreachable-DjAiKmQU.js",
+        "/assets/teamPlans-zoLtbSQ_.js",
+        "/assets/membershipApi-DWDiXcze.js",
+        "/assets/helpers-CeD0-0_o.js",
+        "/assets/user-sT9coq0m.js",
+        "/assets/format-Dgvu6cME.js",
+        "/assets/formatDistanceToNow-rpyNHAgv.js",
+        "/assets/parseISO-BziXiPWD.js",
+        "/assets/menu-D-sOpG-C.js",
+        "/assets/subscription-BlGbq57O.js",
+        "/assets/animationVariants-BD9ovh6c.js",
+        "/assets/Link-C50SFnhK.js",
+        "/assets/resume-netlify-publish-CIv8BISi.js",
+        "/assets/AccountDisplay-DAps3Vw5.js",
+        "/assets/flags-CWxuxQrT.js",
+        "/assets/useForgePlanCheckout-Dim6-DfD.js",
+        "/assets/UpgradePlanDialogs-B2rDoJCs.js",
+        "/assets/common-B73ZKEXK.js",
+        "/assets/useFreeTrialOffer-BScMqeRZ.js",
+        "/assets/free-team-inference-Du_bjcA7.js",
+        "/assets/withSpinner-DUdjY6iY.js",
+        "/assets/github-branch-switch-CbtdqmUx.js",
+        "/assets/useHostingEnabled-DkswAvX2.js",
+        "/assets/init-ref-DRUb-Csl.js",
+        "/assets/client-error-sz6VIueq.js",
+        "/assets/integration-settings-JvYw-smQ.js",
+        "/assets/mobile-preview-overlay-DCvF7fZO.js",
+        "/assets/version-history-gDBSgoyP.js",
+        "/assets/useCanPublishProject-Cptw7d-N.js",
+        "/assets/describe-pending-transfer-BnWimi_k.js",
+        "/assets/stripe-BNJALBVA.js",
+        "/assets/useChatAgent-BGjXye-W.js",
+        "/assets/database-navigation-DBn1_Jb5.js",
+        "/assets/site-protection-CjSTwIeZ.js",
+        "/assets/publish-request-BdGpvRTH.js",
+        "/assets/useUpgradeCards-BOt55kYp.js",
+        "/assets/TextShimmer-CNail8Ni.js",
+        "/assets/deploy.client-6Dif_LdW.js",
+        "/assets/ProgressBar-kFbePJXj.js",
+        "/assets/UserMessage-CSdYAtbk.js",
+        "/assets/teamTemplates-DOvi1utX.js",
+        "/assets/lifecycle-teams-B26z1ELX.js",
+        "/assets/lifecycle-plan-gates-le89dtGd.js",
+        "/assets/ConfirmationDialog.client-B597Ow3n.js",
+        "/assets/useLiteExitOffer-lhEa0suE.js",
+        "/assets/command-C_0kZj2B.js",
+        "/assets/useDesignSystemDraft-D3RuLUJC.js",
+        "/assets/designSystemStepper-CKRyKjZD.js",
+        "/assets/analytics-DXr3Y2hr.js",
+        "/assets/figma-Cu5OEYfb.js",
+        "/assets/SiteFooter-BKKdXv63.js",
+        "/assets/signup-CXOa3Nbh.js",
+        "/assets/parse-prefill-BJ04-gzz.js",
+        "/assets/MemberDescription-B5Qm-Koz.js",
+        "/assets/AccountSelectMenu-CwjxAjy0.js",
+        "/assets/PricingLoginDialog-Bbf4z7Q9.js",
+        "/assets/formatBillingCalendarDate-DWFapAa0.js",
+        "/assets/ActionMenu-BrN6Wh1o.js",
+        "/assets/useV1AgentRetired-DWqIKvjq.js",
+        "/assets/project-open-BE4WkanB.js",
+        "/assets/useDesignSystems-OFVXQonw.js",
+        "/assets/constants-CycF1SlB.js",
+        "/assets/user-data-rights-BVRz4d67.js",
+        "/assets/import-figma-CgJzPxB5.js",
+        "/assets/lib-BBv2YSlV.js",
+        "/assets/Markdown-CdKESKBu.js",
+        "/assets/error-copy-CtlEtABD.js",
+        "/assets/MobileCommentThread-C72lNBx7.js",
+        "/assets/usePreviewTunneling-TGJWSZdT.js",
+        "/assets/use-visual-edits-enabled-B-gKt8E9.js",
+        "/assets/use-bolt-forge-tier-CoDoyuZj.js",
+        "/assets/use-default-forge-model-Cqtkzc9E.js",
+        "/assets/freeTokenRefill-DXXj3cKJ.js",
+        "/assets/index.esm-C6s9uFeH.js",
+        "/assets/zod-J1jfaAp0.js",
+        "/assets/DesignSources-D8cNQ5hv.js",
+        "/assets/TextArea-DzGVQcvH.js",
+        "/assets/TeamPlanRequiredDialog-Bz3BHBk5.js",
+        "/assets/file-size-DiV-v8-u.js",
+        "/assets/ChatLoginDialogContext-C3AUSL4j.js",
+        "/assets/agent-status-DX0P5OeK.js",
+        "/assets/mcp-Dwm64LU0.js",
+        "/assets/store-BhmqCdW8.js",
+        "/assets/useSelectedDesignSystem-C6n-ZWQi.js",
+        "/assets/useMcpServers-CTOeSdwz.js",
+        "/assets/sso-B4uha-P3.js",
+        "/assets/AllProjects-KEvUKYCG.js",
+        "/assets/RecentProjects-CQpDPVsU.js",
+        "/assets/project-chat-prompt-DNGfH2u1.js",
+        "/assets/PlanBadge-DSl2Rp9m.js",
+        "/assets/prefill-handoff-C1GsoUkB.js",
+        "/assets/continue-incomplete-C4Ly8I3-.js",
+        "/assets/lib-BI4JmFvl.js",
+        "/assets/prepare-body-DQ6EGS-p.js",
+        "/assets/bundle-mjs-D8b284Le.js",
+        "/assets/tslib.es6-C4hoxpJD.js",
+        "/assets/dist-DtGrci_Y.js",
+        "/assets/tslib.es6-9P17Lodo.js",
+        "/assets/load-script-CMVhRNua.js",
+        "/assets/helpers-sUuVrrZu.js",
+        "/assets/metric-helpers-DfinH8Lg.js",
+        "/assets/callback-BEIzpEGB.js",
+        "/assets/middleware-DH4jIGvL.js",
+        "/assets/gracefulDecodeURIComponent-DsDajNSx.js",
+        "/assets/useProjectConnections-C4SkpetJ.js",
+        "/assets/usePublishProject-C8CLxNnZ.js",
+        "/assets/lib-BSCknEm5.js",
+        "/assets/design-system-jH8JUZia.js",
+        "/assets/MonthlyAiSpendLimitDialog-DvNoYO7A.js",
+        "/assets/useConnectorCatalog-gUrsVLkC.js",
+        "/assets/shim-C4MDhjJE.js",
+        "/assets/lifecycle-distribution-BC0JYAMt.js",
+        "/assets/constants-DeMnapG5.js",
+        "/assets/format-CIPjITYF.js",
+        "/assets/billing-portal-1-gGX-qk.js",
+        "/assets/sdk.gen-DGWSsa9l.js",
+        "/assets/queryOptions-BdDfITZx.js",
+        "/assets/useMutation-DaUz6Hs8.js",
+        "/assets/project-connections-BG9uNSBn.js",
+        "/assets/query-Cn2_78b1.js",
+        "/assets/mutation-B6wO6Yau.js",
+        "/assets/published-site-visibility-CCrPyfac.js",
+        "/assets/url-Dwf7xPA-.js",
+        "/assets/artifacts-EvvC6OBH.js",
+        "/assets/__vite-browser-external-D6_iZtg0.js",
+        "/assets/path-BAlJdj-3.js",
+        "/assets/snapshot-transport-52H8Zwuz.js",
+        "/assets/detectBrowser-crPu5trS.js",
+        "/assets/download-huUVgDj1.js",
+        "/assets/codestorage-BROQY2CT.js",
+        "/assets/with-deadline-CFgbcogP.js",
+        "/assets/jszip.min-DTPTvXA8.js",
+        "/assets/supabase-IMngkvxM.js",
+        "/assets/flags-DTzHvaHL.js",
+        "/assets/useReturnFocusOnClose-NF8eOUwK.js",
+        "/assets/BoltLogoSimple-BKYgHaNc.js",
+        "/assets/LoginButton-Dhiv-0RP.js",
+        "/assets/login-BqohE2UA.js",
+        "/assets/registration-thMbEZM8.js",
+        "/assets/cello-attribution-B9A3IgRR.js",
+        "/assets/cello-team-join-Dk1Znsqk.js",
+        "/assets/infiniteQueryBehavior-5xPX-Ty0.js",
+        "/assets/observe-root-theme-Bj4UBq4G.js",
+        "/assets/errors-BneVfDI4.js",
+        "/assets/formatDistance-Do6OqTbl.js",
+        "/assets/analytics-DxIfoPxY.js",
+        "/assets/email-DftlBBUO.js",
+        "/assets/usePublishRequestReview-D1lQVzvy.js",
+        "/assets/scroll-BH6gtWXu.js",
+        "/assets/domains-DCpqNmYI.js",
+        "/assets/unpublish-project-CPMb77vj.js",
+        "/assets/differenceInMilliseconds-BlkhT9OX.js",
+        "/assets/proctor-CtXuddHA.js",
+        "/assets/DisabledTooltip-2Wp8_o61.js",
+        "/assets/lifecycle-github-connect-BCUNDT1O.js",
+        "/assets/lifecycle-checkout-Da2C-LFL.js",
+        "/assets/pagination-DAsth4U2.js",
+        "/assets/organization-members-DK3pYgtt.js",
+        "/assets/PricingCardBase-DbmYAfIv.js",
+        "/assets/subscriptionApi-C1qGNsYf.js",
+        "/assets/infiniteQueryOptions-Zg6BuBo7.js",
+        "/assets/useApplications-5Yd6qaMA.js",
+        "/assets/domains-iiREvG3x.js",
+        "/assets/local-storage-C_jMHRgw.js",
+        "/assets/flags-C3Vyv9oC.js",
+        "/assets/useAppShellLocked-BIWAEoJ_.js",
+        "/assets/cello-config-5Skc42L1.js",
+        "/assets/Logo-BcDsr77d.js",
+        "/assets/dist-Ct2HimMn.js",
+        "/assets/useCelloRewardLabel-BUnk2834.js",
+        "/assets/dashboard-nav-items-A_i_IEOd.js",
+        "/assets/flags-JKNXnIee.js",
+        "/assets/time-D51Oi3nG.js",
+        "/assets/Sheet-czH6c8Kn.js",
+        "/assets/dashboard-events-A8EXNj7L.js",
+        "/assets/useMutationState-CDXgxkKv.js",
+        "/assets/differenceInDays-6xiM-EYp.js",
+        "/assets/isYesterday-D_kyCc5j.js",
+        "/assets/addDays-BofJr9fa.js",
+        "/assets/constructNow-BzBMW4wS.js",
+        "/assets/isSameDay-BRz6lXke.js",
+        "/assets/useForgeResetLabel-Zi11qeZ7.js",
+        "/assets/ClippedTextTooltip-DvM4AEZN.js",
+        "/assets/dist-BK4-Ebb1.js",
+        "/assets/designSystems-BIayI2z7.js",
+        "/assets/PromptAgentSelectContainer-DXoIQ51s.js",
+        "/assets/forge-percent-used-D0UlYi-z.js",
+        "/assets/attachments.client-CEzU5Cm6.js",
+        "/assets/selectors-CTAFr2g7.js",
+        "/assets/index.browser-DB5Xbtkk.js",
+        "/assets/dist-Bi6gVI_m.js",
+        "/assets/design-system-thumbnails-C4vmvXUu.js",
+        "/assets/useEnsureSkillsLoaded-rbXuLTKK.js",
+        "/assets/react-BPkL1MvT.js",
+        "/assets/mutationOptions-CZT0Ct-s.js",
+        "/assets/format-CzyAl8ei.js",
+        "/assets/w3c-keyname-BFGko_Fn.js",
+        "/assets/availableDomains-BcDfP7y2.js",
+        "/assets/database-tabs-CvIArRPL.js",
+        "/assets/formatInTimeZone-BqTLYDw1.js",
+        "/assets/getDefaultOptions-DrnRvyex.js",
+        "/assets/projects-views-DdUy-q6B.js",
+        "/assets/FiltersBar-BFKvJBhi.js",
+        "/assets/ProjectGridSkeleton-DoV8PRk1.js",
+        "/assets/useProjectsOwnerContext-D2zz7fYD.js",
+        "/assets/useTeamPublishStatusEnabled-jIAN9fhK.js",
+        "/assets/DashboardPageLayout-DZKKxv47.js",
+        "/assets/useProjectLayout-D8XT0ZFX.js",
+        "/assets/SharedSitesTabContent-BvfzV9vU.js",
+        "/assets/Pagination-Css7R5sb.js",
+        "/assets/compare-IkewsJlg-BASDlGhi.js",
+        "/assets/SearchInput-CoDi-yDv.js",
+        "/assets/ProjectSearchInput-Cujf2Vz9.js",
+        "/assets/ProjectFilterMenu-BhTgNKct.js",
+        "/assets/UnpublishProjectConfirmationDialog-BZRUNvWk.js",
+        "/assets/CardPreviewImage-X2cYpt7e.js",
+        "/assets/useTrackOnMount-bfZNLL4J.js",
+        "/assets/serialize-messages-BUyjS1AW.js"
+      ],
+      "css": [
+        "/assets/Chat-kgrEd8la.css",
+        "/assets/src-DCRnbyxm.css#",
+        "/assets/HomepageBackground-D4Cm3EpT.css#",
+        "/assets/Prompt-MLeHQsqI.css",
+        "/assets/Markdown-OAbQrtJ9.css#",
+        "/assets/PricingLoginDialog-DTqGmnT2.css"
+      ]
+    },
+    "routes/$slug": {
+      "id": "routes/$slug",
+      "parentId": "root",
+      "path": ":slug",
+      "hasAction": false,
+      "hasLoader": true,
+      "hasClientAction": false,
+      "hasClientLoader": false,
+      "hasClientMiddleware": false,
+      "hasDefaultExport": true,
+      "hasErrorBoundary": false,
+      "module": "/assets/_slug-BONkyVLZ.js",
+      "imports": [
+        "/assets/rolldown-runtime-BglTNQHK.js",
+        "/assets/react-vendor-C6D5kxKx.js"
+      ],
+      "css": []
+    }
+  },
+  "url": "/assets/manifest-4c2f05d0.js",
+  "version": "4c2f05d0"
+};
+  window.__reactRouterRouteModules = {"root":route0,"routes/_chat":route1,"routes/_chat.~.$slug":route2,"routes/_chat.~.$slug._index":route3};
+
+import("/assets/entry.client-CPvm-vB-.js");</script><!--$--><script>window.__reactRouterContext.streamController.enqueue("[{\"_1\":2,\"_3\":-5,\"_4\":-5},\"loaderData\",{\"_5\":6,\"_7\":8,\"_9\":10},\"actionData\",\"errors\",\"root\",{\"_29\":-7,\"_30\":16,\"_31\":32,\"_19\":-5,\"_33\":34,\"_35\":36,\"_37\":-7,\"_38\":39,\"_40\":16,\"_41\":16,\"_42\":43,\"_44\":45,\"_46\":16,\"_47\":48,\"_49\":16,\"_50\":51,\"_52\":-5,\"_53\":54,\"_55\":56,\"_57\":58,\"_59\":-7,\"_60\":61},\"routes/_chat\",{\"_19\":-5},\"routes/_chat.~.$slug\",{\"_11\":12,\"_13\":14,\"_15\":16,\"_17\":18,\"_19\":-5,\"_20\":-7,\"_21\":-5,\"_22\":-5,\"_23\":-5},\"slug\",\"favicon.ico\",\"projectId\",\"null\",\"collaborationV2\",false,\"projectInfo\",{\"_24\":-5,\"_25\":14,\"_11\":12,\"_26\":27,\"_28\":-5},\"user\",\"github\",\"chatAgent\",\"chatModel\",\"chatIsLatestStateForge\",\"description\",\"id\",\"title\",\"Favicon.Ico (duplicated)\",\"storageUid\",\"banner\",\"codeStorageGithubImport\",\"growthbookPayload\",{\"_412\":413,\"_414\":415,\"_416\":417,\"_418\":419},\"serverTime\",\"2026-12-08T15:22:57.628Z\",\"country\",\"JP\",\"usState\",\"cello\",{\"_406\":16,\"_407\":69,\"_408\":409,\"_410\":411},\"isMobileExperience\",\"sidebarCollapsed\",\"dashboardLayouts\",{},\"turnstileSiteKey\",\"0x4AAAAAABt_LacRZZp7J2A6\",\"systemThemeDefaultEnabled\",\"anonymousId\",\"963e3a90-152f-4476-b966-eaa6e0c041b9\",\"hasAnonymousIdCookie\",\"stableSessionId\",\"64585111e0e26abc605b9efddf3132413ce0e99c\",\"clypeRecorderContext\",\"swk\",\"ta1kDK49qdEDEfd8KYxI37mW0GPkLKn1\",\"gbk\",\"sdk-ye5YC6vB6I5SoRX\",\"ldk\",\"691f98ebed094f09c14ffbeb\",\"ldu\",\"ldb\",{\"_62\":16,\"_63\":64,\"_65\":16,\"_66\":16,\"_67\":16,\"_68\":69,\"_70\":16,\"_71\":69,\"_72\":16,\"_73\":69,\"_74\":69,\"_75\":16,\"_76\":77,\"_78\":16,\"_79\":80,\"_81\":16,\"_82\":69,\"_83\":69,\"_84\":16,\"_85\":16,\"_86\":16,\"_87\":88,\"_89\":69,\"_90\":16,\"_91\":69,\"_92\":16,\"_93\":16,\"_94\":69,\"_95\":96,\"_97\":96,\"_98\":96,\"_99\":69,\"_100\":16,\"_101\":16,\"_102\":69,\"_103\":16,\"_104\":69,\"_105\":16,\"_106\":16,\"_107\":16,\"_108\":69,\"_109\":69,\"_110\":16,\"_111\":16,\"_112\":16,\"_113\":16,\"_114\":16,\"_115\":16,\"_116\":69,\"_117\":69,\"_118\":16,\"_119\":69,\"_120\":69,\"_121\":16,\"_122\":16,\"_123\":69,\"_124\":16,\"_125\":69,\"_126\":16,\"_127\":16,\"_128\":69,\"_129\":69,\"_130\":69,\"_131\":16,\"_132\":69,\"_133\":69,\"_134\":135,\"_136\":69,\"_137\":16,\"_138\":16,\"_139\":16,\"_140\":69,\"_141\":16,\"_142\":143,\"_144\":16,\"_145\":69,\"_146\":16,\"_147\":16,\"_148\":69,\"_149\":69,\"_150\":16,\"_151\":69,\"_152\":69,\"_153\":69,\"_154\":69,\"_155\":16,\"_156\":16,\"_157\":16,\"_158\":16,\"_159\":16,\"_160\":16,\"_161\":16,\"_162\":16,\"_163\":69,\"_164\":16,\"_165\":16,\"_166\":69,\"_167\":69,\"_168\":16,\"_169\":69,\"_170\":69,\"_171\":16,\"_172\":16,\"_173\":174,\"_175\":16,\"_176\":69,\"_177\":16,\"_178\":69,\"_179\":16,\"_180\":69,\"_181\":69,\"_182\":69,\"_183\":69,\"_184\":69,\"_185\":16,\"_186\":16,\"_187\":16,\"_188\":16,\"_189\":16,\"_190\":69,\"_191\":16,\"_192\":16,\"_193\":69,\"_194\":16,\"_195\":16,\"_196\":69,\"_197\":69,\"_198\":69,\"_199\":16,\"_200\":16,\"_201\":16,\"_202\":16,\"_203\":69,\"_204\":69,\"_205\":16,\"_206\":69,\"_207\":16,\"_208\":16,\"_209\":16,\"_210\":16,\"_211\":16,\"_212\":16,\"_213\":69,\"_214\":69,\"_215\":16,\"_216\":16,\"_217\":16,\"_218\":16,\"_219\":16,\"_220\":16,\"_221\":69,\"_222\":223,\"_224\":69},\"agent-history-compaction\",\"agent-system-prompt-version\",\"v2\",\"billing-credit-clamp\",\"bolt-agent-builder\",\"bolt-agent-templates\",\"bolt-cello\",true,\"bolt-chat-version-divider\",\"bolt-collaboration-v2\",\"bolt-comment-email-nothing\",\"bolt-comments\",\"bolt-connect-requires-user\",\"bolt-connectors\",\"bolt-connectors-list\",{},\"bolt-default-team-template\",\"bolt-deploy-upload-method\",\"zip\",\"bolt-design-mode\",\"bolt-durable-cover-screenshot\",\"bolt-durable-finalize\",\"bolt-email-domain\",\"bolt-embedded-subscription-checkout\",\"bolt-forge\",\"bolt-forge-default-model\",\"zai/glm-5.3-flash\",\"bolt-forge-purchase\",\"bolt-ghost-typer\",\"bolt-hosting-previews\",\"bolt-hydrate-finished-run-gate\",\"bolt-import-url\",\"bolt-ld-smoke-test\",\"bolt-lite-paywall-t1\",\"none\",\"bolt-lite-paywall-t2\",\"bolt-lite-paywall-t3\",\"bolt-logged-out-product-hero\",\"bolt-mobile-publish-sheet-redesign\",\"bolt-mobile-upgrade-sheet\",\"bolt-model-training-setting\",\"bolt-openai-models\",\"bolt-pending-transfer-view-only\",\"bolt-premium-pod\",\"bolt-profile-settings\",\"bolt-project-coordinator\",\"bolt-project-storage-migration\",\"bolt-projects-dashboard\",\"bolt-prompt-alert-stack\",\"bolt-publish-follow-up-chip\",\"bolt-raw-token-auth\",\"bolt-sidebar-connectors\",\"bolt-sidebar-revamp\",\"bolt-sidebar-templates\",\"bolt-static-hosting\",\"bolt-team-expansion-kill-switch\",\"bolt-text-edit\",\"bolt-token-ledger\",\"bolt-token-ledger-no-migration\",\"bolt-token-usage-meter\",\"bolt-unpublish-disables-bolt-sites\",\"bolt-user-skills\",\"bolt-visual-edits-toolbar\",\"bolt-webhooks\",\"bolt-website-import\",\"cancellation-hosting-summary\",\"checkout-session-created-server-event\",\"collections-private-only\",\"default-redirect-to-bolt\",\"design-system-reveal\",\"domain-purchases\",\"dunning-churn-server-events\",\"durable-agent-sandbox-provider\",\"daytona\",\"durable-cover-screenshot\",\"enable-browser-use\",\"entra-id\",\"expose-default-organization\",\"feature-flags-demo\",\"first-prompt-clarification\",\"follow-up-prompts\",\"treatment\",\"follow-up-prompts-first-prompt-only\",\"forward-github-webhooks-to-code-storage\",\"gate-default-organization-on-cutover-mark\",\"geo-based-example\",\"github-sync-migration-and-reconnection\",\"google-one-tap\",\"google_one_tap\",\"immediate-subscription-cancellation\",\"instant-load-published-site-overlay\",\"instant-load-snapshot-capture\",\"internal-onboarding\",\"lite-paywall-live\",\"lite-paywall-t1-contrast-live\",\"lite-paywall-t1-exit-live\",\"lite-paywall-t2-contrast-live\",\"lite-paywall-t2-exit-live\",\"lite-paywall-t3-contrast-live\",\"lite-paywall-t3-exit-live\",\"live-build-preview\",\"live-project-safe-delete\",\"managed-payments\",\"microsoft-integration\",\"monetization-segment-events\",\"native-github-sync\",\"native-github-sync-auto-disconnect\",\"oauth-token-revocation\",\"pricing-page-redesign\",\"project-admin-dashboard\",\"project-branches\",\"promo-model\",\"off\",\"purge-old-projects\",\"registration-wizard\",\"site-scan\",\"stackblitz-api-only-auth\",\"stripe-dynamic-payment-methods\",\"stripe-event-logs\",\"stripe_event_logs\",\"subscription-cancellation-segment-events\",\"subscription-reactivation-segment-events\",\"supabase-refresh-for-other-users\",\"survey-floating-card\",\"system-theme-default\",\"team-ai-enable-agent-memory\",\"team-ai-enable-browser-use\",\"team-ai-legacy-agent-activity\",\"team-ai-legacy-retire-v1-agent\",\"tmd-ghost-typer-autocomplete\",\"token-banner-below-prompt\",\"ubb-shadow\",\"usage-based-billing\",\"wordpress-import\",\"mcp-oauth\",\"bolt-forge-for-pro-users\",\"bolt-forge-preview\",\"bolt-mobile-v2\",\"bolt-v3-architecture\",\"free-team-inference\",\"bolt-publish-popover-redesign\",\"bolt-claude-config-r2\",\"bolt-team-creation-redesign\",\"custom-npm-refresh\",\"instant_load_snapshot\",\"dev-toolbar\",\"bolt-debugger\",\"bolt-notifications\",\"bolt-oss-models\",\"experimental-node\",\"bolt-preview-tunnel\",\"bolt-social-preview-screenshot\",\"bolt-publish-first-class\",\"enable-search-users-by-username\",\"bolt-prototype-handoff\",\"agent-mid-stream-interactions\",\"jira-integration\",\"mobile-pwa-install-prompt\",\"chat-only-until-preview\",\"code-storage-github-import\",\"$flagsState\",{\"_62\":225,\"_63\":226,\"_65\":227,\"_66\":228,\"_67\":229,\"_68\":230,\"_70\":231,\"_71\":232,\"_72\":233,\"_73\":234,\"_74\":235,\"_75\":236,\"_76\":237,\"_78\":238,\"_79\":239,\"_81\":240,\"_82\":241,\"_83\":242,\"_84\":243,\"_85\":244,\"_86\":245,\"_87\":246,\"_89\":247,\"_90\":248,\"_91\":249,\"_92\":250,\"_93\":251,\"_94\":252,\"_95\":253,\"_97\":254,\"_98\":255,\"_99\":256,\"_100\":257,\"_101\":258,\"_102\":259,\"_103\":260,\"_104\":261,\"_105\":262,\"_106\":263,\"_107\":264,\"_108\":265,\"_109\":266,\"_110\":267,\"_111\":268,\"_112\":269,\"_113\":270,\"_114\":271,\"_115\":272,\"_116\":273,\"_117\":274,\"_118\":275,\"_119\":276,\"_120\":277,\"_121\":278,\"_122\":279,\"_123\":280,\"_124\":281,\"_125\":282,\"_126\":283,\"_127\":284,\"_128\":285,\"_129\":286,\"_130\":287,\"_131\":288,\"_132\":289,\"_133\":290,\"_134\":291,\"_136\":292,\"_137\":293,\"_138\":294,\"_139\":295,\"_140\":296,\"_141\":297,\"_142\":298,\"_144\":299,\"_145\":300,\"_146\":301,\"_147\":302,\"_148\":303,\"_149\":304,\"_150\":305,\"_151\":306,\"_152\":307,\"_153\":308,\"_154\":309,\"_155\":310,\"_156\":311,\"_157\":312,\"_158\":313,\"_159\":314,\"_160\":315,\"_161\":316,\"_162\":317,\"_163\":318,\"_164\":319,\"_165\":320,\"_166\":321,\"_167\":322,\"_168\":323,\"_169\":324,\"_170\":325,\"_171\":326,\"_172\":327,\"_173\":328,\"_175\":329,\"_176\":330,\"_177\":331,\"_178\":332,\"_179\":333,\"_180\":334,\"_181\":335,\"_182\":336,\"_183\":337,\"_184\":338,\"_185\":339,\"_186\":340,\"_187\":341,\"_188\":342,\"_189\":343,\"_190\":344,\"_191\":345,\"_192\":346,\"_193\":347,\"_194\":348,\"_195\":349,\"_196\":350,\"_197\":351,\"_198\":352,\"_199\":353,\"_200\":354,\"_201\":355,\"_202\":356,\"_203\":357,\"_204\":358,\"_205\":359,\"_206\":360,\"_207\":361,\"_208\":362,\"_209\":363,\"_210\":364,\"_211\":365,\"_212\":366,\"_213\":367,\"_214\":368,\"_215\":369,\"_216\":370,\"_217\":371,\"_218\":372,\"_219\":373,\"_220\":374,\"_221\":375},\"$valid\",{\"_376\":382,\"_378\":396},{\"_376\":382,\"_378\":386},{\"_376\":382,\"_378\":396},{\"_376\":382,\"_378\":384},{\"_376\":382,\"_378\":396},{\"_376\":377,\"_378\":384},{\"_376\":382,\"_378\":396},{\"_376\":377,\"_378\":384},{\"_376\":382,\"_378\":396},{\"_376\":377,\"_378\":389},{\"_376\":377,\"_378\":384},{\"_376\":382,\"_378\":384},{\"_376\":377,\"_378\":389},{\"_376\":382,\"_378\":396},{\"_376\":377,\"_378\":396},{\"_376\":382,\"_378\":396},{\"_376\":377,\"_378\":389},{\"_376\":377,\"_378\":391},{\"_376\":382,\"_378\":396},{\"_376\":382,\"_378\":384},{\"_376\":382,\"_378\":384},{\"_376\":377,\"_378\":397},{\"_376\":377,\"_378\":384},{\"_376\":382,\"_378\":396},{\"_376\":377,\"_378\":384},{\"_376\":382,\"_378\":396},{\"_376\":382,\"_378\":396},{\"_376\":377,\"_378\":384},{\"_376\":384,\"_378\":396},{\"_376\":384,\"_378\":389},{\"_376\":384,\"_378\":389},{\"_376\":377,\"_378\":379},{\"_376\":382,\"_378\":396},{\"_376\":382,\"_378\":396},{\"_376\":377,\"_378\":386},{\"_376\":382,\"_378\":384},{\"_376\":377,\"_378\":384},{\"_376\":382,\"_378\":386},{\"_376\":382,\"_378\":396},{\"_376\":382,\"_378\":396},{\"_376\":377,\"_378\":383},{\"_376\":377,\"_378\":384},{\"_376\":382,\"_378\":396},{\"_376\":382,\"_378\":396},{\"_376\":382,\"_378\":396},{\"_376\":382,\"_378\":396},{\"_376\":382,\"_378\":390},{\"_376\":382,\"_378\":384},{\"_376\":377,\"_378\":384},{\"_376\":377,\"_378\":396},{\"_376\":382,\"_378\":396},{\"_376\":377,\"_378\":384},{\"_376\":377,\"_378\":384},{\"_376\":382,\"_378\":396},{\"_376\":382,\"_378\":396},{\"_376\":377,\"_378\":384},{\"_376\":382,\"_378\":396},{\"_376\":377,\"_378\":384},{\"_376\":382,\"_378\":384},{\"_376\":382,\"_378\":386,\"_400\":401,\"_398\":69,\"_402\":69},{\"_376\":377,\"_378\":384},{\"_376\":377,\"_378\":384},{\"_376\":377,\"_378\":384},{\"_376\":382,\"_378\":390},{\"_376\":377,\"_378\":384},{\"_376\":377,\"_378\":384},{\"_376\":377,\"_378\":384},{\"_376\":377,\"_378\":384},{\"_376\":382,\"_378\":389},{\"_376\":382,\"_378\":396},{\"_376\":382,\"_378\":384},{\"_376\":377,\"_378\":386},{\"_376\":382,\"_378\":393},{\"_376\":396,\"_378\":387},{\"_376\":382,\"_378\":386},{\"_376\":377,\"_378\":389},{\"_376\":382,\"_378\":396},{\"_376\":382,\"_378\":396},{\"_376\":377,\"_378\":393},{\"_376\":377,\"_378\":384},{\"_376\":382,\"_378\":396},{\"_376\":377,\"_378\":384},{\"_376\":377,\"_378\":384},{\"_376\":377,\"_378\":386},{\"_376\":377,\"_378\":384},{\"_376\":382,\"_378\":396},{\"_376\":382,\"_378\":396},{\"_376\":382,\"_378\":396},{\"_376\":382,\"_378\":396},{\"_376\":382,\"_378\":396},{\"_376\":382,\"_378\":396},{\"_376\":382,\"_378\":396},{\"_376\":382,\"_378\":396},{\"_376\":377,\"_378\":384},{\"_376\":382,\"_378\":387},{\"_376\":382,\"_378\":386},{\"_376\":377,\"_378\":384},{\"_376\":377,\"_378\":387},{\"_376\":382,\"_378\":396},{\"_376\":377,\"_378\":384},{\"_376\":377,\"_378\":390},{\"_376\":382,\"_378\":386},{\"_376\":382,\"_378\":396},{\"_376\":382,\"_378\":399},{\"_376\":382,\"_378\":396},{\"_376\":377,\"_378\":384},{\"_376\":382,\"_378\":396},{\"_376\":377,\"_378\":384},{\"_376\":382,\"_378\":396},{\"_376\":377,\"_378\":396},{\"_376\":377,\"_378\":390},{\"_376\":377,\"_378\":384},{\"_376\":377,\"_378\":384},{\"_376\":377,\"_378\":389},{\"_376\":382,\"_378\":397,\"_398\":69},{\"_376\":382,\"_378\":396},{\"_376\":382,\"_378\":384},{\"_376\":382,\"_378\":384},{\"_376\":382,\"_378\":384},{\"_376\":377,\"_378\":396},{\"_376\":382,\"_378\":384},{\"_376\":382,\"_378\":384},{\"_376\":377,\"_378\":384},{\"_376\":382,\"_378\":396},{\"_376\":382,\"_378\":384},{\"_376\":377,\"_378\":389},{\"_376\":377,\"_378\":389},{\"_376\":377,\"_378\":391},{\"_376\":382,\"_378\":395},{\"_376\":382,\"_378\":394},{\"_376\":382,\"_378\":393},{\"_376\":382,\"_378\":384},{\"_376\":377,\"_378\":392},{\"_376\":377,\"_378\":391},{\"_376\":382,\"_378\":384},{\"_376\":377,\"_378\":390},{\"_376\":382,\"_378\":390},{\"_376\":382,\"_378\":386},{\"_376\":382,\"_378\":384},{\"_376\":382,\"_378\":384},{\"_376\":382,\"_378\":386},{\"_376\":382,\"_378\":384},{\"_376\":377,\"_378\":389},{\"_376\":377,\"_378\":379},{\"_376\":382,\"_378\":384},{\"_376\":382,\"_378\":389},{\"_376\":382,\"_378\":387,\"_380\":388},{\"_376\":382,\"_378\":386},{\"_376\":382,\"_378\":384,\"_380\":385},{\"_376\":382,\"_378\":383},{\"_376\":377,\"_378\":379,\"_380\":381},\"variation\",0,\"version\",13,\"prerequisites\",[167],1,17,3,[199],4,8,[200],5,6,7,12,10,54,11,2,9,\"trackEvents\",18,\"reason\",{\"_403\":404,\"_405\":69},\"trackReason\",\"kind\",\"FALLTHROUGH\",\"inExperiment\",\"enabled\",\"configured\",\"scriptSrc\",\"https://assets.cello.so/app/latest/cello.js\",\"attributionScriptSrc\",\"https://assets.cello.so/attribution/latest/cello-attribution.js\",\"status\",200,\"features\",{\"_420\":421,\"_422\":423,\"_424\":425,\"_426\":427},\"experiments\",[],\"dateUpdated\",\"2026-11-21T02:10:07.065Z\",\"braintrust-tracing\",{\"_428\":16,\"_529\":570},\"anthropic-model-provider\",{\"_428\":552,\"_529\":553},\"glm-5-2-provider\",{\"_428\":528,\"_529\":530},\"gateway-route-limits\",{\"_428\":429},\"defaultValue\",{\"_430\":431,\"_432\":433},\"mode\",\"enforce\",\"routes\",{\"_434\":435,\"_436\":437,\"_438\":439,\"_440\":441,\"_442\":443,\"_444\":445,\"_446\":447,\"_448\":449,\"_450\":451,\"_452\":453,\"_454\":455,\"_456\":457,\"_458\":459,\"_460\":461,\"_462\":463,\"_464\":465,\"_466\":467,\"_468\":469,\"_470\":471,\"_472\":473,\"_474\":475,\"_476\":477,\"_478\":479,\"_480\":481,\"_482\":483,\"_484\":485,\"_486\":487,\"_488\":489,\"_490\":491,\"_492\":493,\"_494\":495,\"_496\":497,\"_498\":499,\"_500\":501,\"_502\":503,\"_504\":505},\"baseten-dedicated/glm-5.2\",{\"_506\":525,\"_510\":511,\"_526\":527},\"azure-foundry-oss/glm-5.2\",{\"_506\":524,\"_510\":511},\"azure-foundry-claude/claude-opus-4-6\",{\"_506\":523,\"_510\":511},\"baseten-mapi/glm-5.2\",{\"_506\":522,\"_510\":511},\"bedrock/gpt-5.6-luna\",{\"_506\":521,\"_510\":511},\"azure-foundry-claude/claude-sonnet-4-6\",{\"_506\":520,\"_510\":511},\"azure-foundry-claude/claude-opus-5\",{\"_506\":514,\"_510\":511},\"bedrock/claude-opus-4-6\",{\"_510\":511},\"azure-foundry-claude/claude-opus-4-7\",{\"_506\":519,\"_510\":511},\"azure-foundry-claude/claude-opus-4-8\",{\"_506\":518,\"_510\":511},\"bedrock/claude-sonnet-4-6\",{\"_510\":511},\"bedrock/gpt-5.6-terra\",{\"_506\":517,\"_510\":511},\"bedrock/claude-opus-5\",{\"_510\":511},\"bedrock/gpt-5.6-sol\",{\"_506\":517,\"_510\":511},\"anthropic/claude-fable-5\",{\"_510\":511},\"anthropic/claude-sonnet-4-6\",{\"_510\":511},\"bedrock/claude-opus-4-7\",{\"_510\":511},\"bedrock/claude-opus-4-8\",{\"_510\":511},\"azure-foundry-claude/claude-fable-5\",{\"_506\":516,\"_510\":511},\"bedrock/claude-fable-5\",{\"_506\":514,\"_515\":69,\"_510\":511},\"anthropic/claude-opus-4-6\",{\"_510\":511},\"anthropic/claude-haiku-4-5\",{\"_510\":511},\"openai/gpt-5.6-luna\",{\"_510\":511},\"baseten-mapi/kimi-k3\",{\"_506\":512,\"_510\":513},\"bedrock/claude-sonnet-5\",{\"_510\":511},\"bedrock/gpt-5.5\",{\"_510\":511},\"azure-foundry-claude/claude-haiku-4-5\",{\"_510\":511},\"anthropic/claude-opus-4-8\",{\"_510\":511},\"anthropic/claude-sonnet-5\",{\"_510\":511},\"anthropic/claude-opus-5\",{\"_510\":511},\"bedrock/claude-haiku-4-5\",{\"_510\":511},\"baseten-mapi/kimi-k2.7\",{\"_510\":511},\"bedrock/claude-opus-5-5\",{\"_506\":509,\"_510\":511},\"azure-foundry-claude/claude-opus-5-5\",{\"_506\":509,\"_510\":511},\"bedrock/claude-haiku-5-5\",{\"_506\":508},\"azure-foundry-claude/claude-haiku-5-5\",{\"_506\":507},\"itpm\",50000000,80000000,27000000,\"streamGapTimeoutMs\",90000,9000000,300000,9500000,\"disabled\",1899000,19000000,18999000,15199000,23749000,47500000,3000000,9499000,40000000,70000000,\"firstByteTimeoutMs\",18000,\"baseten\",\"rules\",[531],{\"_25\":532,\"_533\":382,\"_534\":535,\"_536\":537,\"_538\":396,\"_539\":540,\"_541\":542,\"_543\":424,\"_544\":545,\"_546\":547},\"fr_mrupy094\",\"coverage\",\"hashAttribute\",\"email\",\"seed\",\"ac26aa9d-fd12-46a7-99c2-f563139e92ec\",\"hashVersion\",\"variations\",[528,551],\"weights\",[377,382],\"key\",\"meta\",[548,549],\"phase\",\"0\",{\"_543\":547},{\"_543\":550},\"1\",\"foundry\",\"bedrock\",[554],{\"_25\":555,\"_533\":382,\"_534\":535,\"_556\":557,\"_536\":558,\"_538\":396,\"_539\":559,\"_541\":560,\"_543\":422,\"_544\":561,\"_546\":562},\"fr_19g6rmpd0xd9h\",\"bucketVersion\",24,\"3695faea-aa61-4d40-b205-a91efa87e878\",[569,552,551],[377,567,568],[563,564,565],\"11\",{\"_543\":547},{\"_543\":550},{\"_543\":566},\"2\",0.99,0.01,\"anthropic\",[571,572,573],{\"_25\":583,\"_575\":584,\"_577\":69,\"_533\":585,\"_534\":25,\"_536\":583,\"_538\":396},{\"_25\":579,\"_575\":580,\"_577\":69,\"_533\":581,\"_534\":25,\"_536\":579,\"_538\":396},{\"_25\":574,\"_575\":576,\"_577\":69},\"fr_muwxayzh\",\"condition\",{\"_578\":69},\"force\",\"internal\",\"fr_mvxp8pxa\",{\"_582\":16,\"_578\":16},0.25,\"isPaid\",\"fr_mtvzz82u\",{\"_582\":69,\"_586\":587,\"_578\":16},0.6,\"plan\",\"pro\"]\n");</script><!--$--><script>window.__reactRouterContext.streamController.close();</script><!--/$--><!--/$--></body></html>

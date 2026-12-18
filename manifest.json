@@ -1,0 +1,10 @@
+{
+  "id": "synapse-bridge",
+  "name": "Synapse Bridge",
+  "version": "5.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Local-first cognitive bridge connecting Obsidian with Antigravity, Claude Code, Cursor, Codex, local LLMs, hybrid BM25/RAG search, stdio MCP server, Evernote .enex, Notion, Feishu, WeRead/Flomo, and scheduled Vault Workflows.",
+  "author": "VeloSwarm Contributors",
+  "authorUrl": "https://github.com/IceByte0X/veloswarm",
+  "isDesktopOnly": true
+}

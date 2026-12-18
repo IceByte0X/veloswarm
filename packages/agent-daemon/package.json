@@ -1,0 +1,20 @@
+{
+  "name": "@synapse/agent-daemon",
+  "version": "6.0.0",
+  "license": "AGPL-3.0-only",
+  "description": "Local-first 24x7 VeloSwarm HTTP/WebSocket daemon, multi-agent fleet orchestrator, Model Router, VeloVault, Mobile Remote bridge, and MCP SSE server",
+  "type": "module",
+  "main": "./dist/daemon.mjs",
+  "types": "./src/index.ts",
+  "bin": {
+    "synapse-agent-daemon": "./dist/daemon.mjs"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "node esbuild.daemon.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/daemon.mjs"
+  }
+}

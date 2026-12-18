@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="580" viewBox="0 0 1200 580">
+  <defs>
+    <style>
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="accent-violet" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#9333ea"/>
+    </linearGradient>
+    <linearGradient id="accent-blue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="accent-google" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4285f4"/>
+      <stop offset="35%" stop-color="#ea4335"/>
+      <stop offset="68%" stop-color="#fbbc05"/>
+      <stop offset="100%" stop-color="#34a853"/>
+    </linearGradient>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="580" rx="16" fill="url(#bg-grad)"/>
+
+  <text x="600" y="48" text-anchor="middle" class="font-sans" font-size="22" font-weight="700" fill="#0f172a">
+    Obsidian Antigravity Bridge v3.0 · Bi-Directional Symbiosis Architecture
+  </text>
+  <text x="600" y="73" text-anchor="middle" class="font-sans" font-size="13.5" fill="#64748b">
+    Second Brain Rules Compiler · 1-Hop Wikilink Graph Context · Visual Diff Merger · Live Brain Radar
+  </text>
+
+  <!-- COLUMN 1: OBSIDIAN SECOND BRAIN -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="102" width="320" height="432" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <rect x="44" y="102" width="320" height="6" rx="3" fill="url(#accent-violet)"/>
+  </g>
+  <text x="70" y="140" class="font-sans" font-size="17" font-weight="700" fill="#0f172a">Obsidian Vault</text>
+  <text x="70" y="160" class="font-sans" font-size="12" fill="#64748b">3-Tab Cognitive Frontend</text>
+
+  <rect x="68" y="180" width="272" height="74" rx="8" fill="#faf5ff" stroke="#e9d5ff" stroke-width="1"/>
+  <text x="84" y="204" class="font-sans" font-size="13.5" font-weight="600" fill="#581c87">Chat + / Slash + [[Graph]]</text>
+  <text x="84" y="224" class="font-sans" font-size="11.5" fill="#6b21a8">1-Hop Wikilink Auto-Expansion</text>
+  <text x="84" y="241" class="font-sans" font-size="11.5" fill="#6b21a8">@ Fuzzy Note Picker · Task Cards</text>
+
+  <rect x="68" y="266" width="272" height="74" rx="8" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="84" y="290" class="font-sans" font-size="13.5" font-weight="600" fill="#14532d">Visual Diff Review Modal</text>
+  <text x="84" y="310" class="font-sans" font-size="11.5" fill="#166534">Red/Green LCS Line-Level Merge</text>
+  <text x="84" y="327" class="font-sans" font-size="11.5" fill="#166534">Safe Selection &amp; Whole-Note Apply</text>
+
+  <rect x="68" y="352" width="272" height="74" rx="8" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+  <text x="84" y="376" class="font-sans" font-size="13.5" font-weight="600" fill="#78350f">Pinned Memory Notes</text>
+  <text x="84" y="396" class="font-mono" font-size="11" fill="#b45309">antigravity: pin / #memory</text>
+  <text x="84" y="413" class="font-sans" font-size="11.5" fill="#92400e">Live 24 KB Rule Budget Meter</text>
+
+  <rect x="68" y="438" width="272" height="74" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="84" y="462" class="font-sans" font-size="13.5" font-weight="600" fill="#1e293b">Knowledge Precipitation</text>
+  <text x="84" y="482" class="font-sans" font-size="11.5" fill="#475569">Auto-MOC [[Wikilink]] Indexes</text>
+  <text x="84" y="499" class="font-sans" font-size="11.5" fill="#475569">Daily Logs · Session Archives</text>
+
+  <!-- COLUMN 2: SYMBIOSIS BRIDGE HUB -->
+  <g filter="url(#card-shadow)">
+    <rect x="440" y="102" width="320" height="432" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <rect x="440" y="102" width="320" height="6" rx="3" fill="url(#accent-blue)"/>
+  </g>
+  <text x="466" y="140" class="font-sans" font-size="17" font-weight="700" fill="#0f172a">Symbiosis Bridge Hub</text>
+  <text x="466" y="160" class="font-sans" font-size="12" fill="#64748b">Zero-Key Local Protocols &amp; Compilers</text>
+
+  <rect x="464" y="180" width="272" height="84" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <rect x="670" y="189" width="56" height="20" rx="10" fill="#2563eb"/>
+  <text x="698" y="203" text-anchor="middle" class="font-sans" font-size="10" font-weight="600" fill="#ffffff">Zero Key</text>
+  <text x="480" y="204" class="font-sans" font-size="13.5" font-weight="600" fill="#1e3a8a">FBP Live Stream Bridge</text>
+  <text x="480" y="225" class="font-mono" font-size="10.8" fill="#1d4ed8">_antigravity_bridge/inbox.md</text>
+  <text x="480" y="242" class="font-mono" font-size="10.8" fill="#1d4ed8">_antigravity_bridge/outbox.md</text>
+  <text x="480" y="257" class="font-sans" font-size="10.5" fill="#3b82f6">3-Stage Stepper · Atomic Stream · Multi-Turn</text>
+
+  <rect x="464" y="276" width="272" height="64" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="480" y="299" class="font-sans" font-size="13.5" font-weight="600" fill="#1e293b">agy CLI &amp; OpenAI / Ollama</text>
+  <text x="480" y="319" class="font-mono" font-size="10.6" fill="#0369a1">stream-json + SSE · Augmented PATH</text>
+  <text x="480" y="332" class="font-sans" font-size="10.5" fill="#64748b">Built-in Diagnostics &amp; Managed Watcher</text>
+
+  <rect x="464" y="352" width="272" height="74" rx="8" fill="#fffbeb" stroke="#fde68a" stroke-width="1.2"/>
+  <text x="480" y="376" class="font-sans" font-size="13.5" font-weight="600" fill="#78350f">Always-On Rules Compiler</text>
+  <text x="480" y="396" class="font-mono" font-size="10.6" fill="#b45309">.agents/rules/obsidian-memory.md</text>
+  <text x="480" y="414" class="font-sans" font-size="11" fill="#92400e">trigger: always_on · Auto-Recompiles</text>
+
+  <rect x="464" y="438" width="272" height="74" rx="8" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="480" y="462" class="font-sans" font-size="13.5" font-weight="600" fill="#14532d">Live Brain Radar &amp; SQLite</text>
+  <text x="480" y="482" class="font-mono" font-size="10.5" fill="#166534">Dual DB (IDE + CLI) · Cross-OS</text>
+  <text x="480" y="499" class="font-sans" font-size="11" fill="#15803d">Live Tool Timeline · Auto Artifact Sync</text>
+
+  <!-- COLUMN 3: GOOGLE ANTIGRAVITY -->
+  <g filter="url(#card-shadow)">
+    <rect x="836" y="102" width="320" height="432" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <rect x="836" y="102" width="320" height="6" rx="3" fill="url(#accent-google)"/>
+  </g>
+  <text x="862" y="140" class="font-sans" font-size="17" font-weight="700" fill="#0f172a">Google Antigravity</text>
+  <text x="862" y="160" class="font-sans" font-size="12" fill="#64748b">Autonomous Agent &amp; Brain Storage</text>
+
+  <rect x="860" y="180" width="272" height="74" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="876" y="204" class="font-sans" font-size="13.5" font-weight="600" fill="#1e293b">Antigravity IDE / App / CLI</text>
+  <text x="876" y="224" class="font-sans" font-size="11.5" fill="#475569">Deep Planning · Local File &amp; Shell Tools</text>
+  <text x="876" y="241" class="font-mono" font-size="10.5" fill="#475569">.agents/skills/obsidian-bridge</text>
+
+  <rect x="860" y="266" width="272" height="74" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="876" y="290" class="font-sans" font-size="13.5" font-weight="600" fill="#1e293b">Auto-Loaded Vault Memory</text>
+  <text x="876" y="310" class="font-sans" font-size="11.5" fill="#475569">Every new session inherits pinned</text>
+  <text x="876" y="327" class="font-sans" font-size="11.5" fill="#475569">Obsidian specs, voice &amp; decisions</text>
+
+  <rect x="860" y="352" width="272" height="74" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="876" y="376" class="font-sans" font-size="13.5" font-weight="600" fill="#1e293b">Session Transcripts</text>
+  <text x="876" y="396" class="font-mono" font-size="10.8" fill="#475569">conversation_summaries.db</text>
+  <text x="876" y="413" class="font-mono" font-size="10.8" fill="#475569">logs/transcript.jsonl</text>
+
+  <rect x="860" y="438" width="272" height="74" rx="8" fill="#fefce8" stroke="#fef08a" stroke-width="1"/>
+  <text x="876" y="462" class="font-sans" font-size="13.5" font-weight="600" fill="#713f12">Brain Markdown Artifacts</text>
+  <text x="876" y="482" class="font-sans" font-size="11.5" fill="#854d0e">Plans · Reports · Walkthroughs</text>
+  <text x="876" y="499" class="font-sans" font-size="11" fill="#a16207">Auto-Synced Back to Obsidian</text>
+
+  <!-- ARROWS: Col 1 <-> Col 2 -->
+  <line x1="364" y1="210" x2="436" y2="210" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr-violet)"/>
+  <text x="401" y="202" text-anchor="middle" class="font-sans" font-size="10" font-weight="600" fill="#7c3aed">Prompt</text>
+
+  <line x1="440" y1="242" x2="368" y2="242" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="401" y="258" text-anchor="middle" class="font-sans" font-size="10" font-weight="600" fill="#2563eb">Stream / Diff</text>
+
+  <line x1="364" y1="389" x2="436" y2="389" stroke="#d97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <text x="401" y="381" text-anchor="middle" class="font-sans" font-size="10" font-weight="600" fill="#d97706">Compile</text>
+
+  <line x1="440" y1="475" x2="368" y2="475" stroke="#16a34a" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-green)"/>
+  <text x="401" y="467" text-anchor="middle" class="font-sans" font-size="10" font-weight="600" fill="#16a34a">Auto MOC</text>
+
+  <!-- ARROWS: Col 2 <-> Col 3 -->
+  <line x1="760" y1="210" x2="832" y2="210" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="797" y="202" text-anchor="middle" class="font-sans" font-size="10" font-weight="600" fill="#2563eb">Execute</text>
+
+  <line x1="836" y1="242" x2="764" y2="242" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="797" y="258" text-anchor="middle" class="font-sans" font-size="10" font-weight="600" fill="#16a34a">Result</text>
+
+  <line x1="760" y1="389" x2="832" y2="389" stroke="#d97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <text x="797" y="381" text-anchor="middle" class="font-sans" font-size="10" font-weight="600" fill="#d97706">always_on</text>
+
+  <line x1="836" y1="475" x2="764" y2="475" stroke="#16a34a" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-green)"/>
+  <text x="797" y="467" text-anchor="middle" class="font-sans" font-size="10" font-weight="600" fill="#16a34a">Live Radar</text>
+
+  <text x="600" y="560" text-anchor="middle" class="font-sans" font-size="11.5" fill="#94a3b8">
+    100% Local-First · Bilingual (ZH / EN) · Cross-Platform (macOS / Windows / Linux) · MIT Open Source
+  </text>
+</svg>

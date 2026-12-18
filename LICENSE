@@ -1,0 +1,23 @@
+VeloSwarm Multi-License Notice
+
+Copyright (c) 2026 VeloSwarm Contributors
+
+VeloSwarm uses a split Open-Core licensing model across packages in this
+repository. Unless otherwise specified in an individual package directory:
+
+1. Ecosystem, Protocol & Bridge Packages — MIT License (see LICENSE-MIT)
+   - packages/shared-protocol
+   - packages/agent-core
+   - packages/bridge-obsidian
+   - mcp-server
+
+2. Core Orchestration Daemon & Desktop Console — GNU AGPL v3.0 (see LICENSE-AGPL-3.0)
+   - packages/agent-daemon
+   - packages/agent-app
+
+3. Commercial & Enterprise Extensions
+   - Any future files placed under ee/ are governed by a separate commercial
+     license and require a valid VeloSwarm Enterprise license.
+
+For commercial dual-licensing, white-label distribution, or Enterprise
+deployment inquiries, see docs/OPEN_SOURCE_LAUNCH.md.
