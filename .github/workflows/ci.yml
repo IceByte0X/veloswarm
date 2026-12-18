@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 'feat/**']
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-linux:
+    name: Typecheck, Build, Tests & Security Audit (Ubuntu)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build:all
+      - run: npm run test:all
+      - run: npm run audit:security
+
+  verify-macos:
+    name: Native macOS Bundle & DMG Verification
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build:daemon
+      - run: npm run build:app
+      - run: npm run package:mac-dmg -- --skip-build
+      - run: hdiutil verify dist/VeloSwarm-*.dmg
+      - run: npm run audit:security
