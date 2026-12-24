@@ -182,7 +182,7 @@ synapse-agent/
 ### Zero-Contamination Engineering Rules
 
 1. **Dynamic Extension Loader**: `packages/agent-daemon` checks `process.env.VELOSWARM_EDITION === 'enterprise'` and resolves `ee/dist/index.mjs` at runtime only when present. When `ee/` is deleted from the tree, `npm run typecheck`, `npm run build:all`, and `npm run test:all` must succeed without modification.
-2. **Offline Ed25519 License Verification**: `packages/agent-core/src/licensing/license-manager.ts` verifies signed keys offline using only an embedded SPKI public key (`SYNAPSE_PRO_PUBLIC_KEY` override supported for custom deployments). Never commit any signing private key into the repository.
+2. **Offline Ed25519 License Verification**: `packages/agent-core/src/licensing/license-manager.ts` verifies signed keys offline using an immutable compiled-in SPKI public key (runtime environment override is intentionally disabled), enforces optional hardware device-fingerprint binding and tamper-evident trial anchors, and requires Ed25519-signed tokens for online activation. Never commit any signing private key into the repository.
 3. **CI Import Boundary Check**: Enforce in CI that no file under `packages/` or `mcp-server/` contains a static import path referencing `ee/`.
 
 ---

@@ -622,7 +622,7 @@ export class OnboardingWizardModal {
       el(
         'div',
         { className: 'vs-ob-header' },
-        el('img', { className: 'vs-ob-logo', attrs: { src: '/app-icon.png', alt: t('app.name') } }),
+        el('img', { className: 'vs-ob-logo', attrs: { src: '/app-icon.png?v=4', alt: t('app.name') } }),
         el(
           'div',
           { className: 'vs-ob-header-text' },

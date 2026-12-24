@@ -55,6 +55,7 @@ import {
   type SlashCommandEntry,
 } from '../slash-commands';
 import type { AppStore } from '../state';
+import { VoiceOpticalStage } from '../voice-mic';
 
 interface PendingAttachment {
   attachment: ChatImageAttachment;
@@ -269,6 +270,13 @@ export class ChatView {
   private atMatches: WorkspaceFileEntry[] = [];
   private assistSelectedIdx = 0;
   private lastWelcomeWsName = '';
+  private welcomeExpanded = (() => {
+    try {
+      return localStorage.getItem('veloswarm_chat_welcome_expanded') === '1';
+    } catch {
+      return false;
+    }
+  })();
   private readonly localSlashActions = new Map<string, LocalSlashAction[]>();
   private readonly contextMeterEl: HTMLButtonElement;
 
@@ -331,7 +339,7 @@ export class ChatView {
   private voiceLiveInFlight = false;
   private voiceLastSnapshotBytes = 0;
   private voicePeakSinceSnapshot = 0;
-  private voiceLevelBars: HTMLElement[] = [];
+  private voiceOpticalStage: VoiceOpticalStage | null = null;
   private voiceElapsedEl: HTMLElement | null = null;
   private voiceStatusEl: HTMLElement | null = null;
   private voiceStream: MediaStream | null = null;
@@ -3753,7 +3761,11 @@ export class ChatView {
   private renderVoiceBar(): void {
     if (this.voiceState === 'idle') {
       this.voiceBarEl.classList.add('hidden');
-      this.voiceLevelBars = [];
+      this.voiceBarEl.removeAttribute('data-voice-state');
+      if (this.voiceOpticalStage) {
+        this.voiceOpticalStage.attachAnalyser(null);
+        this.voiceOpticalStage.setMode('idle');
+      }
       this.voiceElapsedEl = null;
       this.voiceStatusEl = null;
       replaceContent(this.voiceBarEl);
@@ -3761,14 +3773,14 @@ export class ChatView {
     }
 
     this.voiceBarEl.classList.remove('hidden');
+    this.voiceBarEl.dataset.voiceState = this.voiceState;
+    if (!this.voiceOpticalStage) {
+      this.voiceOpticalStage = new VoiceOpticalStage(156, 34, 'voice-optical-canvas');
+    }
+
     if (this.voiceState === 'recording') {
-      const bars: HTMLElement[] = [];
-      for (let i = 0; i < 14; i += 1) {
-        const bar = el('span', { className: 'voice-wave-bar' });
-        bar.style.height = '4px';
-        bars.push(bar);
-      }
-      this.voiceLevelBars = bars;
+      this.voiceOpticalStage.attachAnalyser(this.voiceAnalyser);
+      this.voiceOpticalStage.setMode('recording');
       this.voiceStatusEl = el('span', {
         className: 'voice-bar-status',
         text: this.voiceLiveText ? '边说边写中' : '正在聆听 · 边说边写',
@@ -3783,10 +3795,13 @@ export class ChatView {
         el(
           'div',
           { className: 'voice-bar-left' },
-          el('span', { className: 'voice-live-dot' }),
-          this.voiceStatusEl,
-          el('div', { className: 'voice-wave-group' }, ...bars),
-          this.voiceElapsedEl
+          this.voiceOpticalStage.canvas,
+          el(
+            'div',
+            { className: 'voice-bar-meta' },
+            el('div', { className: 'voice-bar-meta-top' }, this.voiceStatusEl, this.voiceElapsedEl),
+            el('span', { className: 'voice-bar-hint', text: '点击完成立即校准 · Esc 取消' })
+          )
         ),
         el(
           'div',
@@ -3804,7 +3819,7 @@ export class ChatView {
           el(
             'button',
             {
-              className: 'btn btn-ghost btn-xs',
+              className: 'btn btn-ghost btn-xs voice-bar-cancel-btn',
               attrs: { type: 'button' },
               title: '放弃本次录音并还原输入框 (Esc)',
               on: { click: () => this.cancelVoiceInput() },
@@ -3814,7 +3829,7 @@ export class ChatView {
           el(
             'button',
             {
-              className: 'btn btn-primary btn-xs',
+              className: 'btn btn-primary btn-xs voice-bar-done-btn',
               attrs: { type: 'button' },
               on: { click: () => void this.stopAndTranscribeVoice() },
             },
@@ -3826,7 +3841,8 @@ export class ChatView {
       return;
     }
 
-    this.voiceLevelBars = [];
+    this.voiceOpticalStage.attachAnalyser(null);
+    this.voiceOpticalStage.setMode('transcribing');
     this.voiceElapsedEl = null;
     this.voiceStatusEl = null;
     replaceContent(
@@ -3834,8 +3850,13 @@ export class ChatView {
       el(
         'div',
         { className: 'voice-bar-left' },
-        el('span', { className: 'voice-spinner-dot' }),
-        el('span', { className: 'voice-bar-status', text: '正在完成最终语音校准...' })
+        this.voiceOpticalStage.canvas,
+        el(
+          'div',
+          { className: 'voice-bar-meta' },
+          el('span', { className: 'voice-bar-status', text: '光学声波转写中' }),
+          el('span', { className: 'voice-bar-hint', text: '正在将语音波形实时转为文字...' })
+        )
       ),
       el(
         'div',
@@ -3843,7 +3864,7 @@ export class ChatView {
         el(
           'button',
           {
-            className: 'btn btn-ghost btn-xs',
+            className: 'btn btn-ghost btn-xs voice-bar-cancel-btn',
             attrs: { type: 'button' },
             on: { click: () => this.cancelVoiceInput() },
           },
@@ -3858,14 +3879,7 @@ export class ChatView {
     if (clamped > this.voicePeakSinceSnapshot) {
       this.voicePeakSinceSnapshot = clamped;
     }
-    const count = this.voiceLevelBars.length;
-    const now = Date.now() * 0.008;
-    for (let i = 0; i < count; i += 1) {
-      const centerWeight = 1 - Math.abs(i - (count - 1) / 2) / (count / 2 + 0.5);
-      const ripple = 0.65 + 0.35 * Math.sin(now + i * 0.72);
-      const px = Math.max(4, Math.min(20, Math.round(4 + clamped * 16 * centerWeight * ripple)));
-      this.voiceLevelBars[i].style.height = `${px}px`;
-    }
+    this.voiceOpticalStage?.pushExternalLevel(clamped);
   }
 
   private cleanupBrowserVoiceCapture(): void {
@@ -5932,61 +5946,116 @@ export class ChatView {
           ? 'VeloSwarm'
           : rawAgentName;
 
-      nodes.push(
+      const toggleWelcome = () => {
+        this.welcomeExpanded = !this.welcomeExpanded;
+        try {
+          localStorage.setItem('veloswarm_chat_welcome_expanded', this.welcomeExpanded ? '1' : '0');
+        } catch {
+          // ignore
+        }
+        this.renderStream();
+      };
+
+      const welcomeChildren: Array<Node | null> = [
         el(
           'div',
-          { className: 'welcome-glass' },
-          el('img', { className: 'welcome-logo-img', attrs: { src: '/app-icon.png', alt: 'VeloSwarm' } }),
-          el('h2', { className: 'welcome-title', text: displayAgentName }),
-          el('p', {
-            className: 'welcome-desc',
-            text: `当前隔离工作区：${ws?.name || this.workspaceId} · 引擎 ${engineLabel} · 支持 / 斜杠命令、@ 笔记挂载、截图粘贴灯箱与语音转写`,
-          }),
+          {
+            className: 'welcome-compact-bar',
+            on: { click: toggleWelcome },
+          },
           el(
             'div',
-            { className: 'starter-grid' },
-            ...starters.map((promptText, idx) =>
-              el(
-                'button',
-                {
-                  className: 'starter-card',
-                  attrs: { type: 'button' },
-                  on: {
-                    click: () => {
-                      this.textareaEl.value = promptText;
-                      this.autoResizeTextarea();
-                      void this.handleSend();
-                    },
-                  },
-                },
-                svgIcon(icons[idx % icons.length], 15),
-                el('span', { text: promptText })
-              )
-            )
+            { className: 'welcome-compact-id' },
+            el('img', { className: 'welcome-logo-img', attrs: { src: '/app-icon.png?v=4', alt: 'VeloSwarm' } }),
+            el('span', { className: 'welcome-title', text: displayAgentName }),
+            el('span', { className: 'welcome-meta-sep', text: '·' }),
+            el('span', {
+              className: 'welcome-meta',
+              text: `${ws?.name || this.workspaceId} · ${engineLabel}`,
+              attrs: { title: `${ws?.name || this.workspaceId} · ${engineLabel}` },
+            })
           ),
           el(
+            'button',
+            {
+              className: 'welcome-toggle-btn',
+              attrs: {
+                type: 'button',
+                'aria-expanded': this.welcomeExpanded ? 'true' : 'false',
+                title: this.welcomeExpanded ? '收起快捷提示' : '展开快捷提示与斜杠命令',
+              },
+              on: {
+                click: (e) => {
+                  e.stopPropagation();
+                  toggleWelcome();
+                },
+              },
+            },
+            el('span', { text: this.welcomeExpanded ? '收起' : '快捷提示' }),
+            svgIcon('chevronDown', 12)
+          )
+        ),
+      ];
+
+      if (this.welcomeExpanded) {
+        welcomeChildren.push(
+          el(
             'div',
-            { className: 'welcome-slash-strip' },
-            el('span', { className: 'muted-xs', text: '快捷斜杠：' }),
-            ...quickSlashes.map((cmd) =>
-              el(
-                'button',
-                {
-                  className: 'welcome-slash-pill',
-                  attrs: { type: 'button' },
-                  on: {
-                    click: () => {
-                      const entry = this.getAllSlashCommands().find((c) => c.cmd === cmd);
-                      if (entry) {
-                        this.applySlashSelection(entry, Boolean(entry.preferInsert));
-                      }
+            { className: 'welcome-drawer' },
+            el(
+              'div',
+              { className: 'starter-grid' },
+              ...starters.map((promptText, idx) =>
+                el(
+                  'button',
+                  {
+                    className: 'starter-card',
+                    attrs: { type: 'button', title: promptText },
+                    on: {
+                      click: () => {
+                        this.textareaEl.value = promptText;
+                        this.autoResizeTextarea();
+                        void this.handleSend();
+                      },
                     },
                   },
-                },
-                el('span', { text: cmd })
+                  svgIcon(icons[idx % icons.length], 13),
+                  el('span', { text: promptText })
+                )
+              )
+            ),
+            el(
+              'div',
+              { className: 'welcome-slash-strip' },
+              el('span', { className: 'muted-xs', text: '斜杠：' }),
+              ...quickSlashes.map((cmd) =>
+                el(
+                  'button',
+                  {
+                    className: 'welcome-slash-pill',
+                    attrs: { type: 'button' },
+                    on: {
+                      click: () => {
+                        const entry = this.getAllSlashCommands().find((c) => c.cmd === cmd);
+                        if (entry) {
+                          this.applySlashSelection(entry, Boolean(entry.preferInsert));
+                        }
+                      },
+                    },
+                  },
+                  el('span', { text: cmd })
+                )
               )
             )
           )
+        );
+      }
+
+      nodes.push(
+        el(
+          'div',
+          { className: `welcome-glass ${this.welcomeExpanded ? 'is-expanded' : 'is-collapsed'}` },
+          ...welcomeChildren
         )
       );
     } else {
@@ -6000,6 +6069,12 @@ export class ChatView {
     const isWelcomeScreen =
       !this.workspaceId ||
       ((!this.activeSession || this.activeSession.messages.length === 0) && !this.activeRun);
+    const isCompactWelcomeDock =
+      Boolean(this.workspaceId) &&
+      (!this.activeSession || this.activeSession.messages.length === 0) &&
+      !this.activeRun &&
+      !(this.sessionLoadError && this.sessions.length === 0);
+    this.streamInnerEl.classList.toggle('is-welcome-compact', isCompactWelcomeDock);
     this.ambientOcean.setMode(isWelcomeScreen ? 'welcome' : 'ambient');
 
     replaceContent(this.streamInnerEl, ...nodes);

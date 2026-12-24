@@ -30,7 +30,7 @@ const appDistDir = path.join(appPkgDir, 'dist');
 const outDistDir = path.join(repoRoot, 'dist');
 const cacheDir = path.join(repoRoot, '.cache', 'win-node');
 
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 const NODE_WIN_VERSION = process.env.VELO_WIN_NODE_VERSION || '22.14.0';
 
 const args = new Set(process.argv.slice(2));

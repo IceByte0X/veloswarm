@@ -327,6 +327,10 @@ function createFakeApp(vaultDir) {
 
 async function withTempVault(savedSettings, fn) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'synapse-p3-'));
+  const prevHome = process.env.HOME;
+  const fakeHome = path.join(dir, '_home');
+  fs.mkdirSync(fakeHome, { recursive: true });
+  process.env.HOME = fakeHome;
   const app = createFakeApp(dir);
   const plugin = new SynapseBridgePlugin(app, manifest);
   app._plugin = plugin;
@@ -336,6 +340,8 @@ async function withTempVault(savedSettings, fn) {
     return await fn({ dir, app, plugin });
   } finally {
     plugin.onunload();
+    if (prevHome === undefined) delete process.env.HOME;
+    else process.env.HOME = prevHome;
     fs.rmSync(dir, { recursive: true, force: true });
   }
 }
@@ -358,22 +364,58 @@ async function loadLicenseModule(tmpDir) {
    Phase 3 Tests
    ========================================================================== */
 
-test('P3-1: Ed25519 Pro License keygen, strict signature verification, trial window & mock online activation', async () => {
+test('P3-1: Ed25519 Pro License hardening — immutable pubkey, device binding, signed online activation & tamper-resistant trial', async () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'synapse-lic-'));
+  // Generate ephemeral test keypair using our keygen CLI stdout
+  const kpOut = execFileSync('node', ['scripts/keygen-pro.mjs', 'gen-keypair'], {
+    encoding: 'utf-8',
+  });
+  const pubMatch = kpOut.match(/-----BEGIN PUBLIC KEY-----[\s\S]+?-----END PUBLIC KEY-----/);
+  const privMatch = kpOut.match(/-----BEGIN PRIVATE KEY-----[\s\S]+?-----END PRIVATE KEY-----/);
+  assert.ok(pubMatch && privMatch, 'Failed to extract PEM blocks from keygen-pro.mjs');
+  const pubPem = `${pubMatch[0]}\n`;
+  const privPem = `${privMatch[0]}\n`;
+  const privOut = path.join(tmpDir, 'test-priv.pem');
+  fs.writeFileSync(privOut, privPem, 'utf-8');
+
+  const signPayload = (obj) => {
+    const payloadB64 = Buffer.from(JSON.stringify(obj), 'utf-8').toString('base64url');
+    const sigB64 = crypto
+      .sign(null, Buffer.from(payloadB64, 'utf-8'), crypto.createPrivateKey(privPem))
+      .toString('base64url');
+    return `SYNAPSE-PRO-${payloadB64}.${sigB64}`;
+  };
+
+  const deviceA = 'AABBCCDDEEFF001122334455';
+  const deviceB = '99887766554433221100AABB';
+
   const server = http.createServer((req, res) => {
     let raw = '';
     req.on('data', (c) => (raw += c));
     req.on('end', () => {
       const body = JSON.parse(raw || '{}');
       res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(
-        JSON.stringify({
-          valid: String(body.licenseKey || '') === 'ONLINE-ORDER-2026',
+      if (String(body.licenseKey || '') === 'UNSIGNED-SPOOF-KEY') {
+        // Malicious spoof server returning unsigned { valid: true } — MUST BE REJECTED!
+        res.end(JSON.stringify({ valid: true, tier: 'lifetime', holder: 'Attacker', expiresAt: null }));
+        return;
+      }
+      if (String(body.licenseKey || '') === 'ONLINE-ORDER-2026') {
+        const signedKey = signPayload({
+          plan: 'pro',
           tier: 'lifetime',
           holder: 'Online Buyer',
+          keyId: 'ord_2026',
+          issuedAt: '2026-12-01T00:00:00Z',
           expiresAt: null,
-        })
-      );
+          deviceId: body.deviceId || null,
+          maxDevices: 2,
+          features: ['*'],
+        });
+        res.end(JSON.stringify({ signedKey }));
+        return;
+      }
+      res.end(JSON.stringify({ error: 'Unknown order key' }));
     });
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
@@ -381,86 +423,133 @@ test('P3-1: Ed25519 Pro License keygen, strict signature verification, trial win
   const activateUrl = `http://127.0.0.1:${addr.port}/activate`;
 
   try {
-    // Generate ephemeral test keypair using our keygen CLI stdout
-    const kpOut = execFileSync('node', ['scripts/keygen-pro.mjs', 'gen-keypair'], {
-      encoding: 'utf-8',
-    });
-    const pubMatch = kpOut.match(/-----BEGIN PUBLIC KEY-----[\s\S]+?-----END PUBLIC KEY-----/);
-    const privMatch = kpOut.match(/-----BEGIN PRIVATE KEY-----[\s\S]+?-----END PRIVATE KEY-----/);
-    assert.ok(pubMatch && privMatch, 'Failed to extract PEM blocks from keygen-pro.mjs');
-    const pubPem = `${pubMatch[0]}\n`;
-    const privOut = path.join(tmpDir, 'test-priv.pem');
-    fs.writeFileSync(privOut, `${privMatch[0]}\n`, 'utf-8');
-
     const signEnv = { ...process.env, SYNAPSE_PRO_PRIVATE_KEY_FILE: privOut };
     const signedValid = execFileSync(
       'node',
-      ['scripts/keygen-pro.mjs', 'sign', 'Alice', 'lifetime'],
+      ['scripts/keygen-pro.mjs', 'sign', 'Alice', 'lifetime', '0', '--device', deviceA, '--seats', '1'],
       { encoding: 'utf-8', env: signEnv }
     ).trim();
-    // Create an already-expired annual license signed with the ephemeral test keypair
-    const expPayloadObj = {
+    const signedExpired = signPayload({
       plan: 'pro',
       tier: 'annual',
       holder: 'Bob',
       issuedAt: '2019-01-01T00:00:00Z',
       expiresAt: '2020-01-01T00:00:00Z',
       features: ['*'],
-    };
-    const expPayloadB64 = Buffer.from(JSON.stringify(expPayloadObj), 'utf-8').toString('base64url');
-    const expSigB64 = crypto
-      .sign(null, Buffer.from(expPayloadB64, 'utf-8'), crypto.createPrivateKey(privMatch[0]))
-      .toString('base64url');
-    const signedExpired = `SYNAPSE-PRO-${expPayloadB64}.${expSigB64}`;
+    });
 
     const { LicenseManager } = await loadLicenseModule(tmpDir);
+    const anchorPath = path.join(tmpDir, 'trial-anchor.json');
     const settings = {
       proLicenseKey: '',
       proTrialStartedAt: '',
-      proActivationEndpoint: activateUrl,
+      proActivationEndpoint: '',
     };
-    const mgr = new LicenseManager(() => settings, pubPem);
+    const mgr = new LicenseManager(() => settings, {
+      publicKeyOverridePem: pubPem,
+      trustedActivationEndpoint: activateUrl,
+      deviceFingerprintOverride: deviceA,
+      trialAnchorPath: anchorPath,
+    });
+
+    // 0. Env override attack (SYNAPSE_PRO_PUBLIC_KEY) MUST be completely ignored in default prod manager
+    const prevEnvPub = process.env.SYNAPSE_PRO_PUBLIC_KEY;
+    process.env.SYNAPSE_PRO_PUBLIC_KEY = pubPem;
+    try {
+      const prodMgr = new LicenseManager(() => settings, {
+        deviceFingerprintOverride: deviceA,
+        trialAnchorPath: path.join(tmpDir, 'prod-anchor.json'),
+      });
+      assert.equal(prodMgr.verifyKey(signedValid).valid, false);
+    } finally {
+      if (prevEnvPub === undefined) delete process.env.SYNAPSE_PRO_PUBLIC_KEY;
+      else process.env.SYNAPSE_PRO_PUBLIC_KEY = prevEnvPub;
+    }
 
     // 1. Free state
     assert.equal(mgr.getStatus().status, 'free');
     assert.equal(mgr.hasFeature('workflows'), false);
 
-    // 2. Trial active on Day 3, expired on Day 15
-    const now = Date.parse('2026-12-10T00:00:00Z');
-    settings.proTrialStartedAt = '2026-12-08T00:00:00Z';
-    const trialOk = mgr.getStatus(now);
+    // 2. Tamper-resistant trial: start on Dec 8, active on Day 3, deleting settings CANNOT reset, clock rollback rejected, expired Day 15
+    const dec8 = Date.parse('2026-12-08T00:00:00Z');
+    const dec10 = Date.parse('2026-12-10T00:00:00Z');
+    const dec25 = Date.parse('2026-12-25T00:00:00Z');
+    const started = mgr.startTrial(dec8);
+    assert.equal(started.alreadyUsed, false);
+    settings.proTrialStartedAt = started.startedAtIso;
+
+    const trialOk = mgr.getStatus(dec10);
     assert.equal(trialOk.status, 'trial');
     assert.equal(trialOk.isPro, true);
     assert.equal(trialOk.trialDaysRemaining, 12);
+    assert.equal(mgr.hasFeature('workflows', dec10), true);
 
-    settings.proTrialStartedAt = '2026-11-20T00:00:00Z';
-    assert.equal(mgr.getStatus(now).status, 'expired');
-    assert.equal(mgr.getStatus(now).isPro, false);
+    // Clearing proTrialStartedAt in data.json still remembers original trial anchor!
+    settings.proTrialStartedAt = '';
+    assert.equal(mgr.getStatus(dec10).trialDaysRemaining, 12);
 
-    // 3. Valid Ed25519 key wins over expired trial
+    // Setting system clock backwards past lastSeenMs -> rejected as clock rollback!
+    const rollbackRes = mgr.getStatus(Date.parse('2026-12-09T00:00:00Z'));
+    assert.equal(rollbackRes.status, 'expired');
+    assert.equal(rollbackRes.isPro, false);
+    assert.match(rollbackRes.reason || '', /Clock rollback/i);
+
+    // Trial naturally expires after 14 days
+    assert.equal(mgr.getStatus(dec25).status, 'expired');
+    assert.equal(mgr.getStatus(dec25).isPro, false);
+
+    // 3. Valid device-bound Ed25519 key wins over expired trial on matching deviceA
     settings.proLicenseKey = signedValid;
-    const activeRes = mgr.getStatus(now);
+    const activeRes = mgr.getStatus(dec25);
     assert.equal(activeRes.status, 'active');
     assert.equal(activeRes.isPro, true);
     assert.equal(activeRes.holder, 'Alice');
+    assert.equal(mgr.hasFeature('workflows', dec25), true);
+
+    // 3b. Same key copied onto another machine (deviceB) MUST BE REJECTED!
+    const otherDeviceMgr = new LicenseManager(() => settings, {
+      publicKeyOverridePem: pubPem,
+      deviceFingerprintOverride: deviceB,
+      trialAnchorPath: path.join(tmpDir, 'other-anchor.json'),
+    });
+    const wrongDev = otherDeviceMgr.verifyKey(signedValid, dec25);
+    assert.equal(wrongDev.valid, false);
+    assert.match(wrongDev.reason || '', /another device/i);
 
     // 4. Tamper signature -> must fail cryptographically
     const dotPos = signedValid.indexOf('.');
     const sigPart = signedValid.slice(dotPos + 1);
     const flipped = (sigPart[0] === 'A' ? 'B' : 'A') + sigPart.slice(1);
     const tamperedKey = `${signedValid.slice(0, dotPos)}.${flipped}`;
-    assert.equal(mgr.verifyKey(tamperedKey, now).status, 'invalid');
-    assert.equal(mgr.verifyKey(tamperedKey, now).isPro, false);
+    assert.equal(mgr.verifyKey(tamperedKey, dec25).status, 'invalid');
+    assert.equal(mgr.verifyKey(tamperedKey, dec25).isPro, false);
 
     // 5. Expired key -> expired
-    const expRes = mgr.verifyKey(signedExpired, now);
+    const expRes = mgr.verifyKey(signedExpired, dec25);
     assert.equal(expRes.status, 'expired');
     assert.equal(expRes.isPro, false);
 
-    // 6. Online activation mock hit with non-offline order key
+    // 6a. Unsigned { valid: true } spoof server response MUST BE REJECTED!
+    const spoofRes = await mgr.activateOnline('UNSIGNED-SPOOF-KEY');
+    assert.equal(spoofRes.valid, false);
+    assert.equal(spoofRes.isPro, false);
+
+    // 6b. Untrusted user-supplied proActivationEndpoint MUST BE REJECTED when no trusted override
+    settings.proActivationEndpoint = activateUrl;
+    const untrustedMgr = new LicenseManager(() => settings, {
+      publicKeyOverridePem: pubPem,
+      deviceFingerprintOverride: deviceA,
+      trialAnchorPath: path.join(tmpDir, 'untrusted-anchor.json'),
+    });
+    const untrustedRes = await untrustedMgr.activateOnline('ONLINE-ORDER-2026');
+    assert.equal(untrustedRes.valid, false);
+
+    // 6c. Trusted online activation returning Ed25519 device-bound signedKey succeeds!
     const online = await mgr.activateOnline('ONLINE-ORDER-2026');
     assert.equal(online.valid, true);
     assert.equal(online.holder, 'Online Buyer');
+    assert.equal(online.deviceId, deviceA);
+    assert.ok(online.signedKey && online.signedKey.startsWith('SYNAPSE-PRO-'));
   } finally {
     server.close();
     fs.rmSync(tmpDir, { recursive: true, force: true });
@@ -1068,7 +1157,13 @@ test('P3-9: Multi-Vault Sync discovers vaults, enables community-plugins safely 
     fs.writeFileSync(path.join(srcPluginDir, 'styles.css'), '/* src css */');
     fs.writeFileSync(
       path.join(srcPluginDir, 'data.json'),
-      JSON.stringify({ sttAutoStopOnSilence: true, sttCommandPath: '/opt/homebrew/bin/whisper-cli' })
+      JSON.stringify({
+        sttAutoStopOnSilence: true,
+        sttCommandPath: '/opt/homebrew/bin/whisper-cli',
+        proLicenseKey: 'SYNAPSE-PRO-SECRET-SHOULD-NOT-LEAK',
+        apiKey: 'sk-secret-do-not-sync',
+        sttApiKey: 'sk-stt-secret-do-not-sync',
+      })
     );
 
     // Existing vault-a already has other community plugins enabled & no synapse yet
@@ -1107,12 +1202,19 @@ test('P3-9: Multi-Vault Sync discovers vaults, enables community-plugins safely 
 
     const pluginsA = JSON.parse(fs.readFileSync(path.join(dstVaultA, '.obsidian', 'community-plugins.json'), 'utf-8'));
     assert.deepEqual(pluginsA, ['dataview', 'templater-obsidian', pid]);
-    assert.equal(JSON.parse(fs.readFileSync(path.join(dstVaultA, '.obsidian', 'plugins', pid, 'data.json'), 'utf-8')).sttAutoStopOnSilence, true);
+    const vaultACfg = JSON.parse(fs.readFileSync(path.join(dstVaultA, '.obsidian', 'plugins', pid, 'data.json'), 'utf-8'));
+    assert.equal(vaultACfg.sttAutoStopOnSilence, true);
+    assert.equal(vaultACfg.proLicenseKey, '');
+    assert.equal(vaultACfg.apiKey, '');
+    assert.equal(vaultACfg.sttApiKey, '');
 
-    // vault-b kept its existing custom fields while backfilling empty global STT path
+    // vault-b kept its existing custom fields while backfilling empty global STT path — and NEVER received secrets!
     const vaultBCfg = JSON.parse(fs.readFileSync(path.join(dstBPluginDir, 'data.json'), 'utf-8'));
     assert.equal(vaultBCfg.customMarker, 'KEEP_ME');
     assert.equal(vaultBCfg.sttCommandPath, '/opt/homebrew/bin/whisper-cli');
+    assert.equal(vaultBCfg.proLicenseKey, undefined);
+    assert.equal(vaultBCfg.apiKey, undefined);
+    assert.equal(vaultBCfg.sttApiKey, undefined);
     const stA = vaultSync.inspectVaultPluginState(dstVaultA, pid);
     assert.equal(stA.installed, true);
     assert.equal(stA.enabled, true);

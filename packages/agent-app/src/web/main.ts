@@ -1,10 +1,31 @@
 import type { DaemonWsEvent, FleetRun, FleetWorker } from '@synapse/shared-protocol';
 import { agentHoverPeek, renderAgentMoodAvatar, resolveAgentMood } from './agent-avatar';
+import { botStageDirector } from './bot-stage';
 import { AgentApiClient, DaemonEventSocket, type WorkspaceFileEntry } from './api-client';
 import { CommandPaletteModal } from './command-palette';
 import { el, replaceContent } from './dom';
 import { getLocale, onLocaleChange, t, type I18nKey } from './i18n';
-import { svgIcon, type IconName } from './icons';
+import { duotoneIcon, svgIcon, type IconName } from './icons';
+import {
+  buildWorkspaceFolderTree,
+  clampSplitRatio,
+  collectAllFolderPaths,
+  findFolderNode,
+  HOVER_AUTO_EXPAND_MS,
+  loadWorkspaceExplorerPrefs,
+  makeSiblingKey,
+  parentPathOf,
+  reorderSiblingEntries,
+  saveWorkspaceExplorerPrefs,
+  sortFileChildren,
+  sortFolderChildren,
+  SpringScrubberRail,
+  type ExplorerFolderNode,
+  type FileBrowserMode,
+  type FileSortMode,
+  type RailItemEntry,
+  type WorkspaceExplorerPrefs,
+} from './sidebar-explorer';
 import {
   getPlatformFileManagerLabel,
   isNativeMacApp,
@@ -139,23 +160,40 @@ class VeloSwarmDesktopApp {
 
   private sidebarContextTab: 'files' | 'runs' = 'runs';
   private sidebarExtensionsExpanded = true;
-  private sidebarFleetNavExpanded = true;
   private readonly expandedSidebarRunIds = new Set<string>();
-  private readonly collapsedNavRunIds = new Set<string>();
-  private readonly sidebarFleetNavSubEl: HTMLElement;
-  private lastSidebarFleetNavSig = '';
   private cachedFleetRuns: FleetRun[] = [];
   private workspaceFiles: WorkspaceFileEntry[] = [];
+  private workspaceFolders: string[] = [];
   private fileFilterQuery = '';
-  private fileBrowserMode: 'tree' | 'flat' = 'tree';
+  private fileSearchOpen = false;
+  private fileBrowserMode: FileBrowserMode = 'tree';
+  private fileSortMode: FileSortMode = 'name-asc';
+  private dualSplitRatio = 0.44;
+  private dualSelectedFolder = '';
+  private fileCustomOrder: Record<string, string[]> = {};
   private collapsedFolders = new Set<string>();
   private initializedCollapsedForWs = '';
+  private loadedExplorerPrefsForWs = '';
+  private lastInspectorFilePath = '';
+  private hoverExpandTimerId: number | null = null;
+  private hoverExpandFolderPath = '';
+  private dragReorderItem: { kind: 'folder' | 'file'; path: string; parentPath: string } | null = null;
+  private quickCreateMode: 'note' | 'folder' = 'note';
   private wsSwitcherOpen = false;
   private wsSwitcherFilter = '';
   private wsPopoverPortalEl: HTMLElement | null = null;
   private lastRenderedWorkspaceId = '';
   private lastRenderedTab: NavTabId = 'fleet';
+  private readonly explorerHeadEl: HTMLElement;
+  private readonly explorerSearchRowEl: HTMLElement;
+  private readonly explorerStageEl: HTMLElement;
+  private readonly explorerRail: SpringScrubberRail;
+  private readonly explorerSortBtnEl: HTMLButtonElement;
+  private readonly explorerCollapseBtnEl: HTMLButtonElement;
+  private readonly explorerDualBtnEl: HTMLButtonElement;
   private readonly fileModeToggleBtnEl: HTMLButtonElement;
+  private readonly explorerSearchToggleBtnEl: HTMLButtonElement;
+  private readonly explorerModeHintEl: HTMLElement;
   private readonly fileCountBadgeEl: HTMLElement;
   private readonly newNoteRowEl: HTMLElement;
   private readonly newNoteInputEl: HTMLInputElement;
@@ -181,7 +219,6 @@ class VeloSwarmDesktopApp {
       void this.chatView.openSessionById(sessionId);
     };
 
-    this.sidebarFleetNavSubEl = el('div', { className: 'sb-fleet-nav-sub' });
     this.chatView = new ChatView(this.api, this.store);
     this.fleetView = new FleetView(
       this.api,
@@ -189,7 +226,6 @@ class VeloSwarmDesktopApp {
       (runs) => {
         this.cachedFleetRuns = runs;
         this.renderSidebarFleet(runs);
-        this.renderSidebarFleetNavSub();
         this.renderSidebarContextTabs();
       },
       (relPath) => {
@@ -393,7 +429,7 @@ class VeloSwarmDesktopApp {
       { className: 'brand-group' },
       el('img', {
         className: 'titlebar-app-icon',
-        attrs: { src: '/app-icon.png', alt: 'VeloSwarm' },
+        attrs: { src: '/app-icon.png?v=4', alt: 'VeloSwarm' },
       }),
       el('span', { className: 'brand-name', text: 'VeloSwarm' })
     );
@@ -436,7 +472,7 @@ class VeloSwarmDesktopApp {
     this.sidebarContextTabsEl = el('div', { className: 'sb-ctx-tabs' });
 
     this.fileSearchInputEl = el('input', {
-      className: 'sb-search-input',
+      className: 'sb-search-input sb-explorer-search-input',
       attrs: {
         type: 'text',
         placeholder: getLocale() === 'en-US' ? 'Filter workspace files...' : '过滤工作区文件...',
@@ -446,25 +482,182 @@ class VeloSwarmDesktopApp {
           this.fileFilterQuery = (ev.target as HTMLInputElement).value.trim().toLowerCase();
           this.renderSidebarFiles();
         },
+        keydown: (ev: KeyboardEvent) => {
+          if (ev.key === 'Escape') {
+            ev.preventDefault();
+            this.fileFilterQuery = '';
+            this.fileSearchInputEl.value = '';
+            this.fileSearchOpen = false;
+            this.syncExplorerChrome();
+            this.renderSidebarFiles();
+          }
+        },
+        blur: () => {
+          if (!this.fileFilterQuery) {
+            this.fileSearchOpen = false;
+            this.syncExplorerChrome();
+          }
+        },
       },
     });
-    const fileSearchInput = this.fileSearchInputEl;
+    this.explorerSearchRowEl = el(
+      'div',
+      { className: 'sb-explorer-search-row hidden' },
+      duotoneIcon('searchMini', 13, 'sb-explorer-search-ico'),
+      this.fileSearchInputEl,
+      el(
+        'button',
+        {
+          className: 'sb-explorer-clear-btn',
+          attrs: { type: 'button', title: '清除过滤' },
+          on: {
+            click: () => {
+              this.fileFilterQuery = '';
+              this.fileSearchInputEl.value = '';
+              this.fileSearchOpen = false;
+              this.syncExplorerChrome();
+              this.renderSidebarFiles();
+            },
+          },
+        },
+        svgIcon('close', 11)
+      )
+    );
 
     this.fileCountBadgeEl = el('span', { className: 'sb-count-pill', text: '0' });
-    this.fileModeToggleBtnEl = el(
+
+    this.explorerSortBtnEl = el(
       'button',
       {
-        className: 'sb-mini-btn',
-        attrs: { type: 'button', title: '切换目录树 / 扁平列表视图' },
+        className: 'sb-explorer-act-btn',
+        attrs: { type: 'button', title: '切换排序方式（名称 / 修改时间 / 自定义拖拽顺序）' },
+        on: { click: () => this.cycleExplorerSortMode() },
+      },
+      duotoneIcon('sortOrder', 14)
+    );
+
+    this.explorerCollapseBtnEl = el(
+      'button',
+      {
+        className: 'sb-explorer-act-btn',
+        attrs: { type: 'button', title: '全部折叠 / 展开文件夹' },
+        on: { click: () => this.toggleCollapseAllFolders() },
+      },
+      duotoneIcon('collapseAll', 14)
+    );
+
+    this.explorerDualBtnEl = el(
+      'button',
+      {
+        className: 'sb-explorer-act-btn',
+        attrs: { type: 'button', title: '切换单栏目录树 / Finder 式双栏浏览' },
         on: {
           click: () => {
-            this.fileBrowserMode = this.fileBrowserMode === 'tree' ? 'flat' : 'tree';
-            this.fileModeToggleBtnEl.classList.toggle('is-active', this.fileBrowserMode === 'flat');
+            this.fileBrowserMode = this.fileBrowserMode === 'dual' ? 'tree' : 'dual';
+            this.persistExplorerPrefs();
+            this.syncExplorerChrome();
             this.renderSidebarFiles();
           },
         },
       },
-      svgIcon('layers', 12)
+      duotoneIcon('splitPane', 14)
+    );
+
+    this.fileModeToggleBtnEl = el(
+      'button',
+      {
+        className: 'sb-explorer-act-btn',
+        attrs: { type: 'button', title: '切换目录树 / 扁平列表视图' },
+        on: {
+          click: () => {
+            this.fileBrowserMode = this.fileBrowserMode === 'flat' ? 'tree' : 'flat';
+            this.persistExplorerPrefs();
+            this.syncExplorerChrome();
+            this.renderSidebarFiles();
+          },
+        },
+      },
+      duotoneIcon('flatView', 14)
+    );
+
+    this.explorerSearchToggleBtnEl = el(
+      'button',
+      {
+        className: 'sb-explorer-act-btn',
+        attrs: { type: 'button', title: '搜索过滤工作区文件' },
+        on: {
+          click: () => {
+            this.fileSearchOpen = !this.fileSearchOpen;
+            this.syncExplorerChrome();
+            if (this.fileSearchOpen) {
+              window.setTimeout(() => this.fileSearchInputEl.focus(), 16);
+            } else if (this.fileFilterQuery) {
+              this.fileFilterQuery = '';
+              this.fileSearchInputEl.value = '';
+              this.renderSidebarFiles();
+            }
+          },
+        },
+      },
+      duotoneIcon('searchMini', 14)
+    );
+
+    this.explorerModeHintEl = el('span', { className: 'sb-explorer-mode-hint', text: '' });
+
+    const idleMicroDots = el(
+      'div',
+      { className: 'sb-explorer-idle-dots', attrs: { 'aria-hidden': 'true' } },
+      el('span', { className: 'sb-micro-dot' }),
+      el('span', { className: 'sb-micro-dot' }),
+      el('span', { className: 'sb-micro-dot' }),
+      el('span', { className: 'sb-micro-dot' }),
+      el('span', { className: 'sb-micro-dot' }),
+      el('span', { className: 'sb-micro-dot' }),
+      this.explorerModeHintEl
+    );
+
+    const hoverActionsRow = el(
+      'div',
+      { className: 'sb-explorer-actions', attrs: { role: 'toolbar', 'aria-label': '文件栏操作' } },
+      el(
+        'button',
+        {
+          className: 'sb-explorer-act-btn',
+          attrs: { type: 'button', title: '新建笔记（Markdown）' },
+          on: { click: () => this.openQuickNewNoteInput() },
+        },
+        duotoneIcon('filePlus', 14)
+      ),
+      el(
+        'button',
+        {
+          className: 'sb-explorer-act-btn',
+          attrs: { type: 'button', title: '新建文件夹' },
+          on: { click: () => this.openQuickNewFolderInput() },
+        },
+        duotoneIcon('folderPlus', 14)
+      ),
+      this.explorerSortBtnEl,
+      this.explorerCollapseBtnEl,
+      el(
+        'button',
+        {
+          className: 'sb-explorer-act-btn',
+          attrs: { type: 'button', title: '定位当前打开的文件' },
+          on: { click: () => this.locateActiveFileInExplorer() },
+        },
+        duotoneIcon('locateFile', 14)
+      ),
+      this.explorerDualBtnEl,
+      this.fileModeToggleBtnEl,
+      this.explorerSearchToggleBtnEl
+    );
+
+    this.explorerHeadEl = el(
+      'div',
+      { className: 'sb-explorer-head' },
+      idleMicroDots,
+      hoverActionsRow
     );
 
     this.newNoteInputEl = el('input', {
@@ -474,11 +667,12 @@ class VeloSwarmDesktopApp {
         keydown: (ev: KeyboardEvent) => {
           if (ev.key === 'Enter' && !ev.isComposing) {
             ev.preventDefault();
-            void this.handleCreateQuickNote(this.newNoteInputEl.value);
+            void this.handleCreateQuickEntry(this.newNoteInputEl.value);
           } else if (ev.key === 'Escape') {
             ev.preventDefault();
             this.newNoteRowEl.classList.add('hidden');
             this.newNoteInputEl.value = '';
+            this.syncExplorerChrome();
           }
         },
       },
@@ -492,41 +686,69 @@ class VeloSwarmDesktopApp {
         {
           className: 'sb-mini-btn',
           attrs: { type: 'button', title: '确认创建' },
-          on: { click: () => void this.handleCreateQuickNote(this.newNoteInputEl.value) },
+          on: { click: () => void this.handleCreateQuickEntry(this.newNoteInputEl.value) },
         },
         svgIcon('check', 12)
       )
     );
 
+    this.explorerRail = new SpringScrubberRail({
+      onDwellCollapsedFolder: (folderPath) => {
+        if (this.collapsedFolders.has(folderPath)) {
+          this.collapsedFolders.delete(folderPath);
+          this.persistExplorerPrefs();
+          this.renderSidebarFiles();
+        }
+      },
+    });
+    this.explorerRail.attachScrollContainer(this.sidebarFilesEl);
+    this.explorerStageEl = el(
+      'div',
+      { className: 'sb-explorer-stage' },
+      this.explorerRail.rootEl,
+      this.sidebarFilesEl
+    );
+
+    const buildExplorerGrainLayer = (): SVGSVGElement => {
+      const svgNs = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNs, 'svg');
+      svg.setAttribute('class', 'sb-explorer-grain');
+      svg.setAttribute('aria-hidden', 'true');
+      const defs = document.createElementNS(svgNs, 'defs');
+      const filter = document.createElementNS(svgNs, 'filter');
+      filter.setAttribute('id', 'vs-explorer-film-grain');
+      filter.setAttribute('x', '0%');
+      filter.setAttribute('y', '0%');
+      filter.setAttribute('width', '100%');
+      filter.setAttribute('height', '100%');
+      const turb = document.createElementNS(svgNs, 'feTurbulence');
+      turb.setAttribute('type', 'fractalNoise');
+      turb.setAttribute('baseFrequency', '0.88');
+      turb.setAttribute('numOctaves', '3');
+      turb.setAttribute('stitchTiles', 'stitch');
+      const desat = document.createElementNS(svgNs, 'feColorMatrix');
+      desat.setAttribute('type', 'saturate');
+      desat.setAttribute('values', '0');
+      filter.appendChild(turb);
+      filter.appendChild(desat);
+      defs.appendChild(filter);
+      svg.appendChild(defs);
+      const rect = document.createElementNS(svgNs, 'rect');
+      rect.setAttribute('width', '100%');
+      rect.setAttribute('height', '100%');
+      rect.setAttribute('filter', 'url(#vs-explorer-film-grain)');
+      svg.appendChild(rect);
+      return svg;
+    };
+
     this.sidebarFilesPaneEl = el(
       'div',
-      { className: 'sb-ctx-pane' },
-      el(
-        'div',
-        { className: 'sb-ctx-toolbar' },
-        fileSearchInput,
-        el(
-          'button',
-          {
-            className: 'sb-mini-btn',
-            attrs: { type: 'button', title: '在当前工作区新建 Markdown 文件' },
-            on: { click: () => this.openQuickNewNoteInput() },
-          },
-          svgIcon('plus', 12)
-        ),
-        this.fileModeToggleBtnEl,
-        el(
-          'button',
-          {
-            className: 'sb-mini-btn',
-            attrs: { type: 'button', title: '刷新文件树' },
-            on: { click: () => void this.refreshWorkspaceFiles() },
-          },
-          svgIcon('refresh', 12)
-        )
-      ),
+      { className: 'sb-ctx-pane sb-explorer-pane' },
+      buildExplorerGrainLayer(),
+      this.explorerHeadEl,
+      this.explorerSearchRowEl,
       this.newNoteRowEl,
-      this.sidebarFilesEl
+      this.explorerStageEl
     );
 
     this.sidebarFleetToolbarLabelEl = el('span', {
@@ -605,9 +827,7 @@ class VeloSwarmDesktopApp {
       this.sidebarFleetNewBtnLabelEl.textContent = isEn ? 'New' : '新建';
       this.statusChipEl.title = isEn ? 'Reconnect local VeloSwarm Daemon' : '点击重连本地 VeloSwarm Daemon';
       this.lastSidebarFleetSig = '';
-      this.lastSidebarFleetNavSig = '';
       this.renderSidebarFleet(this.cachedFleetRuns);
-      this.renderSidebarFleetNavSub();
       this.renderSidebarFiles();
       this.syncUiFromState(this.store.getState());
       const activeTab = this.store.getState().activeTab;
@@ -1035,13 +1255,89 @@ class VeloSwarmDesktopApp {
     }
   }
 
-  private openQuickNewNoteInput(): void {
+  private openQuickNewNoteInput(folderPrefix = ''): void {
+    this.quickCreateMode = 'note';
     this.store.toggleSidebar(true);
+    this.sidebarContextTab = 'files';
+    this.renderSidebarContextTabs();
+    this.newNoteInputEl.placeholder =
+      getLocale() === 'en-US'
+        ? 'Note path (e.g. Weekly/Plan), Enter to create...'
+        : '输入笔记名（支持子目录如 周报/方案），Enter 创建...';
+    const prefix = folderPrefix || (this.fileBrowserMode === 'dual' && this.dualSelectedFolder ? `${this.dualSelectedFolder}/` : '');
+    if (prefix && !this.newNoteInputEl.value) {
+      this.newNoteInputEl.value = prefix;
+    }
     this.newNoteRowEl.classList.remove('hidden');
+    this.syncExplorerChrome();
     window.setTimeout(() => {
       this.newNoteInputEl.focus();
-      this.newNoteInputEl.select();
+      const len = this.newNoteInputEl.value.length;
+      this.newNoteInputEl.setSelectionRange(len, len);
     }, 10);
+  }
+
+  private openQuickNewFolderInput(folderPrefix = ''): void {
+    this.quickCreateMode = 'folder';
+    this.store.toggleSidebar(true);
+    this.sidebarContextTab = 'files';
+    this.renderSidebarContextTabs();
+    this.newNoteInputEl.placeholder =
+      getLocale() === 'en-US'
+        ? 'Folder path (e.g. Research/Specs), Enter to create...'
+        : '输入新文件夹路径（如 方案/归档），Enter 创建...';
+    const prefix = folderPrefix || (this.fileBrowserMode === 'dual' && this.dualSelectedFolder ? `${this.dualSelectedFolder}/` : '');
+    this.newNoteInputEl.value = prefix;
+    this.newNoteRowEl.classList.remove('hidden');
+    this.syncExplorerChrome();
+    window.setTimeout(() => {
+      this.newNoteInputEl.focus();
+      const len = this.newNoteInputEl.value.length;
+      this.newNoteInputEl.setSelectionRange(len, len);
+    }, 10);
+  }
+
+  private async handleCreateQuickEntry(rawName: string): Promise<void> {
+    if (this.quickCreateMode === 'folder') {
+      await this.handleCreateQuickFolder(rawName);
+      return;
+    }
+    await this.handleCreateQuickNote(rawName);
+  }
+
+  private async handleCreateQuickFolder(rawName: string): Promise<void> {
+    const wsId = this.store.getState().activeWorkspaceId;
+    if (!wsId) {
+      this.store.pushToast('warn', '未选择工作区', '请先挂载一个本地工作区。');
+      return;
+    }
+    const cleaned = rawName
+      .trim()
+      .replace(/^\/+|\/+$/g, '')
+      .replace(/\.\.+/g, '');
+    if (!cleaned) return;
+    try {
+      const res = await this.api.createFolder(wsId, cleaned);
+      const createdPath = res.path || cleaned;
+      this.newNoteInputEl.value = '';
+      this.newNoteRowEl.classList.add('hidden');
+      this.quickCreateMode = 'note';
+      const segs = createdPath.split('/').filter(Boolean);
+      let acc = '';
+      for (const s of segs) {
+        acc = acc ? `${acc}/${s}` : s;
+        this.collapsedFolders.delete(acc);
+      }
+      if (this.fileBrowserMode === 'dual') {
+        this.dualSelectedFolder = createdPath;
+      }
+      this.persistExplorerPrefs();
+      this.syncExplorerChrome();
+      await this.refreshWorkspaceFiles();
+      this.store.pushToast('success', '已创建文件夹', createdPath);
+    } catch (err) {
+      this.store.pushToast('error', '新建文件夹失败', err instanceof Error ? err.message : String(err));
+    }
   }
 
   private async handleCreateQuickNote(rawName: string): Promise<void> {
@@ -1062,6 +1358,7 @@ class VeloSwarmDesktopApp {
       await this.api.writeNoteFile(wsId, relPath, initialContent, `Quick Create Note: ${relPath}`);
       this.newNoteInputEl.value = '';
       this.newNoteRowEl.classList.add('hidden');
+      this.syncExplorerChrome();
       await this.refreshWorkspaceFiles();
       this.store.setInspectorFilePath(relPath);
       await this.inspector.openFile(wsId, relPath, true);
@@ -1364,16 +1661,20 @@ class VeloSwarmDesktopApp {
     const wsId = this.store.getState().activeWorkspaceId;
     if (!wsId) {
       this.workspaceFiles = [];
+      this.workspaceFolders = [];
       this.renderSidebarFiles();
       return;
     }
+    this.ensureExplorerPrefsLoaded(wsId);
     try {
       const res = await this.api.listFiles(wsId);
       this.workspaceFiles = res.files || [];
+      this.workspaceFolders = res.folders || [];
       this.chatView.setAvailableFiles(this.workspaceFiles);
       this.store.setPinnedCount(this.workspaceFiles.filter((f) => f.pinned).length);
     } catch {
       this.workspaceFiles = [];
+      this.workspaceFolders = [];
       this.chatView.setAvailableFiles([]);
     }
     this.renderSidebarFiles();
@@ -1461,6 +1762,7 @@ class VeloSwarmDesktopApp {
     );
     this.sidebarFilesPaneEl.classList.toggle('hidden', this.sidebarContextTab !== 'files');
     this.sidebarFleetPaneEl.classList.toggle('hidden', this.sidebarContextTab !== 'runs');
+    this.syncExplorerChrome();
   }
 
   private renderTopbarCenter(state: AppStateSnapshot): void {
@@ -1544,9 +1846,7 @@ class VeloSwarmDesktopApp {
       this.store.setActiveTab('fleet');
       this.fleetView.focusWorker(run.id, w.id);
       this.lastSidebarFleetSig = '';
-      this.lastSidebarFleetNavSig = '';
       this.renderSidebarFleet(this.cachedFleetRuns);
-      this.renderSidebarFleetNavSub();
     };
 
     const avatarEl = renderAgentMoodAvatar({
@@ -1600,152 +1900,6 @@ class VeloSwarmDesktopApp {
     return rowEl;
   }
 
-  private renderSidebarFleetNavSub(): void {
-    const expanded = this.sidebarFleetNavExpanded;
-    this.sidebarFleetNavSubEl.classList.toggle('hidden', !expanded);
-    if (!expanded) return;
-
-    const runs = this.cachedFleetRuns.slice(0, 12);
-    const activeRunId = this.fleetView.getActiveRunId();
-    const focusedWorkerId = this.fleetView.getFocusedWorkerId();
-    const targetRun = runs.find((r) => r.id === activeRunId) || runs[0] || null;
-    const collapsedSig = Array.from(this.collapsedNavRunIds).sort().join(',');
-    const sig = targetRun
-      ? `${targetRun.id}|${focusedWorkerId}|${collapsedSig}|${runs
-          .map(
-            (r) =>
-              `${r.id}:${r.status}:${r.title}:${r.workers
-                .filter((w) => !w.superseded)
-                .map((w) => `${w.id}:${w.status}:${w.title}:${w.engineMode}`)
-                .join(',')}`
-          )
-          .join('|')}`
-      : 'empty';
-    if (sig === this.lastSidebarFleetNavSig && this.sidebarFleetNavSubEl.childElementCount > 0) {
-      return;
-    }
-    this.lastSidebarFleetNavSig = sig;
-
-    if (!targetRun) {
-      replaceContent(
-        this.sidebarFleetNavSubEl,
-        el('div', { className: 'sb-fleet-nav-empty', text: '当前工作区暂无运行中的协同任务' })
-      );
-      return;
-    }
-
-    const runBlocks = runs.map((run) => {
-      const activeWorkers = run.workers.filter((w) => !w.superseded);
-      const displayWorkers = activeWorkers.length > 0 ? activeWorkers : run.workers;
-      const doneCount = displayWorkers.filter((w) => w.status === 'done').length;
-      const busy = displayWorkers.some((w) => w.status === 'working' || w.status === 'queued');
-      const warn = displayWorkers.some((w) => w.status === 'needs_you' || w.status === 'failed');
-      const done = displayWorkers.length > 0 && doneCount === displayWorkers.length;
-      const dotCls = warn ? 'is-warn' : busy ? 'is-busy' : done ? 'is-done' : 'is-idle';
-      const isActive = run.id === targetRun.id;
-      const showWorkers = isActive && !this.collapsedNavRunIds.has(run.id);
-
-      const header = el(
-        'div',
-        { className: `sb-fleet-nav-run-row${isActive ? ' is-active' : ''}` },
-        el(
-          'button',
-          {
-            className: 'sb-fleet-nav-run-toggle',
-            title: isActive
-              ? showWorkers
-                ? '收起当前任务成员'
-                : '展开当前任务成员'
-              : '切换并展开该任务',
-            attrs: { type: 'button', 'aria-expanded': String(showWorkers) },
-            on: {
-              click: (ev) => {
-                ev.stopPropagation();
-                if (isActive) {
-                  if (this.collapsedNavRunIds.has(run.id)) {
-                    this.collapsedNavRunIds.delete(run.id);
-                  } else {
-                    this.collapsedNavRunIds.add(run.id);
-                  }
-                } else {
-                  this.collapsedNavRunIds.delete(run.id);
-                  this.store.setActiveTab('fleet');
-                  this.expandedSidebarRunIds.add(run.id);
-                  void this.fleetView.focusRun(run.id);
-                }
-                this.lastSidebarFleetNavSig = '';
-                this.lastSidebarFleetSig = '';
-                this.renderSidebarFleetNavSub();
-                this.renderSidebarFleet(this.cachedFleetRuns);
-              },
-            },
-          },
-          svgIcon(showWorkers ? 'chevronDown' : 'chevronRight', 11)
-        ),
-        el(
-          'button',
-          {
-            className: 'sb-fleet-nav-run-btn',
-            attrs: { type: 'button' },
-            title: `${run.title}\n${run.objective || ''}`,
-            on: {
-              click: () => {
-                this.collapsedNavRunIds.delete(run.id);
-                this.store.setActiveTab('fleet');
-                this.expandedSidebarRunIds.add(run.id);
-                void this.fleetView.focusRun(run.id);
-                this.lastSidebarFleetNavSig = '';
-                this.lastSidebarFleetSig = '';
-                this.renderSidebarFleetNavSub();
-                this.renderSidebarFleet(this.cachedFleetRuns);
-              },
-            },
-          },
-          el('span', { className: `sb-run-dot ${dotCls}` }),
-          el('span', { className: 'sb-fleet-nav-run-title', text: run.title }),
-          el('span', { className: 'sb-count-pill', text: `${doneCount}/${displayWorkers.length}` })
-        )
-      );
-
-      if (!showWorkers) {
-        return header;
-      }
-
-      return el(
-        'div',
-        { className: 'sb-fleet-nav-run-group' },
-        header,
-        el(
-          'div',
-          { className: 'sb-fleet-nav-workers' },
-          ...displayWorkers.map((w) => this.buildSidebarWorkerRow(run, w, focusedWorkerId))
-        )
-      );
-    });
-
-    const toolbar =
-      runs.length > 1
-        ? el(
-            'div',
-            { className: 'sb-fleet-nav-meta' },
-            el('span', { className: 'sb-fleet-nav-meta-label', text: `共 ${runs.length} 个任务 · 点击切换` }),
-            el('button', {
-              className: 'sb-fleet-nav-new-btn',
-              text: '+ 新建',
-              attrs: { type: 'button' },
-              on: {
-                click: () => {
-                  this.store.setActiveTab('fleet');
-                  this.fleetView.openNewRunLauncher();
-                },
-              },
-            })
-          )
-        : null;
-
-    replaceContent(this.sidebarFleetNavSubEl, toolbar, ...runBlocks);
-  }
-
   private renderSidebarFleet(runs: FleetRun[]): void {
     const activeRunId = this.fleetView.getActiveRunId();
     const focusedWorkerId = this.fleetView.getFocusedWorkerId();
@@ -1788,10 +1942,12 @@ class VeloSwarmDesktopApp {
 
     // Collapsible campaign tree: 1-line compact header + expandable per-Agent live status rows
     const blocks = runs.slice(0, 14).map((run) => {
-      const busy = run.workers.some((w) => w.status === 'working' || w.status === 'queued');
-      const warn = run.workers.some((w) => w.status === 'needs_you' || w.status === 'failed');
-      const doneCount = run.workers.filter((w) => w.status === 'done').length;
-      const done = run.workers.length > 0 && doneCount === run.workers.length;
+      const activeWorkers = run.workers.filter((w) => !w.superseded);
+      const displayWorkers = activeWorkers.length > 0 ? activeWorkers : run.workers;
+      const busy = displayWorkers.some((w) => w.status === 'working' || w.status === 'queued');
+      const warn = displayWorkers.some((w) => w.status === 'needs_you' || w.status === 'failed');
+      const doneCount = displayWorkers.filter((w) => w.status === 'done').length;
+      const done = displayWorkers.length > 0 && doneCount === displayWorkers.length;
       const dotCls = warn ? 'is-warn' : busy ? 'is-busy' : done ? 'is-done' : 'is-idle';
       const isActive = run.id === activeRunId;
       const isExpanded = this.expandedSidebarRunIds.has(run.id);
@@ -1833,17 +1989,16 @@ class VeloSwarmDesktopApp {
                 void this.fleetView.focusRun(run.id);
                 this.lastSidebarFleetSig = '';
                 this.renderSidebarFleet(this.cachedFleetRuns);
-                this.renderSidebarFleetNavSub();
               },
             },
           },
           el('span', { className: `sb-run-dot ${dotCls}` }),
           el('span', { className: 'sb-run-compact-title', text: run.title }),
-          el('span', { className: 'sb-count-pill', text: `${doneCount}/${run.workers.length}` })
+          el('span', { className: 'sb-count-pill', text: `${doneCount}/${displayWorkers.length}` })
         )
       );
 
-      if (!isExpanded || run.workers.length === 0) {
+      if (!isExpanded || displayWorkers.length === 0) {
         return headerRow;
       }
       return el(
@@ -1853,7 +2008,7 @@ class VeloSwarmDesktopApp {
         el(
           'div',
           { className: 'sb-run-agents-sub' },
-          ...run.workers.map((w) => this.buildSidebarWorkerRow(run, w, focusedWorkerId))
+          ...displayWorkers.map((w) => this.buildSidebarWorkerRow(run, w, focusedWorkerId))
         )
       );
     });
@@ -1885,6 +2040,7 @@ class VeloSwarmDesktopApp {
     const eagerEl = eagerMap[tab];
     if (eagerEl) {
       replaceContent(this.viewHostEl, eagerEl);
+      botStageDirector.reviveSubtree(eagerEl);
       if (prevTab !== tab) this.triggerSonarTransition();
       if (tab === 'fleet') void this.fleetView.refresh();
       else if (tab === 'history') void this.historyView.refresh();
@@ -1908,6 +2064,7 @@ class VeloSwarmDesktopApp {
     const alreadyEl = loadedLazyMap[tab];
     if (alreadyEl) {
       replaceContent(this.viewHostEl, alreadyEl);
+      botStageDirector.reviveSubtree(alreadyEl);
       this.refreshLazyView(tab);
       return;
     }
@@ -1974,43 +2131,294 @@ class VeloSwarmDesktopApp {
     else if (tab === 'workspaces') void this.workspacesView?.refresh();
   }
 
+  private ensureExplorerPrefsLoaded(wsId: string): void {
+    if (!wsId || this.loadedExplorerPrefsForWs === wsId) return;
+    this.loadedExplorerPrefsForWs = wsId;
+    const prefs = loadWorkspaceExplorerPrefs(wsId);
+    this.fileBrowserMode = prefs.mode;
+    this.fileSortMode = prefs.sortBy;
+    this.dualSplitRatio = clampSplitRatio(prefs.dualSplitRatio);
+    this.dualSelectedFolder = prefs.dualSelectedFolder;
+    this.fileCustomOrder = { ...prefs.customOrder };
+    if (prefs.collapsedFolders !== null) {
+      this.collapsedFolders = new Set(prefs.collapsedFolders);
+      this.initializedCollapsedForWs = wsId;
+    } else {
+      this.initializedCollapsedForWs = '';
+    }
+    this.syncExplorerChrome();
+  }
+
+  private persistExplorerPrefs(): void {
+    const wsId = this.store.getState().activeWorkspaceId;
+    if (!wsId) return;
+    const prefs: WorkspaceExplorerPrefs = {
+      mode: this.fileBrowserMode,
+      sortBy: this.fileSortMode,
+      dualSplitRatio: clampSplitRatio(this.dualSplitRatio),
+      dualSelectedFolder: this.dualSelectedFolder,
+      customOrder: this.fileCustomOrder,
+      collapsedFolders: Array.from(this.collapsedFolders),
+    };
+    saveWorkspaceExplorerPrefs(wsId, prefs);
+  }
+
+  private getSortLabel(mode: FileSortMode): string {
+    const isEn = getLocale() === 'en-US';
+    if (mode === 'custom') return isEn ? 'Custom Order' : '自定义拖拽顺序';
+    if (mode === 'name-desc') return isEn ? 'Name Z-A' : '名称降序 (Z-A)';
+    if (mode === 'mtime-desc') return isEn ? 'Recently Modified' : '最近修改优先';
+    if (mode === 'mtime-asc') return isEn ? 'Oldest Modified' : '最早修改优先';
+    return isEn ? 'Name A-Z' : '名称升序 (A-Z)';
+  }
+
+  private syncExplorerChrome(): void {
+    const isFilesTab = this.sidebarContextTab === 'files';
+    const isDual = isFilesTab && this.fileBrowserMode === 'dual' && !this.fileFilterQuery;
+    this.sidebarEl.classList.toggle('is-dual-explorer', isDual);
+    this.explorerStageEl.classList.toggle('is-dual', isDual);
+
+    this.explorerDualBtnEl.classList.toggle('is-active', this.fileBrowserMode === 'dual');
+    this.fileModeToggleBtnEl.classList.toggle('is-active', this.fileBrowserMode === 'flat');
+    this.explorerSortBtnEl.classList.toggle('is-active', this.fileSortMode !== 'name-asc');
+    this.explorerSortBtnEl.title = `排序：${this.getSortLabel(this.fileSortMode)}（点击切换）`;
+    this.explorerSearchToggleBtnEl.classList.toggle('is-active', this.fileSearchOpen || Boolean(this.fileFilterQuery));
+
+    const showSearch = this.fileSearchOpen || Boolean(this.fileFilterQuery);
+    this.explorerSearchRowEl.classList.toggle('hidden', !showSearch);
+    const keepHeadRevealed = showSearch || !this.newNoteRowEl.classList.contains('hidden');
+    this.explorerHeadEl.classList.toggle('is-revealed', keepHeadRevealed);
+
+    const hintParts: string[] = [];
+    if (this.fileBrowserMode === 'dual') hintParts.push(getLocale() === 'en-US' ? 'Dual' : '双栏');
+    else if (this.fileBrowserMode === 'flat') hintParts.push(getLocale() === 'en-US' ? 'Flat' : '扁平');
+    if (this.fileSortMode === 'custom') hintParts.push(getLocale() === 'en-US' ? 'Custom' : '自定义');
+    this.explorerModeHintEl.textContent = hintParts.join(' · ');
+  }
+
+  private cycleExplorerSortMode(): void {
+    const order: FileSortMode[] = ['name-asc', 'name-desc', 'mtime-desc', 'mtime-asc', 'custom'];
+    const nextIdx = (order.indexOf(this.fileSortMode) + 1) % order.length;
+    this.fileSortMode = order[nextIdx];
+    this.persistExplorerPrefs();
+    this.syncExplorerChrome();
+    this.renderSidebarFiles();
+    this.store.pushToast('info', '文件排序已切换', this.getSortLabel(this.fileSortMode));
+  }
+
+  private toggleCollapseAllFolders(): void {
+    const tree = buildWorkspaceFolderTree(this.workspaceFiles, this.workspaceFolders);
+    const allFolders = collectAllFolderPaths(tree);
+    if (allFolders.length === 0) return;
+    const anyExpanded = allFolders.some((fp) => !this.collapsedFolders.has(fp));
+    if (anyExpanded) {
+      this.collapsedFolders = new Set(allFolders);
+    } else {
+      this.collapsedFolders.clear();
+    }
+    this.persistExplorerPrefs();
+    this.renderSidebarFiles();
+  }
+
+  private locateActiveFileInExplorer(): void {
+    const targetPath = this.store.getState().inspectorFilePath || this.workspaceFiles[0]?.path || '';
+    if (!targetPath) {
+      this.store.pushToast('info', '暂无可定位文件', '请先打开一篇工作区文件或笔记');
+      return;
+    }
+    const parentDir = parentPathOf(targetPath);
+    if (parentDir) {
+      const segs = parentDir.split('/').filter(Boolean);
+      let acc = '';
+      for (const seg of segs) {
+        acc = acc ? `${acc}/${seg}` : seg;
+        this.collapsedFolders.delete(acc);
+      }
+    }
+    if (this.fileBrowserMode === 'dual') {
+      this.dualSelectedFolder = parentDir;
+    }
+    this.persistExplorerPrefs();
+    this.renderSidebarFiles();
+
+    window.requestAnimationFrame(() => {
+      const targetRow = this.sidebarFilesEl.querySelector<HTMLElement>(
+        `[data-explorer-path="${CSS.escape(targetPath)}"]`
+      );
+      if (targetRow) {
+        targetRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        targetRow.classList.remove('is-locate-flash');
+        void targetRow.offsetWidth;
+        targetRow.classList.add('is-locate-flash');
+        window.setTimeout(() => targetRow.classList.remove('is-locate-flash'), 900);
+        const railIdxAttr = targetRow.dataset.railIndex;
+        if (railIdxAttr !== undefined) {
+          this.explorerRail.snapToIndex(Number(railIdxAttr));
+        }
+      }
+    });
+  }
+
+  private cancelHoverAutoExpand(): void {
+    if (this.hoverExpandTimerId !== null) {
+      window.clearTimeout(this.hoverExpandTimerId);
+      this.hoverExpandTimerId = null;
+    }
+    this.hoverExpandFolderPath = '';
+  }
+
+  private scheduleHoverAutoExpand(folderPath: string, rowEl: HTMLElement): void {
+    if (!this.collapsedFolders.has(folderPath)) return;
+    if (this.hoverExpandFolderPath === folderPath && this.hoverExpandTimerId !== null) return;
+    this.cancelHoverAutoExpand();
+    this.hoverExpandFolderPath = folderPath;
+    rowEl.classList.add('is-dwell-expanding');
+    this.hoverExpandTimerId = window.setTimeout(() => {
+      this.hoverExpandTimerId = null;
+      rowEl.classList.remove('is-dwell-expanding');
+      if (this.hoverExpandFolderPath === folderPath && this.collapsedFolders.has(folderPath)) {
+        this.collapsedFolders.delete(folderPath);
+        this.hoverExpandFolderPath = '';
+        this.persistExplorerPrefs();
+        this.renderSidebarFiles();
+      }
+    }, HOVER_AUTO_EXPAND_MS);
+  }
+
+  private attachSiblingDragReorder(
+    rowEl: HTMLElement,
+    kind: 'folder' | 'file',
+    fullPath: string,
+    parentPath: string,
+    siblingKeys: string[]
+  ): void {
+    rowEl.draggable = true;
+    const myKey = makeSiblingKey(kind, fullPath);
+
+    rowEl.addEventListener('dragstart', (ev: DragEvent) => {
+      this.dragReorderItem = { kind, path: fullPath, parentPath };
+      rowEl.classList.add('is-dragging');
+      if (ev.dataTransfer) {
+        ev.dataTransfer.effectAllowed = 'move';
+        ev.dataTransfer.setData('text/plain', fullPath);
+      }
+    });
+
+    rowEl.addEventListener('dragover', (ev: DragEvent) => {
+      const dragged = this.dragReorderItem;
+      if (!dragged) return;
+      if (kind === 'folder' && this.collapsedFolders.has(fullPath) && dragged.path !== fullPath) {
+        this.scheduleHoverAutoExpand(fullPath, rowEl);
+      }
+      if (dragged.kind !== kind || dragged.parentPath !== parentPath || dragged.path === fullPath) {
+        return;
+      }
+      ev.preventDefault();
+      if (ev.dataTransfer) ev.dataTransfer.dropEffect = 'move';
+      const rect = rowEl.getBoundingClientRect();
+      const pos: 'before' | 'after' = ev.clientY < rect.top + rect.height * 0.5 ? 'before' : 'after';
+      rowEl.classList.toggle('is-drop-before', pos === 'before');
+      rowEl.classList.toggle('is-drop-after', pos === 'after');
+    });
+
+    rowEl.addEventListener('dragleave', () => {
+      rowEl.classList.remove('is-drop-before', 'is-drop-after');
+      if (this.hoverExpandFolderPath === fullPath) {
+        rowEl.classList.remove('is-dwell-expanding');
+        this.cancelHoverAutoExpand();
+      }
+    });
+
+    rowEl.addEventListener('drop', (ev: DragEvent) => {
+      const dragged = this.dragReorderItem;
+      rowEl.classList.remove('is-drop-before', 'is-drop-after');
+      if (!dragged || dragged.kind !== kind || dragged.parentPath !== parentPath || dragged.path === fullPath) {
+        return;
+      }
+      ev.preventDefault();
+      ev.stopPropagation();
+      const rect = rowEl.getBoundingClientRect();
+      const pos: 'before' | 'after' = ev.clientY < rect.top + rect.height * 0.5 ? 'before' : 'after';
+      const draggedKey = makeSiblingKey(dragged.kind, dragged.path);
+      const nextOrder = reorderSiblingEntries(siblingKeys, draggedKey, myKey, pos);
+      const existing = this.fileCustomOrder[parentPath] || [];
+      const otherKindPrefix = kind === 'folder' ? 'f:' : 'd:';
+      const preservedOtherKind = existing.filter((k) => k.startsWith(otherKindPrefix));
+      this.fileCustomOrder[parentPath] =
+        kind === 'folder' ? [...nextOrder, ...preservedOtherKind] : [...preservedOtherKind, ...nextOrder];
+      this.fileSortMode = 'custom';
+      this.dragReorderItem = null;
+      this.persistExplorerPrefs();
+      this.syncExplorerChrome();
+      this.renderSidebarFiles();
+    });
+
+    rowEl.addEventListener('dragend', () => {
+      this.dragReorderItem = null;
+      rowEl.classList.remove('is-dragging', 'is-drop-before', 'is-drop-after');
+    });
+  }
+
   private renderSidebarFiles(): void {
+    this.cancelHoverAutoExpand();
     const q = this.fileFilterQuery;
     const wsId = this.store.getState().activeWorkspaceId;
     const activeWs = this.store.getActiveWorkspace();
     const canReveal = supportsLocalDesktopActions();
     const fmLabel = getPlatformFileManagerLabel(getLocale());
+    this.ensureExplorerPrefsLoaded(wsId);
+    this.syncExplorerChrome();
     this.fileCountBadgeEl.textContent = String(this.workspaceFiles.length);
 
     const items = q
       ? this.workspaceFiles.filter((f) => f.path.toLowerCase().includes(q))
       : this.workspaceFiles;
 
-    if (items.length === 0) {
+    if (items.length === 0 && (q || this.workspaceFolders.length === 0)) {
+      this.explorerRail.updateItems([]);
       replaceContent(
         this.sidebarFilesEl,
         el('div', {
           className: 'sb-empty',
           text: wsId
             ? q
-              ? '未匹配到 Markdown 笔记'
-              : '当前目录暂无 .md 笔记（仍可直接对话分析全部本地文件）'
-            : '挂载工作区后显示笔记',
+              ? '未匹配到工作区文件'
+              : '当前目录暂无文件（点击顶部 + 即可新建笔记或文件夹）'
+            : '挂载工作区后显示文件',
         })
       );
       return;
     }
 
     const activeInspector = this.store.getState().inspectorFilePath;
+    const railItems: RailItemEntry[] = [];
 
-    const buildFileRow = (f: WorkspaceFileEntry, depth: number, showDirSubtitle: boolean): HTMLElement => {
-      const slashIdx = f.path.lastIndexOf('/');
-      const parentDir = slashIdx > 0 ? f.path.slice(0, slashIdx) : '';
+    const registerRailItem = (entry: RailItemEntry): void => {
+      const idx = railItems.length;
+      entry.el.dataset.railIndex = String(idx);
+      entry.el.addEventListener('pointerenter', () => {
+        this.explorerRail.trackRowHover(idx);
+      });
+      railItems.push(entry);
+    };
+
+    const buildFileRow = (
+      f: WorkspaceFileEntry,
+      depth: number,
+      showDirSubtitle: boolean,
+      siblingFileKeys: string[] | null,
+      registerOnRail: boolean
+    ): HTMLElement => {
+      const parentDir = parentPathOf(f.path);
       const absPath = activeWs ? `${activeWs.basePath}/${f.path}` : '';
+      const isActive = activeInspector === f.path;
 
       const row = el(
         'div',
-        { className: `sb-file-row${activeInspector === f.path ? ' is-active' : ''}` },
+        {
+          className: `sb-file-row sb-crisp-row${isActive ? ' is-active' : ''}`,
+          dataset: { explorerPath: f.path, explorerKind: 'file' },
+        },
         el(
           'button',
           {
@@ -2024,7 +2432,9 @@ class VeloSwarmDesktopApp {
               },
             },
           },
-          svgIcon(f.pinned ? 'pin' : 'fileText', 13),
+          f.pinned
+            ? duotoneIcon('pinSheet', 13, 'sb-crisp-file-ico is-pinned')
+            : el('span', { className: 'sb-crisp-dot', attrs: { 'aria-hidden': 'true' } }),
           el(
             'span',
             { className: 'sb-file-meta' },
@@ -2075,66 +2485,50 @@ class VeloSwarmDesktopApp {
       if (depth > 0) {
         row.style.paddingLeft = `${Math.min(depth, 5) * 12}px`;
       }
+      if (siblingFileKeys && siblingFileKeys.length > 1) {
+        this.attachSiblingDragReorder(row, 'file', f.path, parentDir, siblingFileKeys);
+      }
+      if (registerOnRail) {
+        registerRailItem({
+          el: row,
+          path: f.path,
+          label: f.basename || f.path,
+          kind: 'file',
+          depth,
+          isActive,
+          isCollapsedFolder: false,
+        });
+      }
       return row;
     };
 
-    // Flat mode or active search query -> always display disambiguating parent directory subtitle!
+    // Flat mode or active search query -> clean flat list with parent dir subtitle + scrubber rail
     if (q || this.fileBrowserMode === 'flat') {
-      const rows = items.slice(0, 150).map((f) => buildFileRow(f, 0, true));
+      this.explorerRail.attachScrollContainer(this.sidebarFilesEl);
+      const sortedFlat = sortFileChildren(items, '__flat__', this.fileSortMode, this.fileCustomOrder);
+      const visible = sortedFlat.slice(0, 180);
+      const rows = visible.map((f) => buildFileRow(f, 0, true, null, true));
       replaceContent(this.sidebarFilesEl, ...rows);
+      this.sidebarFilesEl.onpointerleave = () => this.explorerRail.clearRowHover();
+      this.explorerRail.updateItems(railItems);
       return;
     }
 
-    // Collapsible Folder Tree Mode
-    interface FolderNode {
-      name: string;
-      fullPath: string;
-      folders: Map<string, FolderNode>;
-      files: WorkspaceFileEntry[];
-      totalFiles: number;
-    }
-    const rootNode: FolderNode = {
-      name: '',
-      fullPath: '',
-      folders: new Map(),
-      files: [],
-      totalFiles: 0,
-    };
+    // Build shared hierarchical folder tree
+    const rootNode = buildWorkspaceFolderTree(items, this.workspaceFolders);
 
-    for (const f of items) {
-      const parts = f.path.split('/').filter(Boolean);
-      let cursor = rootNode;
-      cursor.totalFiles += 1;
-      for (let i = 0; i < parts.length - 1; i += 1) {
-        const seg = parts[i];
-        const nextPath = cursor.fullPath ? `${cursor.fullPath}/${seg}` : seg;
-        let child = cursor.folders.get(seg);
-        if (!child) {
-          child = { name: seg, fullPath: nextPath, folders: new Map(), files: [], totalFiles: 0 };
-          cursor.folders.set(seg, child);
-        }
-        cursor = child;
-        cursor.totalFiles += 1;
-      }
-      cursor.files.push(f);
-    }
-
-    // On first render of a large workspace, default folders collapsed so duplicate-basename subfolders stay tidy
+    // Seed initial collapsed folders on large workspaces when no persisted state exists yet
     if (this.initializedCollapsedForWs !== wsId) {
       this.initializedCollapsedForWs = wsId;
       this.collapsedFolders.clear();
       if (items.length > 18) {
-        const seedCollapsed = (node: FolderNode, depth: number) => {
-          for (const child of node.folders.values()) {
-            if (depth >= 0) this.collapsedFolders.add(child.fullPath);
-            seedCollapsed(child, depth + 1);
-          }
-        };
-        seedCollapsed(rootNode, 0);
+        for (const fp of collectAllFolderPaths(rootNode)) {
+          this.collapsedFolders.add(fp);
+        }
       }
     }
 
-    // Always auto-expand ancestor folders of the active inspected file
+    // Auto-expand ancestors of active inspected file
     if (activeInspector && activeInspector.includes('/')) {
       const segs = activeInspector.split('/').slice(0, -1);
       let acc = '';
@@ -2144,19 +2538,275 @@ class VeloSwarmDesktopApp {
       }
     }
 
+    // Dual-Pane Finder Mode: Left = Pure Folder Hierarchy, Center = Draggable Hairline Divider, Right = Active Folder Contents
+    if (this.fileBrowserMode === 'dual') {
+      if (this.dualSelectedFolder && !findFolderNode(rootNode, this.dualSelectedFolder)) {
+        this.dualSelectedFolder = '';
+      }
+      const selectedNode = findFolderNode(rootNode, this.dualSelectedFolder) || rootNode;
+
+      const leftPane = el('div', { className: 'sb-dual-folders' });
+      const rightPane = el('div', { className: 'sb-dual-files' });
+      const splitWrap = el('div', { className: 'sb-dual-wrap' });
+      leftPane.style.flexBasis = `${(this.dualSplitRatio * 100).toFixed(2)}%`;
+
+      // Root folder entry in left pane
+      const rootSelected = this.dualSelectedFolder === '';
+      const rootRow = el(
+        'div',
+        {
+          className: `sb-folder-row sb-crisp-row sb-dual-folder-row${rootSelected ? ' is-active' : ''}`,
+          dataset: { explorerPath: '', explorerKind: 'folder' },
+        },
+        el(
+          'button',
+          {
+            className: 'sb-folder-btn',
+            title: activeWs?.name || '工作区根目录',
+            attrs: { type: 'button' },
+            on: {
+              click: () => {
+                this.dualSelectedFolder = '';
+                this.persistExplorerPrefs();
+                this.renderSidebarFiles();
+              },
+            },
+          },
+          duotoneIcon('folderOpen', 13, 'sb-crisp-folder-ico'),
+          el('span', { className: 'sb-folder-name', text: activeWs?.name || '根目录' }),
+          el('span', { className: 'sb-folder-count', text: String(rootNode.files.length) })
+        )
+      );
+      registerRailItem({
+        el: rootRow,
+        path: '',
+        label: activeWs?.name || '根目录',
+        kind: 'folder',
+        depth: 0,
+        isActive: rootSelected,
+        isCollapsedFolder: false,
+      });
+
+      const leftRows: HTMLElement[] = [rootRow];
+      let leftCount = 1;
+      const renderDualFolders = (node: ExplorerFolderNode, depth: number) => {
+        const sortedFolders = sortFolderChildren(
+          Array.from(node.folders.values()),
+          node.fullPath,
+          this.fileSortMode,
+          this.fileCustomOrder
+        );
+        const siblingFolderKeys = sortedFolders.map((f) => makeSiblingKey('folder', f.fullPath));
+        for (const folder of sortedFolders) {
+          if (leftCount >= 220) return;
+          const hasSubfolders = folder.folders.size > 0;
+          const isCollapsed = hasSubfolders && this.collapsedFolders.has(folder.fullPath);
+          const isSelected = this.dualSelectedFolder === folder.fullPath;
+
+          const chevronBtn = hasSubfolders
+            ? el(
+                'span',
+                {
+                  className: 'sb-folder-caret',
+                  on: {
+                    click: (ev) => {
+                      ev.stopPropagation();
+                      if (this.collapsedFolders.has(folder.fullPath)) {
+                        this.collapsedFolders.delete(folder.fullPath);
+                      } else {
+                        this.collapsedFolders.add(folder.fullPath);
+                      }
+                      this.persistExplorerPrefs();
+                      this.renderSidebarFiles();
+                    },
+                  },
+                },
+                duotoneIcon(isCollapsed ? 'chevronRight' : 'chevronDown', 12)
+              )
+            : el('span', { className: 'sb-folder-caret is-leaf', attrs: { 'aria-hidden': 'true' } });
+
+          const folderRow = el(
+            'div',
+            {
+              className: `sb-folder-row sb-crisp-row sb-dual-folder-row${isSelected ? ' is-active' : ''}`,
+              dataset: { explorerPath: folder.fullPath, explorerKind: 'folder' },
+              on: {
+                pointerenter: () => {
+                  if (isCollapsed) {
+                    this.scheduleHoverAutoExpand(folder.fullPath, folderRow);
+                  }
+                },
+                pointerleave: () => {
+                  if (this.hoverExpandFolderPath === folder.fullPath) {
+                    folderRow.classList.remove('is-dwell-expanding');
+                    this.cancelHoverAutoExpand();
+                  }
+                },
+              },
+            },
+            el(
+              'button',
+              {
+                className: 'sb-folder-btn',
+                title: folder.fullPath,
+                attrs: { type: 'button', 'aria-expanded': String(!isCollapsed) },
+                on: {
+                  click: () => {
+                    this.cancelHoverAutoExpand();
+                    this.dualSelectedFolder = folder.fullPath;
+                    if (isCollapsed) {
+                      this.collapsedFolders.delete(folder.fullPath);
+                    }
+                    this.persistExplorerPrefs();
+                    this.renderSidebarFiles();
+                  },
+                },
+              },
+              chevronBtn,
+              el('span', { className: 'sb-folder-name', text: folder.name }),
+              el('span', { className: 'sb-folder-count', text: String(folder.files.length) })
+            )
+          );
+          if (depth > 0) {
+            folderRow.style.paddingLeft = `${Math.min(depth, 4) * 10}px`;
+          }
+          if (siblingFolderKeys.length > 1) {
+            this.attachSiblingDragReorder(folderRow, 'folder', folder.fullPath, node.fullPath, siblingFolderKeys);
+          }
+          registerRailItem({
+            el: folderRow,
+            path: folder.fullPath,
+            label: folder.name,
+            kind: 'folder',
+            depth: depth + 1,
+            isActive: isSelected,
+            isCollapsedFolder: isCollapsed,
+          });
+          leftRows.push(folderRow);
+          leftCount += 1;
+          if (hasSubfolders && !isCollapsed) {
+            renderDualFolders(folder, depth + 1);
+          }
+        }
+      };
+
+      renderDualFolders(rootNode, 0);
+      replaceContent(leftPane, ...leftRows);
+      leftPane.onpointerleave = () => this.explorerRail.clearRowHover();
+
+      // Center draggable hairline divider (col-resize)
+      const dividerEl = el('div', {
+        className: 'sb-dual-divider',
+        attrs: { role: 'separator', 'aria-orientation': 'vertical', title: '拖拽调整左右双栏宽度' },
+      });
+      dividerEl.addEventListener('pointerdown', (ev: PointerEvent) => {
+        ev.preventDefault();
+        dividerEl.classList.add('is-dragging');
+        const wrapRect = splitWrap.getBoundingClientRect();
+        const onMove = (moveEv: PointerEvent) => {
+          if (wrapRect.width <= 40) return;
+          const nextRatio = clampSplitRatio((moveEv.clientX - wrapRect.left) / wrapRect.width);
+          this.dualSplitRatio = nextRatio;
+          leftPane.style.flexBasis = `${(nextRatio * 100).toFixed(2)}%`;
+        };
+        const onUp = () => {
+          dividerEl.classList.remove('is-dragging');
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
+          this.persistExplorerPrefs();
+        };
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
+      });
+
+      // Right pane: header + files inside selected folder
+      const sortedRightFiles = sortFileChildren(
+        selectedNode.files,
+        selectedNode.fullPath,
+        this.fileSortMode,
+        this.fileCustomOrder
+      );
+      const rightSiblingKeys = sortedRightFiles.map((f) => makeSiblingKey('file', f.path));
+      const rightHeader = el(
+        'div',
+        { className: 'sb-dual-files-head' },
+        el('span', {
+          className: 'sb-dual-crumb',
+          title: selectedNode.fullPath || activeWs?.name || '根目录',
+          text: selectedNode.fullPath ? selectedNode.name : activeWs?.name || '根目录',
+        }),
+        el(
+          'button',
+          {
+            className: 'sb-explorer-act-btn is-micro',
+            attrs: { type: 'button', title: '在当前目录新建笔记' },
+            on: {
+              click: () =>
+                this.openQuickNewNoteInput(selectedNode.fullPath ? `${selectedNode.fullPath}/` : ''),
+            },
+          },
+          duotoneIcon('filePlus', 12)
+        )
+      );
+
+      const rightRows = sortedRightFiles.map((f) => buildFileRow(f, 0, false, rightSiblingKeys, false));
+      const rightList = el(
+        'div',
+        { className: 'sb-dual-files-list' },
+        ...(rightRows.length > 0
+          ? rightRows
+          : [
+              el('div', {
+                className: 'sb-empty sb-dual-empty',
+                text: '当前文件夹暂无直属文件',
+              }),
+            ])
+      );
+      replaceContent(rightPane, rightHeader, rightList);
+      replaceContent(splitWrap, leftPane, dividerEl, rightPane);
+      replaceContent(this.sidebarFilesEl, splitWrap);
+      this.explorerRail.attachScrollContainer(leftPane);
+      this.explorerRail.updateItems(railItems);
+      return;
+    }
+
+    // Classic Single-Pane Collapsible Tree Mode (Calm Visual Noise Reduction + Hover Auto-Expand + Drag Reorder + Scrubber Rail)
+    this.explorerRail.attachScrollContainer(this.sidebarFilesEl);
     const rendered: HTMLElement[] = [];
     let renderedCount = 0;
-    const renderNode = (node: FolderNode, depth: number) => {
-      const sortedFolders = Array.from(node.folders.values()).sort((a, b) =>
-        a.name.localeCompare(b.name, 'zh-CN')
+    const renderNode = (node: ExplorerFolderNode, depth: number) => {
+      const sortedFolders = sortFolderChildren(
+        Array.from(node.folders.values()),
+        node.fullPath,
+        this.fileSortMode,
+        this.fileCustomOrder
       );
+      const siblingFolderKeys = sortedFolders.map((f) => makeSiblingKey('folder', f.fullPath));
       for (const folder of sortedFolders) {
-        if (renderedCount >= 220) return;
+        if (renderedCount >= 240) return;
         const isCollapsed = this.collapsedFolders.has(folder.fullPath);
         const absFolder = activeWs ? `${activeWs.basePath}/${folder.fullPath}` : '';
         const folderRow = el(
           'div',
-          { className: 'sb-folder-row' },
+          {
+            className: `sb-folder-row sb-crisp-row${isCollapsed ? ' is-collapsed' : ' is-expanded'}`,
+            dataset: { explorerPath: folder.fullPath, explorerKind: 'folder' },
+            on: {
+              pointerenter: () => {
+                if (isCollapsed) {
+                  this.scheduleHoverAutoExpand(folder.fullPath, folderRow);
+                }
+              },
+              pointerleave: () => {
+                if (this.hoverExpandFolderPath === folder.fullPath) {
+                  folderRow.classList.remove('is-dwell-expanding');
+                  this.cancelHoverAutoExpand();
+                }
+              },
+            },
+          },
           el(
             'button',
             {
@@ -2165,17 +2815,22 @@ class VeloSwarmDesktopApp {
               attrs: { type: 'button', 'aria-expanded': String(!isCollapsed) },
               on: {
                 click: () => {
+                  this.cancelHoverAutoExpand();
                   if (this.collapsedFolders.has(folder.fullPath)) {
                     this.collapsedFolders.delete(folder.fullPath);
                   } else {
                     this.collapsedFolders.add(folder.fullPath);
                   }
+                  this.persistExplorerPrefs();
                   this.renderSidebarFiles();
                 },
               },
             },
-            svgIcon(isCollapsed ? 'chevronRight' : 'chevronDown', 12),
-            svgIcon('folder', 13),
+            el(
+              'span',
+              { className: 'sb-folder-caret' },
+              duotoneIcon(isCollapsed ? 'chevronRight' : 'chevronDown', 12)
+            ),
             el('span', { className: 'sb-folder-name', text: folder.name }),
             el('span', { className: 'sb-folder-count', text: String(folder.totalFiles) })
           ),
@@ -2200,6 +2855,18 @@ class VeloSwarmDesktopApp {
         if (depth > 0) {
           folderRow.style.paddingLeft = `${Math.min(depth, 5) * 12}px`;
         }
+        if (siblingFolderKeys.length > 1) {
+          this.attachSiblingDragReorder(folderRow, 'folder', folder.fullPath, node.fullPath, siblingFolderKeys);
+        }
+        registerRailItem({
+          el: folderRow,
+          path: folder.fullPath,
+          label: folder.name,
+          kind: 'folder',
+          depth,
+          isActive: false,
+          isCollapsedFolder: isCollapsed,
+        });
         rendered.push(folderRow);
         renderedCount += 1;
         if (!isCollapsed) {
@@ -2207,18 +2874,19 @@ class VeloSwarmDesktopApp {
         }
       }
 
-      const sortedFiles = [...node.files].sort((a, b) =>
-        (a.basename || a.path).localeCompare(b.basename || b.path, 'zh-CN')
-      );
+      const sortedFiles = sortFileChildren(node.files, node.fullPath, this.fileSortMode, this.fileCustomOrder);
+      const siblingFileKeys = sortedFiles.map((f) => makeSiblingKey('file', f.path));
       for (const f of sortedFiles) {
-        if (renderedCount >= 220) return;
-        rendered.push(buildFileRow(f, depth, false));
+        if (renderedCount >= 240) return;
+        rendered.push(buildFileRow(f, depth, false, siblingFileKeys, true));
         renderedCount += 1;
       }
     };
 
     renderNode(rootNode, 0);
     replaceContent(this.sidebarFilesEl, ...rendered);
+    this.sidebarFilesEl.onpointerleave = () => this.explorerRail.clearRowHover();
+    this.explorerRail.updateItems(railItems);
   }
 
   private syncUiFromState(state: AppStateSnapshot): void {
@@ -2227,6 +2895,12 @@ class VeloSwarmDesktopApp {
 
     if (state.activeWorkspaceId !== this.lastRenderedWorkspaceId) {
       void this.propagateWorkspaceToViews(state.activeWorkspaceId);
+    }
+    if (state.inspectorFilePath !== this.lastInspectorFilePath) {
+      this.lastInspectorFilePath = state.inspectorFilePath;
+      if (this.sidebarContextTab === 'files') {
+        this.renderSidebarFiles();
+      }
     }
 
     // 1. Center Dynamic Context Slot (Fleet Sub-View Tabs when in Fleet, clean title pill otherwise!)
@@ -2576,54 +3250,6 @@ class VeloSwarmDesktopApp {
         });
       }
 
-      if (tab.id === 'fleet') {
-        const navBtn = el(
-          'button',
-          {
-            className: `sb-tool-btn sb-fleet-nav-main${active ? ' is-active' : ''}`,
-            attrs: { type: 'button' },
-            on: {
-              click: () => {
-                this.store.setActiveTab('fleet');
-                this.sidebarContextTab = 'runs';
-                this.renderSidebarContextTabs();
-              },
-            },
-          },
-          svgIcon(tab.icon, 14),
-          el('span', { text: t(tab.labelKey) }),
-          badge
-        );
-        const expandBtn = el(
-          'button',
-          {
-            className: `sb-fleet-nav-chevron${this.sidebarFleetNavExpanded ? ' is-open' : ''}`,
-            title: this.sidebarFleetNavExpanded
-              ? isEn
-                ? 'Collapse active runs'
-                : '折叠任务列表'
-              : isEn
-              ? 'Expand active runs'
-              : '展开任务列表',
-            attrs: { type: 'button', 'aria-expanded': String(this.sidebarFleetNavExpanded) },
-            on: {
-              click: () => {
-                this.sidebarFleetNavExpanded = !this.sidebarFleetNavExpanded;
-                this.lastSidebarFleetNavSig = '';
-                this.syncUiFromState(this.store.getState());
-              },
-            },
-          },
-          svgIcon(this.sidebarFleetNavExpanded ? 'chevronDown' : 'chevronRight', 12)
-        );
-        return el(
-          'div',
-          { className: 'sb-fleet-nav-block' },
-          el('div', { className: 'sb-fleet-nav-row' }, navBtn, expandBtn),
-          this.sidebarFleetNavSubEl
-        );
-      }
-
       return el(
         'button',
         {
@@ -2632,7 +3258,10 @@ class VeloSwarmDesktopApp {
           on: {
             click: () => {
               this.store.setActiveTab(tab.id);
-              if (tab.id === 'chat') {
+              if (tab.id === 'fleet') {
+                this.sidebarContextTab = 'runs';
+                this.renderSidebarContextTabs();
+              } else if (tab.id === 'chat') {
                 this.sidebarContextTab = 'files';
                 this.renderSidebarContextTabs();
               }
@@ -2674,8 +3303,6 @@ class VeloSwarmDesktopApp {
         badge
       );
     };
-
-    this.renderSidebarFleetNavSub();
 
     const activeInExtensions = enabledExts.some((id) => id !== 'motion-lab' && id === state.activeTab);
     const extSectionOpen = this.sidebarExtensionsExpanded || activeInExtensions;

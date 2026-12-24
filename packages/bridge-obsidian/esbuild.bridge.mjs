@@ -54,7 +54,7 @@ const buildOptions = {
   logLevel: 'info',
   sourcemap: prod ? false : 'inline',
   treeShaking: true,
-  minify: false,
+  minify: prod,
   outfile,
 };
 

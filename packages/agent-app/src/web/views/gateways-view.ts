@@ -466,7 +466,7 @@ export class GatewaysView {
         el('label', { className: 'field-group field-span-2' }, el('span', { text: '角色背景与职责简介' }), descInput),
         el('label', { className: 'field-group' }, el('span', { text: '引擎覆盖 (兼容)' }), engineSelect),
         el('label', { className: 'field-group' }, el('span', { text: '模型覆盖' }), modelInput),
-        el('label', { className: 'field-group' }, el('span', { text: '目录读写边界锁' }), scopeInput),
+        el('label', { className: 'field-group' }, el('span', { text: '关注目录（可选）' }), scopeInput),
         el('label', { className: 'field-group' }, el('span', { text: 'IM 路由触发词' }), aliasInput),
         el('label', { className: 'field-group field-span-2' }, el('span', { text: 'System Prompt' }), promptArea)
       ),

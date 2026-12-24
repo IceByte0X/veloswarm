@@ -85,6 +85,7 @@ type StateListener = (state: AppStateSnapshot) => void;
 
 const THEME_STORAGE_KEY = 'synapse_agent_theme_pref';
 const PALETTE_STORAGE_KEY = 'synapse_agent_palette_pref';
+const PALETTE_GRAIN_DEFAULT_MIGRATION_KEY = 'veloswarm_palette_grain_default_v1';
 const WORKSPACE_STORAGE_KEY = 'synapse_agent_active_workspace';
 const EXTENSIONS_STORAGE_KEY = 'veloswarm_enabled_extensions';
 
@@ -122,7 +123,16 @@ function loadStoredTheme(): ThemePreference {
 function loadStoredPalette(): PaletteId {
   try {
     const val = localStorage.getItem(PALETTE_STORAGE_KEY);
+    // One-time upgrade: migrate legacy default ('liquid-glass' or unset) to flagship 'obsidian-grain'
+    if (!localStorage.getItem(PALETTE_GRAIN_DEFAULT_MIGRATION_KEY)) {
+      localStorage.setItem(PALETTE_GRAIN_DEFAULT_MIGRATION_KEY, '1');
+      if (!val || val === 'liquid-glass') {
+        localStorage.setItem(PALETTE_STORAGE_KEY, 'obsidian-grain');
+        return 'obsidian-grain';
+      }
+    }
     if (
+      val === 'obsidian-grain' ||
       val === 'liquid-glass' ||
       val === 'deep-ocean' ||
       val === 'matcha-zen' ||
@@ -136,7 +146,7 @@ function loadStoredPalette(): PaletteId {
   } catch {
     // ignore
   }
-  return 'liquid-glass';
+  return 'obsidian-grain';
 }
 
 function loadStoredWorkspaceId(): string {
@@ -348,7 +358,7 @@ export class AppStore {
     let palette = this.state.palette;
     const spec = CURATED_PALETTES.find((p) => p.id === palette);
     if (spec?.forcedMode && resolveEffectiveMode(theme) !== spec.forcedMode) {
-      palette = FORCED_PALETTE_FALLBACK[palette] || 'liquid-glass';
+      palette = FORCED_PALETTE_FALLBACK[palette] || 'obsidian-grain';
     }
     this.state = { ...this.state, theme, palette };
     try {

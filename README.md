@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/banner.png" alt="VeloSwarm 1.0 Banner" width="100%" />
+  <img src="assets/banner.png" alt="VeloSwarm Banner" width="100%" />
 </p>
 
-<h1 align="center">VeloSwarm 1.0</h1>
+<h1 align="center">VeloSwarm 1.1</h1>
 
 <p align="center">
   <strong>本地多 Agent 指挥台与零知识安全工作台</strong><br/>

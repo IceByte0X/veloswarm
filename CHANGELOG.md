@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.0 — Obsidian Grain UI, Silky Explorer, Optical Voice & License Hardening (2026-12-24)
+
+### Highlights
+- **Obsidian Grain Flagship Default Theme (`obsidian-grain`)**: Replaced the legacy blue-purple gradient default with a matte anodized dark-charcoal palette (`#111215`–`#17181c`), studio-ivory primary actions, warm amber accents, and a static 1:1 physical-pixel monochrome film-grain layer (0% ongoing CPU). Includes automatic one-time migration for legacy default setups plus a matching warm stone-paper light mode.
+- **Swiss Matrix Swarm Brand Identity**: Rolled out the minimalist dot-matrix Swarm icon across the macOS AppIcon, menu bar tray, titlebar, onboarding, and settings surfaces with automatic WebKit cache invalidation on build updates.
+- **Crisp Sidebar File Explorer & Layout Streamlining**: Added hover-reveal explorer chrome, a tactile left ruler track with spring scrubber, 350ms dwell-to-expand folders, persistent drag-and-drop sibling reordering, and a Finder-style dual-pane mode (`tree | dual | flat`) with a resizable divider. Deduplicated the sidebar task list and collapsed the empty chat welcome card into a compact floating capsule by default.
+- **Optical Voice Input Capsule**: Upgraded voice recording and transcription to a dark luminescent capsule displaying a live symmetric warm-gold WebAudio spectrum while recording and an optical scanline-to-text crystallization animation while transcribing (0% idle CPU, `prefers-reduced-motion` aware).
+- **Open Multi-Agent Collaboration & Avatar Revival**: Removed rigid default role handcuffs, unsolicited writing-style rules, and unrequested deliverable bouncing unless explicitly configured. Fixed a WebKit canvas disposal race that caused Fleet Canvas & Inspector avatars to turn blank after switching tabs.
+- **LicenseManager Security Hardening & CI Sync**: Removed runtime public-key env override, required Ed25519 signatures on online activation, added hardware device-fingerprint binding and tamper-evident trial anchors, stripped secrets from vault-sync allowlists, and resynced workspace `package-lock.json` for clean CI runs.
+
+---
+
 ## 1.0.0 — VeloSwarm Open-Source Release (2026-12-18)
 
 ### Highlights

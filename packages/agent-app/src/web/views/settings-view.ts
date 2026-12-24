@@ -90,7 +90,7 @@ const EXTENSION_CATALOG: ExtensionCatalogItem[] = [
   },
 ];
 
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 const GITHUB_RELEASES_API = 'https://api.github.com/repos/IceByte0X/veloswarm/releases/latest';
 
 export class SettingsView {
@@ -973,7 +973,7 @@ export class SettingsView {
       el(
         'div',
         { className: 'vs-about-hero' },
-        el('img', { className: 'vs-about-logo', attrs: { src: '/app-icon.png', alt: t('app.name') } }),
+        el('img', { className: 'vs-about-logo', attrs: { src: '/app-icon.png?v=4', alt: t('app.name') } }),
         el(
           'div',
           { className: 'vs-about-meta' },

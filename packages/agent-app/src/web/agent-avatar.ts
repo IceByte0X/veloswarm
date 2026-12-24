@@ -1210,15 +1210,21 @@ class AgentHoverPeekController {
           className: 'agent-peek-progress',
           text: worker.progress || moodLabel(mood),
         }),
-        worker.activeTools && worker.activeTools.length > 0
-          ? el(
-              'div',
-              { className: 'agent-peek-tools' },
-              ...worker.activeTools.slice(-3).map((t) =>
-                el('span', { className: 'pill pill-subtle', text: t.tool })
+        (() => {
+          const realTools = (worker.activeTools || [])
+            .filter((t) => Boolean(t && t.tool && t.tool !== 'agent.status' && t.tool !== 'tool'))
+            .map((t) => t.tool);
+          const uniqueTools = Array.from(new Set(realTools)).slice(-3);
+          return uniqueTools.length > 0
+            ? el(
+                'div',
+                { className: 'agent-peek-tools' },
+                ...uniqueTools.map((toolName) =>
+                  el('span', { className: 'pill pill-subtle', text: toolName })
+                )
               )
-            )
-          : null,
+            : null;
+        })(),
         worker.status === 'needs_you' && worker.askQuestion
           ? el('div', {
               className: 'agent-peek-ask',

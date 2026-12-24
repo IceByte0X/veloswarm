@@ -54,9 +54,16 @@ export function renderProStatusBanner(
         text: t('pro_start_trial_btn'),
       });
       trialBtn.addEventListener('click', async () => {
-        plugin.settings.proTrialStartedAt = new Date().toISOString();
-        await plugin.saveSettings();
-        new Notice(t('pro_trial_started_toast'));
+        const started = plugin.licenseManager.startTrial();
+        if (started.startedAtIso) {
+          plugin.settings.proTrialStartedAt = started.startedAtIso;
+          await plugin.saveSettings();
+        }
+        new Notice(
+          started.status.valid
+            ? t('pro_trial_started_toast')
+            : started.status.reason || 'Trial period already used'
+        );
         onChanged();
       });
     }

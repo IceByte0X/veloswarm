@@ -1,6 +1,7 @@
 import { nativeSetAppearance } from './native-bridge';
 
 export type PaletteId =
+  | 'obsidian-grain'
   | 'liquid-glass'
   | 'deep-ocean'
   | 'matcha-zen'
@@ -23,6 +24,82 @@ export interface CuratedPaletteSpec {
 }
 
 export const CURATED_PALETTES: CuratedPaletteSpec[] = [
+  {
+    id: 'obsidian-grain',
+    name: 'VeloSwarm Obsidian Grain',
+    nameZh: '黑曜磨砂颗粒（默认）',
+    subtitle: 'Matte Anodized Charcoal + Tactile Film Grain + Warm Amber',
+    swatches: ['#151619', '#3f424a', '#f59e0b'],
+    light: {
+      '--syn-bg-canvas': 'linear-gradient(166deg, #f3f2ee 0%, #eceae4 54%, #e5e2da 100%)',
+      '--syn-ambient':
+        'radial-gradient(64% 48% at 20% 0%, rgba(255, 255, 255, 0.72) 0%, transparent 62%), radial-gradient(46% 42% at 86% 92%, rgba(217, 119, 6, 0.06) 0%, transparent 58%)',
+      '--bg-canvas': '#eeece6',
+      '--bg-surface': 'rgba(249, 248, 245, 0.90)',
+      '--bg-surface-strong': 'rgba(253, 252, 250, 0.98)',
+      '--bg-elevated': 'rgba(240, 238, 232, 0.92)',
+      '--bg-inset': 'rgba(229, 226, 218, 0.80)',
+      '--bg-user-bubble': 'rgba(24, 24, 27, 0.06)',
+      '--border-subtle': 'rgba(24, 24, 27, 0.095)',
+      '--border-strong': 'rgba(24, 24, 27, 0.19)',
+      '--text-primary': '#151619',
+      '--text-secondary': '#454850',
+      '--text-muted': '#70747e',
+      '--accent': '#b45309',
+      '--accent-hover': '#92400e',
+      '--accent-soft': 'rgba(180, 83, 9, 0.11)',
+      '--text-accent': '#92400e',
+      '--ag-glass-bg': 'rgba(248, 247, 243, 0.86)',
+      '--ag-glass-bg-strong': 'rgba(254, 253, 250, 0.96)',
+      '--ag-glass-chrome': 'rgba(241, 239, 233, 0.92)',
+      '--ag-glass-dock': 'rgba(248, 247, 243, 0.95)',
+      '--ag-glass-sheen':
+        'linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.18) 54%, rgba(236, 233, 225, 0.42) 100%)',
+      '--ag-glass-border': 'rgba(24, 24, 27, 0.10)',
+      '--ag-glass-specular':
+        'inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(24, 24, 27, 0.05)',
+      '--ag-glass-shadow': '0 10px 26px rgba(24, 24, 27, 0.07)',
+      '--ag-glass-user-bg': 'rgba(24, 24, 27, 0.065)',
+      '--shadow-card': '0 8px 24px rgba(24, 24, 27, 0.07)',
+    },
+    dark: {
+      '--syn-bg-canvas': 'linear-gradient(168deg, #17181c 0%, #111215 52%, #0c0d0f 100%)',
+      '--syn-ambient':
+        'radial-gradient(64% 48% at 24% 0%, rgba(255, 255, 255, 0.048) 0%, transparent 62%), radial-gradient(44% 40% at 86% 94%, rgba(245, 158, 11, 0.055) 0%, transparent 60%)',
+      '--bg-canvas': '#111215',
+      '--bg-surface': 'rgba(24, 25, 29, 0.90)',
+      '--bg-surface-strong': 'rgba(30, 32, 37, 0.97)',
+      '--bg-elevated': 'rgba(34, 36, 42, 0.92)',
+      '--bg-inset': 'rgba(14, 15, 18, 0.86)',
+      '--bg-user-bubble': 'rgba(255, 255, 255, 0.065)',
+      '--border-subtle': 'rgba(255, 255, 255, 0.078)',
+      '--border-strong': 'rgba(255, 255, 255, 0.155)',
+      '--text-primary': '#f2f3f5',
+      '--text-secondary': '#a8acb6',
+      '--text-muted': '#717580',
+      '--accent': '#f59e0b',
+      '--accent-hover': '#fbbf24',
+      '--accent-soft': 'rgba(245, 158, 11, 0.14)',
+      '--text-accent': '#fbbf24',
+      '--ag-glass-bg': 'rgba(24, 25, 29, 0.84)',
+      '--ag-glass-bg-strong': 'rgba(34, 36, 42, 0.94)',
+      '--ag-glass-chrome': 'rgba(19, 20, 24, 0.94)',
+      '--ag-glass-dock': 'rgba(22, 23, 27, 0.94)',
+      '--ag-glass-sheen':
+        'linear-gradient(160deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.012) 48%, rgba(0, 0, 0, 0.14) 100%)',
+      '--ag-glass-border': 'rgba(255, 255, 255, 0.082)',
+      '--ag-glass-specular':
+        'inset 0 1px 0 rgba(255, 255, 255, 0.085), inset 0 -1px 0 rgba(0, 0, 0, 0.42)',
+      '--ag-glass-shadow': '0 16px 40px rgba(0, 0, 0, 0.56)',
+      '--ag-glass-user-bg': 'rgba(255, 255, 255, 0.065)',
+      '--shadow-card': '0 14px 34px rgba(0, 0, 0, 0.48)',
+      '--peek-surface': 'rgba(24, 25, 29, 0.97)',
+      '--peek-border': 'rgba(255, 255, 255, 0.10)',
+      '--peek-chrome-bg': 'rgba(18, 19, 23, 0.92)',
+      '--peek-pill-bg': 'rgba(255, 255, 255, 0.08)',
+      '--peek-stage-bg': 'rgba(13, 14, 17, 0.84)',
+    },
+  },
   {
     id: 'liquid-glass',
     name: 'VeloSwarm Liquid Glass',
@@ -250,6 +327,58 @@ export const CURATED_PALETTES: CuratedPaletteSpec[] = [
 ];
 
 const appliedInlineKeys = new Set<string>();
+let cachedGrainDataUrl: string | null = null;
+
+/**
+ * Generates a 1:1 physical-pixel crisp monochrome film-grain PNG tile once at boot (0% ongoing CPU).
+ * Gives anodized matte dark-charcoal surfaces authentic tactile micro-grain without SVG blur lag.
+ */
+function ensureFilmGrainTile(): string | null {
+  if (cachedGrainDataUrl !== null) return cachedGrainDataUrl;
+  if (typeof document === 'undefined') return null;
+  try {
+    const size = 180;
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    const img = ctx.createImageData(size, size);
+    const data = img.data;
+    // Deterministic xorshift32 PRNG for crisp anodized charcoal sandblast film-grain
+    let seed = 0x9e3779b9;
+    for (let i = 0; i < data.length; i += 4) {
+      seed ^= seed << 13;
+      seed ^= seed >>> 17;
+      seed ^= seed << 5;
+      const r1 = (seed >>> 0) & 255;
+      seed ^= seed << 13;
+      seed ^= seed >>> 17;
+      seed ^= seed << 5;
+      const r2 = (seed >>> 0) & 255;
+      // Two-tier matte sandblast distribution: fine tactile base + crisp silver/obsidian specks
+      const centered = (r1 + r2) * 0.5 - 127.5;
+      const norm = Math.abs(centered) / 127.5;
+      const speckBoost = norm > 0.62 ? 1.38 : 1.0;
+      if (centered >= 0) {
+        data[i] = 244;
+        data[i + 1] = 246;
+        data[i + 2] = 250;
+        data[i + 3] = Math.min(44, Math.round(norm * 34 * speckBoost));
+      } else {
+        data[i] = 4;
+        data[i + 1] = 5;
+        data[i + 2] = 7;
+        data[i + 3] = Math.min(58, Math.round(norm * 46 * speckBoost));
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    cachedGrainDataUrl = `url("${canvas.toDataURL('image/png')}")`;
+    return cachedGrainDataUrl;
+  } catch {
+    return null;
+  }
+}
 
 export function resolveEffectiveMode(pref: AppearanceMode): 'light' | 'dark' {
   if (pref === 'light' || pref === 'dark') return pref;
@@ -279,6 +408,10 @@ export function applyPaletteAndTheme(paletteId: PaletteId, pref: AppearanceMode)
   for (const [key, val] of Object.entries(vars)) {
     root.style.setProperty(key, val);
     appliedInlineKeys.add(key);
+  }
+  const grainTile = ensureFilmGrainTile();
+  if (grainTile) {
+    root.style.setProperty('--vs-grain-image', grainTile);
   }
   nativeSetAppearance(effectivePref);
 }

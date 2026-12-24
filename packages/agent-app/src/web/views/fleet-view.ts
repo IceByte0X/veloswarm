@@ -102,14 +102,14 @@ const DEFAULT_ROLE_SQUAD_WORKERS: FleetInitialWorkerSpec[] = [
     rolePreset: 'backend',
     title: '后端架构师 · 服务与契约实现',
     scopeFolders: ['backend', 'server', 'contracts', 'packages/agent-daemon'],
-    objective: '严格在后端与契约目录边界内完成逻辑实现、接口加固与自动化单测，不越界修改前端界面文件。',
+    objective: '负责后端逻辑实现、接口加固与自动化单测，与前端队友协同联调。',
   },
   {
     role: '前端工程师',
     rolePreset: 'frontend',
     title: '前端工程师 · 界面与交互打磨',
     scopeFolders: ['frontend', 'web', 'src/web', 'packages/agent-app/src/web'],
-    objective: '严格在前端目录边界内完成页面重构、视觉交互与接口联调，保持安全 DOM 渲染与零 Emoji 红线。',
+    objective: '负责前端页面、视觉交互与接口联调，与后端队友协同推进。',
   },
   {
     role: '独立测试 QA',
@@ -5229,7 +5229,7 @@ export class FleetView {
           'div',
           { className: 'fleet-simple-hint' },
           el('span', {
-            text: '简单模式自动采用「总指挥自主拆解 + 默认安全护栏」。如需设置交付验收清单、DENY/ALLOW 红线、多模型混编或保存模板，',
+            text: '默认开放协作模式：聚合本机多个 Agent 自由思考与分工协同，不加多余边界限制。如需配置多模型编队或可选附加约束，',
           }),
           el('button', {
             className: 'fleet-simple-switch-link',

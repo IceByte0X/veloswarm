@@ -894,6 +894,8 @@ function buildDarkModeTintedCanvas(img: HTMLImageElement): HTMLCanvasElement | n
   return c;
 }
 
+let onCutoutReadyHook: (() => void) | null = null;
+
 function getCutoutDrawable(
   id: string,
   invertForDark = false
@@ -906,6 +908,7 @@ function getCutoutDrawable(
     entry = { img, ready: false, failed: false, lightTintCanvas: undefined };
     img.onload = () => {
       if (entry) entry.ready = img.naturalWidth > 0;
+      onCutoutReadyHook?.();
     };
     img.onerror = () => {
       if (entry) entry.failed = true;
@@ -1154,6 +1157,8 @@ class BotActor {
   hovered = false;
   inViewport = true;
   observed = false;
+  mountedAt = 0;
+  detachedAt = 0;
   lastRenderAt = 0;
   private bleedPx = 0;
   private stagePx = 0;
@@ -1206,6 +1211,7 @@ class BotActor {
     }
     this.seed = Math.abs(h % 10000) / 10000;
     const now = performance.now() / 1000;
+    this.mountedAt = performance.now();
     this.moodSince = now;
     this.nextBlink = now + 1.4 + this.seed * 3.2;
     this.nextAct = now + 1.1 + this.seed * 2.4;
@@ -1214,9 +1220,8 @@ class BotActor {
   }
 
   resizeCanvas(sizePx: number): void {
-    // Generous transparent bleed zone on all 4 sides so jumps, fountains, orbiting stars,
-    // radar rings & confetti fly freely beyond the logical box with ZERO square clipping!
-    const bleed = sizePx >= 36 ? Math.round(sizePx * 0.48) : 6;
+    // Balanced transparent bleed zone: plenty of room for jumps/confetti while keeping WKWebView IOSurface VRAM slim!
+    const bleed = sizePx >= 36 ? Math.min(22, Math.round(sizePx * 0.3)) : 5;
     const stagePx = sizePx + bleed * 2;
     const maxDpr = sizePx >= 72 ? 1.5 : sizePx <= 34 ? 1.5 : 2;
     const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
@@ -1357,9 +1362,12 @@ class BotActor {
     this.lastRenderAt = now;
 
     const sizePx = this.config.sizePx;
+    if (this.canvas.width === 0 || this.canvas.height === 0) {
+      this.resizeCanvas(sizePx);
+    }
     const stagePx = this.stagePx || sizePx;
     const bleedPx = this.bleedPx || 0;
-    const dpr = this.canvas.width / Math.max(1, stagePx);
+    const dpr = Math.max(1, this.canvas.width / Math.max(1, stagePx));
     const species = this.getSpecies(light);
     const mood: AgentMood =
       this.config.transientMood &&
@@ -3047,6 +3055,7 @@ class BotStageDirector {
   private readonly actors = new Set<BotActor>();
   private readonly canvasToActor = new WeakMap<Element, BotActor>();
   private observer: IntersectionObserver | null = null;
+  private mutationObserver: MutationObserver | null = null;
   private rafId: number | null = null;
   private cursorX: number | null = null;
   private cursorY: number | null = null;
@@ -3055,6 +3064,7 @@ class BotStageDirector {
   private cachedReduced = false;
   private envCheckedAt = -10;
   private listenersBound = false;
+  private hasEverDisposed = false;
 
   private ensureListeners(): void {
     if (this.listenersBound || typeof window === 'undefined') return;
@@ -3078,27 +3088,159 @@ class BotStageDirector {
     );
     document.addEventListener('visibilitychange', () => {
       this.envCheckedAt = -10;
-      if (!document.hidden && this.actors.size > 0 && this.rafId === null) {
-        this.schedule();
+      if (!document.hidden) {
+        if (this.hasEverDisposed && document.body) {
+          this.reviveSubtree(document.body);
+        }
+        if (this.actors.size > 0 && this.rafId === null) {
+          this.schedule();
+        }
       }
     });
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      this.mutationObserver = new MutationObserver((mutations) => {
+        if (!this.hasEverDisposed) return;
+        for (const m of mutations) {
+          for (let i = 0; i < m.addedNodes.length; i += 1) {
+            const node = m.addedNodes[i];
+            if (node.nodeType !== 1) continue;
+            const el = node as Element;
+            if (el.tagName === 'CANVAS' && el.classList.contains('agent-avatar-canvas')) {
+              this.reviveCanvas(el as HTMLCanvasElement);
+            } else {
+              this.reviveSubtree(el);
+            }
+          }
+        }
+      });
+      this.mutationObserver.observe(document.body, { childList: true, subtree: true });
+    }
     if (typeof IntersectionObserver !== 'undefined') {
       this.observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
             const actor = this.canvasToActor.get(entry.target);
-            if (actor) {
-              actor.inViewport = entry.isIntersecting;
+            if (!actor) continue;
+            if (entry.isIntersecting) {
+              actor.inViewport = true;
+            } else {
+              // WebKit IntersectionObserver frequently misreports false inside CSS-scaled canvas worlds
+              // or animated inspector drawers; verify against actual screen bounding rect before pausing.
+              const rect = entry.target.getBoundingClientRect();
+              const vw = window.innerWidth || 1440;
+              const vh = window.innerHeight || 900;
+              const inScreen =
+                rect.width > 0 &&
+                rect.height > 0 &&
+                rect.right >= -180 &&
+                rect.left <= vw + 180 &&
+                rect.bottom >= -180 &&
+                rect.top <= vh + 180;
+              actor.inViewport = inScreen;
             }
           }
         },
-        { rootMargin: '80px' }
+        { rootMargin: '140px' }
       );
     }
+    onCutoutReadyHook = () => {
+      for (const actor of this.actors) {
+        actor.lastRenderAt = 0;
+      }
+      if (!document.hidden && this.actors.size > 0 && this.rafId === null) {
+        this.schedule();
+      }
+    };
+  }
+
+  private pruneDetached(nowPerfMs: number): void {
+    for (const actor of [...this.actors]) {
+      if (actor.canvas.isConnected) {
+        actor.detachedAt = 0;
+        continue;
+      }
+      if (actor.detachedAt === 0) {
+        actor.detachedAt = nowPerfMs;
+      }
+      const detachedFor = nowPerfMs - actor.detachedAt;
+      const shouldDispose = actor.observed
+        ? detachedFor > 250
+        : nowPerfMs - actor.mountedAt > 1200;
+      if (shouldDispose) {
+        this.observer?.unobserve(actor.canvas);
+        actor.dispose();
+        actor.observed = false;
+        this.actors.delete(actor);
+        this.hasEverDisposed = true;
+      }
+    }
+  }
+
+  /**
+   * Revives a previously disposed canvas actor when a cached view subtree
+   * (e.g. FleetView.root / GatewaysView.root) is re-attached back into the DOM.
+   */
+  reviveCanvas(canvas: HTMLCanvasElement): boolean {
+    if (!canvas.isConnected) return false;
+    const actor = this.canvasToActor.get(canvas);
+    if (!actor) return false;
+    const needsRevive = !this.actors.has(actor) || canvas.width === 0 || canvas.height === 0;
+    if (!needsRevive) return false;
+    actor.detachedAt = 0;
+    actor.inViewport = true;
+    actor.lastRenderAt = 0;
+    actor.resizeCanvas(actor.config.sizePx);
+    this.actors.add(actor);
+    if (!actor.observed) {
+      actor.observed = true;
+      this.observer?.observe(canvas);
+    }
+    try {
+      actor.render(
+        performance.now() / 1000,
+        Date.now(),
+        this.cursorX,
+        this.cursorY,
+        this.cursorMovedAt,
+        this.cachedLight,
+        this.cachedReduced
+      );
+    } catch {
+      // ignore layout race
+    }
+    if (this.rafId === null) {
+      this.schedule();
+    }
+    return true;
+  }
+
+  reviveSubtree(root: ParentNode | null | undefined): number {
+    if (!root) return 0;
+    let revived = 0;
+    if (
+      typeof HTMLCanvasElement !== 'undefined' &&
+      root instanceof HTMLCanvasElement &&
+      root.classList.contains('agent-avatar-canvas')
+    ) {
+      if (this.reviveCanvas(root)) revived += 1;
+      return revived;
+    }
+    const list =
+      'getElementsByClassName' in root && typeof root.getElementsByClassName === 'function'
+        ? root.getElementsByClassName('agent-avatar-canvas')
+        : root.querySelectorAll('canvas.agent-avatar-canvas');
+    for (let i = 0; i < list.length; i += 1) {
+      const node = list[i];
+      if (node && node.tagName === 'CANVAS') {
+        if (this.reviveCanvas(node as HTMLCanvasElement)) revived += 1;
+      }
+    }
+    return revived;
   }
 
   mount(canvas: HTMLCanvasElement, config: BotActorConfig): BotActor {
     this.ensureListeners();
+    this.pruneDetached(performance.now());
     const actor = new BotActor(canvas, config);
     this.actors.add(actor);
     this.canvasToActor.set(canvas, actor);
@@ -3146,6 +3288,8 @@ class BotStageDirector {
       this.envCheckedAt = now;
     }
 
+    this.pruneDetached(ts);
+
     let visibleCount = 0;
     for (const actor of this.actors) {
       if (actor.canvas.isConnected && !actor.observed) {
@@ -3157,28 +3301,25 @@ class BotStageDirector {
     }
 
     for (const actor of [...this.actors]) {
-      if (!actor.canvas.isConnected) {
-        if (actor.observed) {
-          this.observer?.unobserve(actor.canvas);
-          actor.dispose();
-          this.actors.delete(actor);
-        }
-        continue;
-      }
+      if (!actor.canvas.isConnected) continue;
       if (!actor.inViewport) continue;
       const minInterval = actor.getTargetIntervalSec(visibleCount);
       if (actor.lastRenderAt > 0 && now - actor.lastRenderAt < minInterval) {
         continue;
       }
-      actor.render(
-        now,
-        nowMs,
-        this.cursorX,
-        this.cursorY,
-        this.cursorMovedAt,
-        this.cachedLight,
-        this.cachedReduced
-      );
+      try {
+        actor.render(
+          now,
+          nowMs,
+          this.cursorX,
+          this.cursorY,
+          this.cursorMovedAt,
+          this.cachedLight,
+          this.cachedReduced
+        );
+      } catch {
+        // Isolate actor render error so the shared rAF stage loop never stalls
+      }
     }
 
     if (this.actors.size > 0) {

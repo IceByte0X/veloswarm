@@ -166,7 +166,7 @@ final class SynapseTrayDelegate: NSObject, NSApplicationDelegate {
             if httpStatus >= 200, httpStatus < 300, let data = data,
                let payload = try? JSONDecoder().decode(DaemonHealthPayload.self, from: data),
                payload.ok == true {
-                let ver = payload.version ?? state?.version ?? "1.0.0"
+                let ver = payload.version ?? state?.version ?? "1.1.0"
                 let wsCount = payload.workspaceCount ?? 0
                 label = "VeloSwarm Daemon: Online v\(ver) · :\(port) (\(wsCount) workspaces)"
             }

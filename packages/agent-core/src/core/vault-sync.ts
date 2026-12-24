@@ -155,9 +155,31 @@ export function syncPluginToVault(opts: {
       if (fs.existsSync(srcData) && !fs.existsSync(dstData)) {
         try {
           const seeded = JSON.parse(fs.readFileSync(srcData, 'utf-8')) as Record<string, unknown>;
-          // Do not leak source-vault-specific data dirs, custom schedules, or bots into newly synced vaults
-          if ('antigravityDataDir' in seeded) seeded.antigravityDataDir = '';
+          // Never leak source-vault paths, personal API keys, or Pro license keys into newly synced vaults
+          const secretFields = [
+            'antigravityDataDir',
+            'proLicenseKey',
+            'proTrialStartedAt',
+            'proActivationEndpoint',
+            'apiKey',
+            'sttApiKey',
+            'embeddingApiKey',
+            'notionToken',
+            'feishuAppSecret',
+          ];
+          for (const sf of secretFields) {
+            if (sf in seeded) seeded[sf] = '';
+          }
           if ('workflowSchedules' in seeded) seeded.workflowSchedules = {};
+          if (seeded.apiProviderConfigs && typeof seeded.apiProviderConfigs === 'object') {
+            const cleanedProfiles: Record<string, unknown> = {};
+            for (const [pid, prof] of Object.entries(seeded.apiProviderConfigs as Record<string, unknown>)) {
+              if (prof && typeof prof === 'object') {
+                cleanedProfiles[pid] = { ...(prof as Record<string, unknown>), apiKey: '' };
+              }
+            }
+            seeded.apiProviderConfigs = cleanedProfiles;
+          }
           fs.writeFileSync(dstData, JSON.stringify(seeded, null, 2) + '\n', 'utf-8');
         } catch {
           fs.copyFileSync(srcData, dstData);
@@ -167,10 +189,10 @@ export function syncPluginToVault(opts: {
         try {
           const srcObj = JSON.parse(fs.readFileSync(srcData, 'utf-8')) as Record<string, unknown>;
           const dstObj = JSON.parse(fs.readFileSync(dstData, 'utf-8')) as Record<string, unknown>;
+          // Strictly non-secret preferences only (NEVER backfill proLicenseKey, apiKey, sttApiKey, etc.)
           const globalFillKeys = [
             'sttMode',
             'sttBaseUrl',
-            'sttApiKey',
             'sttModel',
             'sttLanguage',
             'sttCommandPath',
@@ -178,12 +200,8 @@ export function syncPluginToVault(opts: {
             'sttAutoStopOnSilence',
             'sttAutoSend',
             'proxyUrl',
-            'proLicenseKey',
-            'proTrialStartedAt',
-            'proActivationEndpoint',
             'apiProvider',
             'apiBaseUrl',
-            'apiKey',
             'apiModel',
           ];
           let changed = false;
@@ -202,7 +220,7 @@ export function syncPluginToVault(opts: {
                 : {};
             for (const [pid, prof] of Object.entries(srcObj.apiProviderConfigs as Record<string, unknown>)) {
               if (!dstProfiles[pid] && prof && typeof prof === 'object') {
-                dstProfiles[pid] = prof;
+                dstProfiles[pid] = { ...(prof as Record<string, unknown>), apiKey: '' };
                 changed = true;
               }
             }

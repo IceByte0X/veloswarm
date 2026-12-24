@@ -13,7 +13,7 @@ import WebKit
 
 private let kAppScheme = "synapse-app"
 private let kAppOrigin = "synapse-app://app"
-private let kAppVersion = "1.0.0"
+private let kAppVersion = "1.1.0"
 private let kDefaultDaemonHost = "127.0.0.1"
 private let kDefaultDaemonPort = 47831
 
@@ -508,7 +508,10 @@ final class SynapseSchemeHandler: NSObject, WKURLSchemeHandler {
         guard activeTasks.contains(task) else { return }
         activeTasks.remove(task)
         guard let url = task.request.url else { return }
-        let cacheHeader = mime.hasPrefix("image/") ? "public, max-age=86400" : "no-cache"
+        let isAppIcon = url.path == "/app-icon.png"
+        let cacheHeader = (mime.hasPrefix("image/") && !isAppIcon)
+            ? "public, max-age=86400"
+            : "no-cache, no-store, must-revalidate"
         let headers: [String: String] = [
             "Content-Type": mime,
             "Content-Length": "\(data.count)",
@@ -741,7 +744,18 @@ final class SynapseAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
         self.webView = wv
         self.mainWindow = window
 
-        if let startURL = URL(string: "\(kAppOrigin)/") {
+        let bundleBuild = (Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String) ?? kAppVersion
+        let cacheVersionKey = "VeloSwarmWebCacheBuild"
+        let prevBuild = UserDefaults.standard.string(forKey: cacheVersionKey)
+        if prevBuild != bundleBuild {
+            UserDefaults.standard.set(bundleBuild, forKey: cacheVersionKey)
+            let cacheTypes: Set<String> = [WKWebsiteDataTypeDiskCache, WKWebsiteDataTypeMemoryCache]
+            WKWebsiteDataStore.default().removeData(ofTypes: cacheTypes, modifiedSince: .distantPast) { [weak wv] in
+                if let startURL = URL(string: "\(kAppOrigin)/") {
+                    wv?.load(URLRequest(url: startURL))
+                }
+            }
+        } else if let startURL = URL(string: "\(kAppOrigin)/") {
             wv.load(URLRequest(url: startURL))
         }
 
@@ -842,51 +856,41 @@ final class SynapseAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
     }
 
     private func makeMenuBarSynapseIcon() -> NSImage {
+        // 18x18 template silhouette matching Logo #4 (Swiss Swarm Matrix):
+        // 3 parallel tilted swarm capsules + corner scout dots
         let size = NSSize(width: 18, height: 18)
-        let img = NSImage(size: size, flipped: false) { rect in
+        let img = NSImage(size: size, flipped: false) { _ in
             guard let ctx = NSGraphicsContext.current?.cgContext else { return false }
             ctx.setAllowsAntialiasing(true)
             ctx.setStrokeColor(NSColor.labelColor.cgColor)
             ctx.setFillColor(NSColor.labelColor.cgColor)
             ctx.setLineCap(.round)
-            ctx.setLineWidth(2.1)
+            ctx.setLineWidth(2.35)
 
-            // Upper sweeping Synapse S-arc
-            let upper = CGMutablePath()
-            upper.move(to: CGPoint(x: 4.5, y: 9.2))
-            upper.addCurve(
-                to: CGPoint(x: 14.2, y: 12.6),
-                control1: CGPoint(x: 4.2, y: 14.8),
-                control2: CGPoint(x: 11.8, y: 16.0)
-            )
-            ctx.addPath(upper)
+            // Three parallel +60 deg swarm capsules
+            let bars: [(CGPoint, CGPoint)] = [
+                (CGPoint(x: 4.6, y: 6.8), CGPoint(x: 7.4, y: 11.6)),
+                (CGPoint(x: 7.7, y: 5.5), CGPoint(x: 10.6, y: 10.5)),
+                (CGPoint(x: 10.8, y: 4.3), CGPoint(x: 13.6, y: 9.1)),
+            ]
+            for (a, b) in bars {
+                ctx.move(to: a)
+                ctx.addLine(to: b)
+            }
             ctx.strokePath()
 
-            // Lower mirror Synapse S-arc
-            let lower = CGMutablePath()
-            lower.move(to: CGPoint(x: 13.5, y: 8.8))
-            lower.addCurve(
-                to: CGPoint(x: 3.8, y: 5.4),
-                control1: CGPoint(x: 13.8, y: 3.2),
-                control2: CGPoint(x: 6.2, y: 2.0)
-            )
-            ctx.addPath(lower)
-            ctx.strokePath()
-
-            // Central crisp 4-point Synapse spark
-            let star = CGMutablePath()
-            let cx: CGFloat = 9.0
-            let cy: CGFloat = 9.0
-            let r: CGFloat = 3.2
-            let q: CGFloat = 0.75
-            star.move(to: CGPoint(x: cx, y: cy + r))
-            star.addQuadCurve(to: CGPoint(x: cx + r, y: cy), control: CGPoint(x: cx + q, y: cy + q))
-            star.addQuadCurve(to: CGPoint(x: cx, y: cy - r), control: CGPoint(x: cx + q, y: cy - q))
-            star.addQuadCurve(to: CGPoint(x: cx - r, y: cy), control: CGPoint(x: cx - q, y: cy - q))
-            star.addQuadCurve(to: CGPoint(x: cx, y: cy + r), control: CGPoint(x: cx - q, y: cy + q))
-            star.closeSubpath()
-            ctx.addPath(star)
-            ctx.fillPath()
+            // Corner swarm micro-nodes (lead dot slightly larger)
+            let dots: [(CGFloat, CGFloat, CGFloat)] = [
+                (13.2, 12.7, 1.45),
+                (10.0, 14.3, 1.05),
+                (5.2, 14.0, 0.95),
+                (14.8, 10.0, 1.00),
+                (4.6, 3.8, 0.95),
+                (8.0, 2.7, 0.95),
+            ]
+            for (x, y, r) in dots {
+                ctx.fillEllipse(in: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2))
+            }
             return true
         }
         img.isTemplate = true

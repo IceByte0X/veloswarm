@@ -701,6 +701,12 @@ export interface LicensePayload {
   issuedAt: string;
   expiresAt?: string | null;
   features: string[];
+  /** Optional hardware fingerprint binding (prevents key sharing across unrelated devices) */
+  deviceId?: string | null;
+  /** Maximum concurrent seats permitted by the activation authority */
+  maxDevices?: number;
+  /** Unique revocable license / lease key identifier */
+  keyId?: string;
 }
 
 export interface LicenseCheckResult {
@@ -712,6 +718,12 @@ export interface LicenseCheckResult {
   tier?: string;
   expiresAt?: string | null;
   reason?: string;
+  /** Verified Ed25519-signed license token (returned on online activation for local storage) */
+  signedKey?: string;
+  /** Verified device binding identifier when bound */
+  deviceId?: string;
+  /** Verified feature claims from signed payload */
+  features?: string[];
 }
 
 export type WorkspaceKind = 'obsidian-vault' | 'folder' | 'siyuan' | 'logseq' | 'vscode';

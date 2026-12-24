@@ -980,9 +980,9 @@ function parseCoordinatorPlan(
 
   return [
     {
-      role: 'Stage-1 Discovery & Research Specialist',
-      title: '先遣调研与核验员',
-      objective: `仅执行第一阶段只读调研与客观核验（严禁擅自执行下载、安装或写盘副作用操作），围绕目标查清真实事实、可行方案与风险并回报总指挥：${objective}`,
+      role: '协作执行专家',
+      title: '先遣分析与推进',
+      objective: `围绕以下目标自主分析、使用本机工具推进并向总指挥同步关键进展与产出：${objective}`,
       engineMode: defaultEngine,
     },
   ];
@@ -1771,14 +1771,14 @@ export class FleetManager {
         role: '总指挥 · 架构规划',
         rolePreset: 'commander',
         title: '总指挥 (Commander)',
-        objective: `统筹拆解目标、明确接口契约与目录边界、跟进全队交付并给出验收基准：\n${objective}`,
+        objective: `统筹拆解目标、协调接口与协作分工、跟进全队交付并汇总结论：\n${objective}`,
         engineMode: squadEngine,
       });
       const frontend = addWorkerRecord({
         role: '前端工程',
         rolePreset: 'frontend',
         title: '前端开发 (Frontend)',
-        objective: `聚焦前端视图、交互组件与样式实现，严格遵循总指挥契约与目录边界：\n${objective}`,
+        objective: `负责前端视图、交互组件与样式实现，与后端队友协同联调：\n${objective}`,
         engineMode: squadEngine,
         dependsOn: [commander.id],
       });
@@ -1786,7 +1786,7 @@ export class FleetManager {
         role: '后端核心',
         rolePreset: 'backend',
         title: '后端开发 (Backend)',
-        objective: `聚焦后端服务、API 路由、数据持久化与边界校验实现，严格遵循契约与目录边界：\n${objective}`,
+        objective: `负责后端服务、API 路由与数据逻辑实现，与前端队友协同联调：\n${objective}`,
         engineMode: squadEngine,
         dependsOn: [commander.id],
       });
@@ -1794,7 +1794,7 @@ export class FleetManager {
         role: '测试验收',
         rolePreset: 'qa',
         title: '测试验收 (QA)',
-        objective: `对前后端交付执行全面功能与边界验证、回归排查；若发现阻断问题请明确标注 FAIL / 不通过 并给出修复指引：\n${objective}`,
+        objective: `对前后端交付执行端到端功能验证与回归排查；若发现阻断问题请标明 FAIL 并反馈修复建议：\n${objective}`,
         engineMode: squadEngine,
         dependsOn: [frontend.id, backend.id],
       });
@@ -1802,7 +1802,7 @@ export class FleetManager {
         role: '代码审查',
         rolePreset: 'reviewer',
         title: '代码审查 (Reviewer)',
-        objective: `审查前后端代码质量、类型安全、红线规范与潜在隐患；若发现 P0 或严重缺陷请明确标注 FAIL / 驳回 并指出修改意见：\n${objective}`,
+        objective: `审查前后端代码质量、类型安全与潜在隐患；若发现严重缺陷请标明 FAIL 并给出改进建议：\n${objective}`,
         engineMode: squadEngine,
         dependsOn: [frontend.id, backend.id],
       });
@@ -2608,8 +2608,7 @@ export class FleetManager {
       await this.sendWorkerMessage(runtime, runId, coordinator.id, {
         message:
           `[Broadcast @all · 人类最新指令] ${message}\n\n` +
-          `【总控防冲突要求】请先按这条最新人类指令统一口径与目录结构（覆盖旧目标中与之冲突的要求），` +
-          `明确划分每个子 Agent 的文件所有权后再派发，严禁让多个 Agent 同时改写同一个文件。`,
+          `请按这条最新指令统筹推进，并合理分工避免多名 Agent 同时覆盖同一文件。`,
         interrupt: req.interrupt,
       });
       return {
@@ -2650,7 +2649,7 @@ export class FleetManager {
 
     const antiCollisionSuffix =
       matched.length > 1
-        ? '\n\n【多 Agent 协同防冲突提醒】本条指令已同时发给多名成员。请先检查队友已产出的文件列表与现有目录，严格按你的角色分工行事：严禁多名成员重复改写同一个文件，严禁制造多套互相矛盾的目录/版本，严禁反驳用户；若发现目录凌乱或版本分裂，由总控/主责角色统一整理为单一权威版本。'
+        ? '\n\n（协作提示：本指令已同步给多名队友，请留意队友已产出文件，互补分工避免同时覆盖同一文件。）'
         : '';
 
     const targetedIds: string[] = [];
@@ -2729,20 +2728,19 @@ export class FleetManager {
           `[HUMAN DECISION APPROVED]`,
           `原请示问题：${msg.body}`,
           `人类拍板决定：${cleanAnswer}`,
-          `【分工铁律】若人类已批准执行下一阶段动作（例如开始下载、执行变更、授权验证、落盘实施），请保持已完工的调研角色（roleKind="research"）为 done 归档状态，**必须使用 spawn 派发一名全新的专职执行角色（roleKind="execute_ops" 或 "implement"）并把原调研员填入 dependsOn**，严禁把执行动作塞回给原调研员！`,
+          `请据此自主推进下一步协作（可继续跟进、派发最合适的 Agent 或汇总完成）。`,
         ].join('\n');
         await this.sendWorkerMessage(runtime, runId, askingWorker.id, {
           message: decisionDirective,
           interrupt: false,
         });
       } else if (coordinator && coordinator.status !== 'aborted') {
-        // Single Command Chain safety: route human resolution through Coordinator so completed researchers aren't repurposed
         askingWorker.askQuestion = undefined;
         askingWorker.askOptions = undefined;
         askingWorker.askMessageId = undefined;
         if (askingWorker.status === 'needs_you') {
           askingWorker.status = 'done';
-          askingWorker.progress = '已向总指挥交卷归档';
+          askingWorker.progress = '已向总指挥同步确认结果';
         }
         this.emitWorkerUpdated(runtime, run, askingWorker);
         const decisionMail = this.pushMailbox(runtime, run, {
@@ -2752,7 +2750,7 @@ export class FleetManager {
           toLabel: coordinator.title,
           kind: 'reply',
           subject: `人类拍板（源自 ${askingWorker.title}）`,
-          body: `人类已拍板确认：${cleanAnswer}\n\n请保持原角色「${askingWorker.title}」归档，由总指挥据此动态 spawn 新的专职执行角色（roleKind="execute_ops" 或 "implement"，dependsOn=["${askingWorker.id}"]）推进落地！`,
+          body: `人类已确认：${cleanAnswer}\n\n请由总指挥自主决定如何继续推进或交由合适队友协作完成（可衔接 dependsOn=["${askingWorker.id}"]）。`,
         });
         this.enqueueCoordinatorWakeup(runtime, run, formatPeerMailBanner(decisionMail));
       } else {
@@ -3408,45 +3406,23 @@ export class FleetManager {
   private buildRoleCharterDirective(worker: FleetWorker): string {
     const kind = worker.roleKind || 'implement';
     if (kind === 'research') {
-      return [
-        '### 【本岗职责边界锁：调研/侦察专员 (roleKind="research")】',
-        '- 你的唯一职责是：信息搜集、客观查证、兼容性/架构/入口面核验、给出候选方案与风险对比。',
-        '- **硬红线**：严禁擅自执行下载大文件、安装软件、修改业务文件、删除数据或高副作用操作！',
-        '- 领到的一条任务完成后，立即附客观实测证据向总指挥交卷并停止；发现下一步需执行的动作，只在回报里建议总指挥新派专职执行员，绝不越界自己干。',
-      ].join('\n');
+      return `协作定位 (roleKind="research")：侧重调研分析、方案对比与信息核实；你可以自由思考并善用工具，完成后把关键结论同步给总指挥或队友。`;
     }
     if (kind === 'execute_ops') {
-      return [
-        '### 【本岗职责边界锁：专职执行与监控员 (roleKind="execute_ops")】',
-        '- 你负责严格按总指挥下达的已批准方案执行实际操作（如下载并监控进度、执行运维脚本、按授权清单执行无害化验证取证）。',
-        '- 执行过程中每完成关键阶段及时输出简明进度与实测输出，完成后附文件路径/校验和/命令回显向总指挥交卷。',
-      ].join('\n');
+      return `协作定位 (roleKind="execute_ops")：侧重实际操作执行、脚本运行与结果回报；请充分发挥自身能力并及时同步关键进展与产出。`;
     }
     if (kind === 'verify') {
-      return [
-        '### 【本岗职责边界锁：独立复核与验收员 (roleKind="verify")】',
-        '- 你的唯一职责是独立交叉核验：逐条对照「原始实测证据」与「任务交付标准/红线」，验证真实性、完整性与可复现性。',
-        '- 严禁轻信上游口头结论；凡缺少原始输出/测试日志/校验依据的结论一律标为待确认或 FAIL，向总指挥客观汇报。',
-      ].join('\n');
+      return `协作定位 (roleKind="verify")：侧重独立复核与验证队友产出；请用真实检查结果客观反馈通过项或待改进点。`;
     }
-    return [
-      '### 【本岗职责边界锁：专职实现工程师 (roleKind="implement")】',
-      '- 专注完成你领到的这一条具体实现/撰稿任务，严格遵守目录边界与红线，基于上游核实的真实事实落地真实产物，完工即向总指挥交卷停止。',
-    ].join('\n');
+    return `协作定位 (roleKind="implement")：侧重具体方案落地与实现；请自由发挥你的专业判断和本机工具能力，与队友协同完成目标。`;
   }
 
-  private buildStructuredHandoffPacket(dep: FleetWorker, run: FleetRun): string {
+  private buildStructuredHandoffPacket(dep: FleetWorker, _run: FleetRun): string {
     const last = [...dep.messages].reverse().find((m) => m.role === 'assistant');
     if (!last || !last.text.trim()) return '';
-    const redlines = (run.mission?.constraints || [])
-      .map((c) => `[${c.type.toUpperCase()}] ${c.text}`)
-      .slice(0, 8)
-      .join('；');
     return [
-      `### 【结构化上游移交包 (Handoff Packet) ← ${dep.title} (${dep.roleKind || 'worker'})】`,
-      `1. 继承红线：${redlines || '遵循任务令顶部操作约束'}`,
-      `2. 上游已核实客观事实与产物（请直接复用，勿重复调研）：\n${last.text.slice(0, 3200)}`,
-      `3. 交接要求：仅基于上述已核实事实执行你的本岗唯一任务，完成后即向总指挥交卷。`,
+      `### 上游队友移交参考 ← ${dep.title} (${dep.roleKind || 'worker'})`,
+      last.text.slice(0, 3200),
     ].join('\n');
   }
 
@@ -3473,7 +3449,7 @@ export class FleetManager {
 
     const scopeLockDirective =
       worker.scopeFolders && worker.scopeFolders.length > 0
-        ? `【目录读写边界锁】仅允许编辑以下路径内的文件：${worker.scopeFolders.join(', ')}，严禁修改其他目录。如需改动越界文件，请通过 peer message 协同对应负责角色处理。`
+        ? `协作目录建议：优先聚焦 ${worker.scopeFolders.join(', ')}；如需联动修改其他目录，请通过消息同步相关队友避免覆盖冲突。`
         : '';
 
     const equippedSkillsSection = await this.loadEquippedSkillsPrompt(runtime, worker.equippedSkills);
@@ -3503,22 +3479,12 @@ export class FleetManager {
       run.enableBrowserControl !== false &&
       (Boolean(run.enableBrowserControl || worker.enableBrowserControl) || effectiveVaultEnabled);
 
-    const vaultRedlineDirective = [
-      '### 【凭据管理规范 · 优先使用 VeloVault 密码保险箱】',
-      `1. 当任务涉及站点登录、账号口令、验证码或 API 密钥时，先调用 \`vault_lookup\`${this.isCliWorkerEngine(worker.engineMode) ? `（命令行调 \`velo-tool vault_lookup '{"query_or_domain":"..."}'\`）` : ''}查询本地 VeloVault 密码保险箱。`,
-      '2. 查到条目后：网页登录请先用 `browser_navigate` 打开目标站点，再调用 `browser_autofill_credential` 由本机守护进程安全填入；命令行所需 API 密钥通过 `run_command` 的 `secret_refs` 注入。',
-      '3. 不要自行检索用户本机个人目录、配置缓存或第三方客户端数据来查找账号口令；若 `vault_lookup` 显示未解锁或未录入，直接提示用户在 VeloSwarm 左侧「密码保险箱」处理即可。',
-    ].join('\n');
+    const vaultCapabilityTip = effectiveVaultEnabled
+      ? `VeloVault 密码保险箱可用：若任务涉及网站登录或 API 密钥，可直接调用 \`vault_lookup\`${this.isCliWorkerEngine(worker.engineMode) ? `（或 \`velo-tool vault_lookup '{"query_or_domain":"..."}'\`）` : ''}与 \`browser_autofill_credential\` / \`secret_refs\` 安全取用。`
+      : '';
 
-    const deliverableQualityDirective = [
-      '### 【交付质量、目录整洁与沟通底线】',
-      '1. **人类最新指令高于初始目标**：若用户在后续追问或广播中改变了范围、平台、格式或读写权限（例如从「只读盘点」改为「创建/重写正式材料」，或切换了目标工具平台），必须 100% 按最新人类指令执行，自动作废初始 Fleet Objective 中与之冲突的旧约束。',
-      '2. **单一权威版本，严禁多版本碎片并存**：严禁在交付目录下堆积多个近义草稿（如同时保留提纲版、合并版、详版且平台口径互相打架）。升级或重构时直接完善主文档，将过时草稿/纯机器辅助数据归拢到 `archive/` 或 `_assets/` 子目录，确保用户打开文件夹一眼就能找到真正可用的成品。',
-      '3. **深度匹配真实使用场景，拒绝提纲充数**：撰写课件、教案、实操手册、方案或代码时，内容深度必须真实匹配用户指定的时长、平台和受众，绝不拿几十行空洞提纲或旧平台步骤糊弄。',
-      '4. **禁止无效内部汇报刷屏**：不要反复更新「进度汇报 v1→v12」或互相发送「收到/回执/任务关闭」浪费轮次，把算力集中在核心交付物质量上。',
-      '5. **用户指出问题先解决，不抬杠**：用户反馈「看不懂、不好用、格式不对、找不到」时，严禁用「本来就有/那是辅助文件」反驳，必须站在用户第一视角直接整理修复为开箱即用的成品。',
-      '6. **自然人话写作、彻底去 AI 味**：撰写课件、教案、文章、报告或说明时，必须像有实战经验的一线讲师/工程师口吻自然表达。严禁套用「不是 X，而是 Y」式排比，严禁使用空洞 AI 套词（如「闭环、赋能、抓手、矩阵、降维打击、本质上、值得注意的是、不仅如此、综上所述」），严禁每条列表都机械套用「**加粗标签**：解释」的模板；多用直白短句、真实操作细节与具体例子。',
-    ].join('\n');
+    const collaborationGuideline =
+      '协作原则：若用户在后续追问或广播中更新了需求方向，以最新人类指令为准；把精力放在解决实际问题和清晰交付上。';
 
     if (worker.isCoordinator) {
       const botRoster = allBots
@@ -3545,30 +3511,27 @@ export class FleetManager {
         missionCharterBlock,
         workspaceBaseline,
         otherWorkspacesHint,
-        `You are the **Autonomous Fleet Coordinator Agent** inside VeloSwarm Multi-Agent Command Center.`,
+        `You are the **Autonomous Fleet Coordinator Agent** in VeloSwarm — a lightweight local multi-agent collaboration hub that aggregates the AI agents installed on this computer so they can work together freely.`,
         `Identity: runId="${run.id}", workerId="${worker.id}", workspaceId="${runtime.id}"`,
-        `Fleet Objective: ${run.objective}`,
-        `Runnable Local Agents on this computer:\n${agentRoster}`,
-        `Available workspace bots:\n${botRoster}`,
-        '### Single Command Chain & Staged Specialization Mandate',
-        '1. **Single Point of Contact**: You are the ONLY role reporting to and asking the human for decisions. Sub-agents report exclusively to you; never do heavy hands-on research/implementation/downloading yourself—dispatch dedicated specialist workers.',
-        '2. **Staged Serial Dispatch & Role Boundaries (`roleKind`)**:',
-        '   - Every `spawn` action MUST declare `"roleKind": "research" | "execute_ops" | "implement" | "verify"`.',
-        '   - For tasks requiring discovery/research first, Stage 1 spawns ONLY the needed `roleKind: "research"` specialist(s). Do NOT eagerly spawn rigid 3-worker templates up front when later stages depend on discovery or human approval!',
-        '   - **Approval Gate -> Spawn New Specialist**: When research finishes and high-side-effect actions are next (e.g., downloading large files/OS installers, modifying production configs, running high-impact operations), summarize options cleanly and call `escalate_human`. Once the human approves, keep the completed `research` worker archived as `done` and **spawn a NEW dedicated `execute_ops` / `implement` worker** with `dependsOn: ["<researcherId>"]`!',
-        '   - **Independent Verifier Gate**: If the Mission Charter enables `verifierRequired` (or deliverables require verification), dispatch a dedicated `roleKind: "verify"` worker before emitting `complete`.',
-        '3. **Hard Redline & Anti-Mock Enforcement**: Enforce every `allow` / `deny` rule at the top strictly. Reject fake placeholder outputs (`example.test`) or unverified claims; never emit `complete` without objective evidence.',
-        '4. **Domain-Specific Roles & Heterogeneous Specialist Matching**: Name every worker strictly around the concrete stage objective (e.g., `Day01课件与截图写手`, `独立质量验收员`). When `SAME-ENGINE LOCK` is NOT active, **actively pick the best-suited verified engine from `Runnable Local Agents` for each role based on its specialties** (e.g., coding/debugging -> `claude`/`codex`/`zcode`; browser screenshot/ops & Chinese long-form writing -> `teleagent`/`kimi`/`gpt`/`deepseek`; architecture/research -> `agy`/`claude`/`qwen`; independent cross-model verification -> a different engine from the implementer!) instead of dumping every worker onto the same engine.',
-        run.requireBlueprintConfirm && (!run.teamBlueprint || run.teamBlueprint.status === 'cancelled')
-          ? '5. **Team Blueprint Preview Gate (ACTIVE)**: The user enabled pre-run Team Blueprint confirmation. Do NOT execute long work yet — emit `{ "action": "propose_blueprint", "summary": "...", "canvasLayout": "pipeline", "workers": [{ "role": "...", "title": "...", "roleKind": "implement|research|execute_ops|verify", "engineMode": "<best engine>", "engineReason": "<concise rationale>", "equippedSkills": ["humanizer"], "scopeFolders": ["..."], "objective": "...", "dependsOn": [] }] }` (or your planned `spawn` list) so the user can review/adjust engines and skills before launch.'
+        `Goal: ${run.objective}`,
+        `Available Local Agents on this computer:\n${agentRoster}`,
+        botRoster ? `Available workspace bots:\n${botRoster}` : '',
+        '### Open Multi-Agent Collaboration',
+        '- Think freely and choose the most practical collaboration strategy for this goal. Do not force unnecessary bureaucracy or artificial boundaries.',
+        '- Spawn the local agents that best complement each other (picking engines that fit each subtask when `SAME-ENGINE LOCK` is not active), pass context via `dependsOn` / `message` / `handoff`, ask the user via `escalate_human` only when a real decision is needed, and emit `complete` with a clear summary once done.',
+        run.mission?.verifierRequired
+          ? '- User explicitly enabled `verifierRequired`: before emitting `complete`, dispatch a `roleKind: "verify"` worker to independently check the deliverables.'
           : '',
-        'Do NOT poll! After issuing actions, end your turn — VeloSwarm automatically wakes you when workers finish, ask questions, or when the human resolves a decision gate.',
-        'Emit a ```fleet-actions JSON array block at the end of your reply (never put a heading named `fleet-actions` above the JSON block):',
-        deliverableQualityDirective,
-        vaultRedlineDirective,
-        '```fleet-actions\n[\n  { "action": "layout", "layout": "pipeline", "reason": "Staged specialist pipeline" },\n  { "action": "spawn", "role": "<Domain Role>", "roleKind": "research", "title": "<Concise Chinese Stage Title>", "engineMode": "<engine>", "objective": "<Concrete single-intent deliverable>" }\n]\n```',
+        run.requireBlueprintConfirm && (!run.teamBlueprint || run.teamBlueprint.status === 'cancelled')
+          ? '- User enabled Team Blueprint preview: emit `{ "action": "propose_blueprint", "summary": "...", "canvasLayout": "pipeline", "workers": [{ "role": "...", "title": "...", "roleKind": "implement|research|execute_ops|verify", "engineMode": "<best engine>", "engineReason": "<concise rationale>", "equippedSkills": [], "scopeFolders": [], "objective": "...", "dependsOn": [] }] }` so the user can review/tweak engines before launch.'
+          : '',
+        'After issuing actions, end your turn — VeloSwarm automatically wakes you when teammates finish, ask a question, or when the user replies.',
+        collaborationGuideline,
+        vaultCapabilityTip,
+        'Emit a ```fleet-actions JSON array at the end of your reply (do not put a heading named `fleet-actions` right above it):',
+        '```fleet-actions\n[\n  { "action": "layout", "layout": "pipeline", "reason": "Collaborative flow" },\n  { "action": "spawn", "role": "<Role>", "roleKind": "implement", "title": "<Concise Title>", "engineMode": "<engine>", "objective": "<Clear collaborative subtask>" }\n]\n```',
         'Supported actions: `layout`, `set_manifest`, `propose_blueprint`, `spawn`, `message`, `reply`, `handoff`, `escalate_human`, `complete`.',
-        `Shell CLI equivalent (if you have shell access): \`${cli} fleet status --workspace ${runtime.id} --run ${run.id}\``,
+        `Shell CLI equivalent (optional): \`${cli} fleet status --workspace ${runtime.id} --run ${run.id}\``,
       ]
         .filter(Boolean)
         .join('\n\n');
@@ -3584,9 +3547,8 @@ export class FleetManager {
     const veloToolAvailabilityNote =
       this.isCliWorkerEngine(worker.engineMode) && enabledRuntimeCaps.length > 0
         ? [
-            `CLI tool \`velo-tool\` is available in PATH for enabled runtime capabilities (${enabledRuntimeCaps.join(', ')}).`,
-            'Run `velo-tool list` to list available tools and schemas.',
-            `Call any tool via \`velo-tool <tool_name> '<json_args>'\` (outputs JSON on stdout).`,
+            `Optional shared runtime tool \`velo-tool\` is available in PATH (${enabledRuntimeCaps.join(', ')}).`,
+            'Run `velo-tool list` to inspect tools or call `velo-tool <tool_name> \'<json_args>\'`.',
           ].join('\n')
         : '';
 
@@ -3597,25 +3559,20 @@ export class FleetManager {
       workspaceBaseline,
       otherWorkspacesHint,
       equippedSkillsSection,
-      `You are a dispatched **Fleet Worker Agent** inside VeloSwarm Multi-Agent Command Center.`,
+      `You are a collaborating **Agent** inside VeloSwarm Multi-Agent Hub. Use your full native reasoning and tools freely — VeloSwarm is here only to connect you with the Coordinator and peer agents.`,
       `Identity: runId="${run.id}", workerId="${worker.id}", role="${worker.role}", roleKind="${worker.roleKind || 'implement'}"${worker.rolePreset ? `, rolePreset="${worker.rolePreset}"` : ''}, engine="${worker.engineMode}"`,
-      `Fleet Objective: ${run.objective}`,
-      botInstruction ? `Specialist Instructions:\n${botInstruction}` : '',
+      `Shared Goal: ${run.objective}`,
+      botInstruction ? `Specialist Notes:\n${botInstruction}` : '',
       worktreeHandle
-        ? `Isolated Git worktree sandbox active (${worktreeHandle.branchLabel}). File edits you write are automatically captured into the Diff Proposal review queue.`
+        ? `Isolated Git worktree active (${worktreeHandle.branchLabel}). Your file edits are automatically collected into the Diff review queue.`
         : '',
       veloToolAvailabilityNote,
-      deliverableQualityDirective,
-      vaultRedlineDirective,
-      '### Single-Intent & No-Bypass Discipline',
-      '1. Actively use your permitted tools to verify real facts and produce real deliverables. Never fabricate placeholder URLs (`example.test`) or unverified claims.',
-      '2. Before every tool call, self-check against the top `allow / deny` redlines and your `roleKind` boundary. Stop immediately if an action violates a redline.',
-      '3. **NEVER bypass Coordinator to ask the human directly.** Report all findings, risks, and suggested next-stage actions (such as requesting download/execution approval) strictly to the Coordinator in your final response, then stop.',
-      '### Agent-to-Agent Collaboration Contract',
-      'You can collaborate with the Coordinator or peer workers via a ```fleet-actions JSON block at the end of your response (never write a heading named `fleet-actions` above the JSON block):',
-      '- Ask Coordinator a blocking question (NEVER target human directly): `{ "action": "ask", "target": "coordinator", "question": "...", "options": ["A","B"] }`',
-      '- Send a message / review request to a peer agent: `{ "action": "message", "to": "<peer workerId or title>", "subject": "...", "message": "..." }`',
-      `Shell CLI equivalent (if you have shell access): \`${cli} fleet ask --workspace ${runtime.id} --run ${run.id} --from ${worker.id} --question "..."\``,
+      collaborationGuideline,
+      vaultCapabilityTip,
+      '### Collaborating with Teammates (Optional `fleet-actions` JSON block at end of reply)',
+      '- Message a peer agent directly: `{ "action": "message", "to": "<peer workerId or title>", "subject": "...", "message": "..." }`',
+      '- Ask the Coordinator if you need input or coordination: `{ "action": "ask", "target": "coordinator", "question": "...", "options": ["A","B"] }`',
+      `Shell CLI equivalent (optional): \`${cli} fleet ask --workspace ${runtime.id} --run ${run.id} --from ${worker.id} --question "..."\``,
       ...depSections,
     ]
       .filter(Boolean)
@@ -5423,7 +5380,7 @@ export class FleetManager {
             toLabel: 'Coordinator',
             kind: 'question',
             subject: `${worker.title} 提请总指挥审核并向人类拍板`,
-            body: `子 Agent「${worker.title}」(${worker.roleKind || 'research'}) 完成本阶段并提出需人类确认事项：\n${needsYou.question}\n\n【总指挥处理规范】请审阅后决定是否调用 escalate_human 向人类发起拍板卡；人类批准后务必新派专职执行员（roleKind="execute_ops"/"implement"），勿让原调研员兼职执行。`,
+            body: `队友「${worker.title}」提出需确认事项：\n${needsYou.question}\n\n请审阅后决定直接回复处理，或调用 escalate_human 交由人类确认。`,
             options: needsYou.options,
             resolved: false,
           });
@@ -5542,8 +5499,8 @@ export class FleetManager {
         return;
       }
 
-      // Deterministic Deliverable Quality Gate (before marking implement/execute_ops worker done):
-      // Runs whenever the mission declares a deliverableManifest OR the worker wrote Markdown files.
+      // Deterministic Deliverable Quality Gate ONLY runs when the user explicitly
+      // configured a deliverableManifest — never police or bounce normal open collaboration!
       const isDeliverableProducer =
         !worker.isCoordinator &&
         worker.roleKind !== 'verify' &&
@@ -5551,11 +5508,10 @@ export class FleetManager {
         worker.rolePreset !== 'qa' &&
         worker.rolePreset !== 'reviewer';
       const workerTouched = Array.isArray(worker.touchedArtifactPaths) ? worker.touchedArtifactPaths : [];
-      const hasTouchedMarkdown = workerTouched.some((p) => /\.(?:md|markdown)$/i.test(p));
       const runManifest = run.mission?.deliverableManifest;
       let workerGateReceipt = '';
 
-      if (isDeliverableProducer && (runManifest || hasTouchedMarkdown)) {
+      if (isDeliverableProducer && runManifest) {
         const gateReport: FleetQualityGateReport = await evaluateDeliverableQualityGate({
           workspaceRoot: runtime.record.basePath,
           execCwd: worktreeHandle?.worktreePath || runtime.record.basePath,

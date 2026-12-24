@@ -4912,15 +4912,17 @@ export class AgentDaemonServer {
           size: number;
           pinned: boolean;
         }> = [];
+        const folderSet = new Set<string>();
         let blockedCount = 0;
+
+        const SKIP_DIRS = new Set([
+          'node_modules', '.git', '__pycache__', '.venv', 'venv', 'dist', 'build', '.next', '.cache',
+        ]);
 
         if (isCodeWs && rt.record.basePath && fs.existsSync(rt.record.basePath)) {
           const CODE_EXTS = new Set([
             '.md', '.py', '.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs',
             '.json', '.yaml', '.yml', '.toml', '.sh', '.html', '.css', '.sql', '.go', '.rs',
-          ]);
-          const SKIP_DIRS = new Set([
-            'node_modules', '.git', '__pycache__', '.venv', 'venv', 'dist', 'build', '.next', '.cache',
           ]);
           const walkCodeFiles = (dirAbs: string, relPrefix: string, depth: number) => {
             if (depth > 5 || files.length >= 450) return;
@@ -4935,11 +4937,15 @@ export class AgentDaemonServer {
               if (entry.name.startsWith('.') && entry.name !== '.env.example') continue;
               if (entry.isDirectory()) {
                 if (SKIP_DIRS.has(entry.name)) continue;
-                walkCodeFiles(
-                  path.join(dirAbs, entry.name),
-                  relPrefix ? `${relPrefix}/${entry.name}` : entry.name,
-                  depth + 1
-                );
+                const nextRel = relPrefix ? `${relPrefix}/${entry.name}` : entry.name;
+                if (rt.privacy.isPathBlocked(nextRel)) {
+                  blockedCount += 1;
+                  continue;
+                }
+                if (folderSet.size < 250) {
+                  folderSet.add(nextRel);
+                }
+                walkCodeFiles(path.join(dirAbs, entry.name), nextRel, depth + 1);
               } else if (entry.isFile()) {
                 const ext = path.extname(entry.name).toLowerCase();
                 if (!CODE_EXTS.has(ext)) continue;
@@ -4989,9 +4995,48 @@ export class AgentDaemonServer {
             }
             files.push({ ...f, pinned });
           }
+          if (rt.record.basePath && fs.existsSync(rt.record.basePath)) {
+            const walkVaultDirs = (dirAbs: string, relPrefix: string, depth: number) => {
+              if (depth > 5 || folderSet.size >= 250) return;
+              let entries: fs.Dirent[] = [];
+              try {
+                entries = fs.readdirSync(dirAbs, { withFileTypes: true });
+              } catch {
+                return;
+              }
+              for (const entry of entries) {
+                if (folderSet.size >= 250) break;
+                if (!entry.isDirectory()) continue;
+                if (entry.name.startsWith('.') || SKIP_DIRS.has(entry.name)) continue;
+                const nextRel = relPrefix ? `${relPrefix}/${entry.name}` : entry.name;
+                if (rt.privacy.isPathBlocked(nextRel)) continue;
+                folderSet.add(nextRel);
+                walkVaultDirs(path.join(dirAbs, entry.name), nextRel, depth + 1);
+              }
+            };
+            walkVaultDirs(rt.record.basePath, '', 0);
+          }
         }
         files.sort((a, b) => a.path.localeCompare(b.path));
-        writeJson(res, 200, { workspaceId: rt.id, files, blockedCount }, corsOrigin);
+        const folders = Array.from(folderSet).sort((a, b) => a.localeCompare(b));
+        writeJson(res, 200, { workspaceId: rt.id, files, folders, blockedCount }, corsOrigin);
+        return true;
+      }
+      if (sub.length === 2 && sub[1] === 'mkdir' && method === 'POST') {
+        const body = await readJsonBody<{ path?: string }>(req);
+        const rawPath = String(body?.path || '').trim().replace(/^\/+|\/+$/g, '');
+        if (!rawPath) throw new DaemonHttpError(400, 'PATH_REQUIRED', 'path is required.');
+        let safeRel: string;
+        try {
+          safeRel = rt.workspace.resolveSafePath(rawPath).relPosix;
+        } catch (err) {
+          throw new DaemonHttpError(403, 'PATH_FORBIDDEN', err instanceof Error ? err.message : 'Invalid path');
+        }
+        if (rt.privacy.isPathBlocked(safeRel)) {
+          throw new DaemonHttpError(403, 'PRIVACY_BLOCKED', `PrivacyGuard blocked: ${safeRel}`);
+        }
+        await rt.workspace.ensureDir(safeRel);
+        writeJson(res, 200, { ok: true, workspaceId: rt.id, path: safeRel }, corsOrigin);
         return true;
       }
       if (sub.length === 2 && sub[1] === 'raw' && method === 'GET') {

@@ -1154,8 +1154,20 @@ export class AgentApiClient {
     return fetchJson('/api/v1/catalog', { method: 'GET' });
   }
 
-  listFiles(workspaceId: string): Promise<{ workspaceId: string; files: WorkspaceFileEntry[]; blockedCount: number }> {
+  listFiles(
+    workspaceId: string
+  ): Promise<{ workspaceId: string; files: WorkspaceFileEntry[]; folders?: string[]; blockedCount: number }> {
     return fetchJson(`/api/v1/workspaces/${enc(workspaceId)}/files`, { method: 'GET' });
+  }
+
+  createFolder(
+    workspaceId: string,
+    relPath: string
+  ): Promise<{ ok: boolean; workspaceId?: string; path: string }> {
+    return fetchJson(`/api/v1/workspaces/${enc(workspaceId)}/files/mkdir`, {
+      method: 'POST',
+      body: JSON.stringify({ path: relPath }),
+    });
   }
 
   readNoteFile(

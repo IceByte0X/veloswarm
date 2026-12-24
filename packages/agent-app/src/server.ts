@@ -26,7 +26,7 @@ import {
 
 export const DEFAULT_APP_PORT = 47832;
 const MAX_PORT_INCREMENT = 20;
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
 const MAX_PROXY_BODY_BYTES = 25 * 1024 * 1024;
 

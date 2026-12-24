@@ -1034,9 +1034,16 @@ export class SynapseSettingTab extends PluginSettingTab {
           .setButtonText(t('pro_start_trial_btn'))
           .setCta()
           .onClick(async () => {
-            this.plugin.settings.proTrialStartedAt = new Date().toISOString();
-            await this.plugin.saveSettings();
-            new Notice(t('pro_trial_started_toast'));
+            const started = this.plugin.licenseManager.startTrial();
+            if (started.startedAtIso) {
+              this.plugin.settings.proTrialStartedAt = started.startedAtIso;
+              await this.plugin.saveSettings();
+            }
+            new Notice(
+              started.status.valid
+                ? t('pro_trial_started_toast')
+                : started.status.reason || 'Trial period already used'
+            );
             this.display();
           })
       );
@@ -1045,6 +1052,7 @@ export class SynapseSettingTab extends PluginSettingTab {
     let pendingKey = this.plugin.settings.proLicenseKey;
     new Setting(containerEl)
       .setName(t('set_pro_key_name'))
+      .setDesc(`Device ID: ${this.plugin.licenseManager.getDeviceFingerprint()}`)
       .addText((txt) => {
         txt.inputEl.style.width = '240px';
         txt
@@ -1067,32 +1075,21 @@ export class SynapseSettingTab extends PluginSettingTab {
               await this.plugin.saveSettings();
               new Notice(t('pro_badge_active', { tier: check.tier || 'pro' }));
               this.display();
-            } else if (this.plugin.settings.proActivationEndpoint) {
+            } else {
               const online = await this.plugin.licenseManager.activateOnline(pendingKey);
+              if (online.valid && online.signedKey) {
+                this.plugin.settings.proLicenseKey = online.signedKey;
+                await this.plugin.saveSettings();
+              }
               new Notice(
                 online.valid
                   ? t('pro_badge_active', { tier: online.tier || 'pro' })
-                  : online.reason || 'Activation failed'
+                  : online.reason || check.reason || 'Activation failed'
               );
               this.display();
-            } else {
-              new Notice(check.reason || 'Invalid license key');
             }
           })
       );
-
-    new Setting(containerEl)
-      .setName(t('set_pro_endpoint_name'))
-      .addText((txt) => {
-        txt.inputEl.style.width = '280px';
-        txt
-          .setPlaceholder('https://api.synapsebridge.dev/v1/activate')
-          .setValue(this.plugin.settings.proActivationEndpoint)
-          .onChange(async (v) => {
-            this.plugin.settings.proActivationEndpoint = v.trim();
-            await this.plugin.saveSettings();
-          });
-      });
 
     /* Archive & Radar */
     containerEl.createEl('h3', { text: t('set_behavior_heading') });
